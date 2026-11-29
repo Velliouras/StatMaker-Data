@@ -233,7 +233,7 @@ def main():
         raise ValueError("Refusing to write outside schedule scorer research namespace")
     result = build(root, args.events_dir, args.topscorers_dir)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+    dest.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8")
     print(json.dumps({"goalEvents": len(result["goalEvents"]),
                       "leaguesWithVerifiedScorers": len(result["leagueTopScorers"]),

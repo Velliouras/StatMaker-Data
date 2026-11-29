@@ -75,7 +75,9 @@ def read(path, fallback=None):
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Android reads the combined season file with a bounded reader. Keep raw caches readable.
+    options = {"separators": (",", ":")} if path == OUT else {"indent": 2}
+    temp.write_text(json.dumps(data, ensure_ascii=False, **options) + "\n", encoding="utf-8")
     temp.replace(path)
 
 

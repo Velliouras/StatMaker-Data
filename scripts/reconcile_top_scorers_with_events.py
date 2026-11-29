@@ -311,7 +311,7 @@ def reconcile(root: Path):
         }
     if before != json.dumps(doc, ensure_ascii=False, sort_keys=True):
         doc["generatedAtUTC"] = datetime.now(timezone.utc).isoformat()
-        path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return corrections + event_changes
 
 

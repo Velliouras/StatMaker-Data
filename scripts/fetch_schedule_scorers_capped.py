@@ -253,7 +253,7 @@ def main() -> None:
         root / "data/api_football/schedule_scorers/leaders")
     dest.parent.mkdir(parents=True, exist_ok=True)
     doc["apiCallsDuringGeneration"] = outcome["apiCalls"]
-    dest.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    dest.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps({"outcome": outcome,
                       "goalEvents": len(doc["goalEvents"]),
                       "topLeagues": len(doc["leagueTopScorers"])}))
