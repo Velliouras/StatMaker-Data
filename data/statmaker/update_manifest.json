@@ -3,8 +3,8 @@
   "profile": "main",
   "repository": "Velliouras/StatMaker-Data",
   "branch": "main",
-  "contentVersion": "115ded798df2c291881c2bb16b62f50fa45216f9f9e00e9c9acc74716cf3946a",
-  "generatedAt": "2026-12-01T20:02:42.474688Z",
+  "contentVersion": "8c788f4a5524613f74c98d3dc33fcbae770e23454ba69e2f803c3c7212f91ad9",
+  "generatedAt": "2026-12-01T21:02:40.280284Z",
   "artifactCount": 9,
   "artifacts": [
     {
@@ -12,17 +12,17 @@
       "group": "history",
       "path": "data/statmaker/domestic_enriched/index.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/domestic_enriched/index.json",
-      "sha256": "c60e32e81cc910acb3c8237486f9e34f7264fa39aae6f8fd8ff97a7117ae3e9d",
+      "sha256": "cb1d5312888a4b84a0395e1ba5ad2da61f9d1aefb24aace2d9273337fec1fb73",
       "bytes": 74912,
-      "generatedAt": "2026-12-01T20:02:37Z"
+      "generatedAt": "2026-12-01T21:02:36Z"
     },
     {
       "id": "domestic_normalized_fixture_stats",
       "group": "history",
       "path": "data/api_football/domestic_normalized_fixture_stats.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/api_football/domestic_normalized_fixture_stats.json",
-      "sha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
-      "bytes": 12240036,
+      "sha256": "2c5a69b9b379f693dd1a5ac99585d7dfb8011681a02ce54303fbbcc22f730f86",
+      "bytes": 12241336,
       "generatedAt": ""
     },
     {
@@ -66,9 +66,9 @@
       "group": "support",
       "path": "data/statmaker/uefa_support_history.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/uefa_support_history.json",
-      "sha256": "3039656c4b74b1e1bb71c89a9fa985e7c4ceeff47ac61fa0e28ba45224cf3ded",
-      "bytes": 9612274,
-      "generatedAt": "2026-12-01T20:02:42.474688Z"
+      "sha256": "fb14c5418e2d85e9d94518557cdc01be6b3012259d141fcaac57ec21991a8712",
+      "bytes": 9612286,
+      "generatedAt": "2026-12-01T21:02:40.280284Z"
     },
     {
       "id": "uefa_team_logos",
@@ -806,7 +806,7 @@
   "normalizedStatsDelta": {
     "schemaVersion": 1,
     "targetArtifactId": "domestic_normalized_fixture_stats",
-    "targetSha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
+    "targetSha256": "2c5a69b9b379f693dd1a5ac99585d7dfb8011681a02ce54303fbbcc22f730f86",
     "transitions": [
       {
         "fromSha256": "019b717cb897a38ee94e208e13fd29ae7487e4f3f0aa7a85c68bfe774ef47f7e",
@@ -1041,6 +1041,67 @@
               "AGoalsPrevented": null,
               "HFreeKicks": 10,
               "AFreeKicks": 10
+            }
+          }
+        ]
+      },
+      {
+        "fromSha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
+        "toSha256": "2c5a69b9b379f693dd1a5ac99585d7dfb8011681a02ce54303fbbcc22f730f86",
+        "removedFixtures": [],
+        "upserts": [
+          {
+            "fixture_id": 1564445,
+            "league_id": 41,
+            "league_code": "E2",
+            "country": "England",
+            "league": "League One",
+            "season": "2026-2027",
+            "api_football_season": "2026",
+            "date": "2026-12-01",
+            "home_team": "Leyton Orient",
+            "away_team": "Peterborough",
+            "stats": {
+              "HC1H": 3,
+              "AC1H": 1,
+              "HS": 13,
+              "AS": 12,
+              "HST": 4,
+              "AST": 3,
+              "HC": 3,
+              "AC": 2,
+              "HF": 11,
+              "AF": 16,
+              "HY": 4,
+              "AY": 3,
+              "HR": 0,
+              "AR": 0,
+              "HPossession": 57,
+              "APossession": 43,
+              "HSaves": 2,
+              "ASaves": 2,
+              "HPasses": 474,
+              "APasses": 356,
+              "HPassesAccurate": 403,
+              "APassesAccurate": 253,
+              "HxG": 2.37,
+              "AxG": 1.78,
+              "HShotsOffGoal": 6,
+              "AShotsOffGoal": 5,
+              "HBlockedShots": 3,
+              "ABlockedShots": 4,
+              "HShotsInsideBox": 11,
+              "AShotsInsideBox": 7,
+              "HShotsOutsideBox": 2,
+              "AShotsOutsideBox": 5,
+              "HOffsides": 0,
+              "AOffsides": 2,
+              "HPassAccuracy": null,
+              "APassAccuracy": null,
+              "HGoalsPrevented": null,
+              "AGoalsPrevented": null,
+              "HFreeKicks": 16,
+              "AFreeKicks": 11
             }
           }
         ]
