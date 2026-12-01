@@ -3,8 +3,8 @@
   "profile": "main",
   "repository": "Velliouras/StatMaker-Data",
   "branch": "main",
-  "contentVersion": "ec0658c157a0db2c73479efe91123683fbf2ccdf23a053ab505b744091c66f6e",
-  "generatedAt": "2026-12-01T19:47:09.386758Z",
+  "contentVersion": "115ded798df2c291881c2bb16b62f50fa45216f9f9e00e9c9acc74716cf3946a",
+  "generatedAt": "2026-12-01T20:02:42.474688Z",
   "artifactCount": 9,
   "artifacts": [
     {
@@ -12,17 +12,17 @@
       "group": "history",
       "path": "data/statmaker/domestic_enriched/index.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/domestic_enriched/index.json",
-      "sha256": "0f63bbb3500031ce9f11b383d640ac9f7b02406419a674d9275c350496ca5107",
+      "sha256": "c60e32e81cc910acb3c8237486f9e34f7264fa39aae6f8fd8ff97a7117ae3e9d",
       "bytes": 74912,
-      "generatedAt": "2026-12-01T19:47:04Z"
+      "generatedAt": "2026-12-01T20:02:37Z"
     },
     {
       "id": "domestic_normalized_fixture_stats",
       "group": "history",
       "path": "data/api_football/domestic_normalized_fixture_stats.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/api_football/domestic_normalized_fixture_stats.json",
-      "sha256": "d078b611edba6962c05967537a3d35b689907ddf91d5359181eaacf1ce2c1a39",
-      "bytes": 12238722,
+      "sha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
+      "bytes": 12240036,
       "generatedAt": ""
     },
     {
@@ -66,9 +66,9 @@
       "group": "support",
       "path": "data/statmaker/uefa_support_history.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/uefa_support_history.json",
-      "sha256": "0cfcbface23cd88847ba210b6d03addaf99ca043456388d5bab75dc6441f65ee",
-      "bytes": 9611840,
-      "generatedAt": "2026-12-01T19:47:09.386758Z"
+      "sha256": "3039656c4b74b1e1bb71c89a9fa985e7c4ceeff47ac61fa0e28ba45224cf3ded",
+      "bytes": 9612274,
+      "generatedAt": "2026-12-01T20:02:42.474688Z"
     },
     {
       "id": "uefa_team_logos",
@@ -806,7 +806,7 @@
   "normalizedStatsDelta": {
     "schemaVersion": 1,
     "targetArtifactId": "domestic_normalized_fixture_stats",
-    "targetSha256": "d078b611edba6962c05967537a3d35b689907ddf91d5359181eaacf1ce2c1a39",
+    "targetSha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
     "transitions": [
       {
         "fromSha256": "019b717cb897a38ee94e208e13fd29ae7487e4f3f0aa7a85c68bfe774ef47f7e",
@@ -980,6 +980,67 @@
               "AGoalsPrevented": null,
               "HFreeKicks": 7,
               "AFreeKicks": 6
+            }
+          }
+        ]
+      },
+      {
+        "fromSha256": "d078b611edba6962c05967537a3d35b689907ddf91d5359181eaacf1ce2c1a39",
+        "toSha256": "7be2992cc6b702b9f4db8e8fed5cc20b9da11e2d3c4f98d3dd031cc550ccbb7c",
+        "removedFixtures": [],
+        "upserts": [
+          {
+            "fixture_id": 1555560,
+            "league_id": 383,
+            "league_code": "ISR",
+            "country": "Israel",
+            "league": "Ligat Ha'al",
+            "season": "2026-2027",
+            "api_football_season": "2026",
+            "date": "2026-12-01",
+            "home_team": "Ironi Kiryat Shmona",
+            "away_team": "Maccabi Tel Aviv",
+            "stats": {
+              "HC1H": 0,
+              "AC1H": 3,
+              "HS": 8,
+              "AS": 29,
+              "HST": 1,
+              "AST": 11,
+              "HC": 0,
+              "AC": 11,
+              "HF": 10,
+              "AF": 11,
+              "HY": 1,
+              "AY": 2,
+              "HR": 0,
+              "AR": 0,
+              "HPossession": 38,
+              "APossession": 62,
+              "HSaves": 8,
+              "ASaves": 0,
+              "HPasses": 280,
+              "APasses": 515,
+              "HPassesAccurate": 219,
+              "APassesAccurate": 451,
+              "HxG": 0.57,
+              "AxG": 3.13,
+              "HShotsOffGoal": 4,
+              "AShotsOffGoal": 10,
+              "HBlockedShots": 3,
+              "ABlockedShots": 8,
+              "HShotsInsideBox": 5,
+              "AShotsInsideBox": 21,
+              "HShotsOutsideBox": 3,
+              "AShotsOutsideBox": 8,
+              "HOffsides": 9,
+              "AOffsides": 0,
+              "HPassAccuracy": null,
+              "APassAccuracy": null,
+              "HGoalsPrevented": null,
+              "AGoalsPrevented": null,
+              "HFreeKicks": 10,
+              "AFreeKicks": 10
             }
           }
         ]
