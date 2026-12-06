@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-06T17:20:40+00:00",
+  "generatedAtUTC": "2026-12-06T17:25:40+00:00",
   "leagueCode": "SWZ",
   "country": "Switzerland",
   "competition": "Super League",
@@ -2307,7 +2307,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-06T17:10:47+00:00"
+      "goal_events_checked_at": "2026-12-06T17:25:40+00:00"
     },
     {
       "fixture_id": 1555432,
@@ -2678,11 +2678,13 @@
       "home_logo": "https://media.api-sports.io/football/teams/1014.png",
       "away_logo": "https://media.api-sports.io/football/teams/630.png",
       "status": "FT",
-      "home_goals": 0,
-      "away_goals": 1,
+      "home_goals": 2,
+      "away_goals": 2,
       "venue": "Stade de la Tuiliere",
       "league_code": "SWZ",
-      "normalized_stats": {}
+      "normalized_stats": {},
+      "elapsed": 90,
+      "extra_time": null
     },
     {
       "fixture_id": 1555439,
@@ -2694,17 +2696,17 @@
       "away_team_id": 1013,
       "home_logo": "https://media.api-sports.io/football/teams/1011.png",
       "away_logo": "https://media.api-sports.io/football/teams/1013.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 3,
       "away_goals": 1,
       "venue": "Kybunpark",
       "league_code": "SWZ",
       "normalized_stats": {},
       "elapsed": 90,
-      "extra_time": 2,
+      "extra_time": null,
       "live_goal_tracking": true,
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-06T17:10:47+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-06T17:25:40+00:00",
       "goal_events": [
         {
           "fixtureId": "1555439",
@@ -3435,7 +3437,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/switzerland/super-league/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-06T00:00:53+00:00",
-  "resultsCheckedAtUTC": "2026-12-06T17:20:40+00:00",
+  "resultsCheckedAtUTC": "2026-12-06T17:25:40+00:00",
   "standingsCheckedAtUTC": "2026-12-06T17:00:52+00:00",
   "standings": [
     {
@@ -3469,12 +3471,12 @@
     {
       "rank": 3,
       "played": 16,
-      "wins": 10,
-      "draws": 2,
+      "wins": 9,
+      "draws": 3,
       "losses": 4,
-      "goalsFor": 32,
-      "goalsAgainst": 19,
-      "points": 32,
+      "goalsFor": 33,
+      "goalsAgainst": 21,
+      "points": 30,
       "team": "FC Sion",
       "teamId": 630,
       "teamLogo": "https://media.api-sports.io/football/teams/630.png",
@@ -3482,6 +3484,20 @@
     },
     {
       "rank": 4,
+      "played": 16,
+      "wins": 8,
+      "draws": 2,
+      "losses": 6,
+      "goalsFor": 29,
+      "goalsAgainst": 27,
+      "points": 26,
+      "team": "FC ST. Gallen",
+      "teamId": 1011,
+      "teamLogo": "https://media.api-sports.io/football/teams/1011.png",
+      "group": "Super League"
+    },
+    {
+      "rank": 5,
       "played": 16,
       "wins": 6,
       "draws": 6,
@@ -3492,20 +3508,6 @@
       "team": "FC Zurich",
       "teamId": 783,
       "teamLogo": "https://media.api-sports.io/football/teams/783.png",
-      "group": "Super League"
-    },
-    {
-      "rank": 5,
-      "played": 15,
-      "wins": 7,
-      "draws": 2,
-      "losses": 6,
-      "goalsFor": 26,
-      "goalsAgainst": 26,
-      "points": 23,
-      "team": "FC ST. Gallen",
-      "teamId": 1011,
-      "teamLogo": "https://media.api-sports.io/football/teams/1011.png",
       "group": "Super League"
     },
     {
@@ -3566,12 +3568,12 @@
     },
     {
       "rank": 10,
-      "played": 15,
+      "played": 16,
       "wins": 3,
       "draws": 5,
-      "losses": 7,
-      "goalsFor": 19,
-      "goalsAgainst": 32,
+      "losses": 8,
+      "goalsFor": 20,
+      "goalsAgainst": 35,
       "points": 14,
       "team": "Grasshoppers",
       "teamId": 1013,
@@ -3596,11 +3598,11 @@
       "rank": 12,
       "played": 16,
       "wins": 1,
-      "draws": 6,
-      "losses": 9,
-      "goalsFor": 14,
-      "goalsAgainst": 26,
-      "points": 9,
+      "draws": 7,
+      "losses": 8,
+      "goalsFor": 16,
+      "goalsAgainst": 27,
+      "points": 10,
       "team": "Lausanne",
       "teamId": 1014,
       "teamLogo": "https://media.api-sports.io/football/teams/1014.png",
@@ -3783,10 +3785,11 @@
   "standingsSource": "official_plus_verified_finals",
   "standingsReconciliation": {
     "status": "reconciled",
-    "checkedAtUTC": "2026-12-06T17:20:40+00:00",
+    "checkedAtUTC": "2026-12-06T17:25:40+00:00",
     "appliedFixtureIds": [
-      1555438
+      1555438,
+      1555439
     ]
   },
-  "standingsReconciledAtUTC": "2026-12-06T17:20:40+00:00"
+  "standingsReconciledAtUTC": "2026-12-06T17:25:40+00:00"
 }
