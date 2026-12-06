@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-06T21:30:47+00:00",
+  "generatedAtUTC": "2026-12-06T21:44:01+00:00",
   "leagueCode": "F1",
   "country": "France",
   "competition": "Ligue 1",
@@ -3440,7 +3440,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-06T21:30:47+00:00"
+      "goal_events_checked_at": "2026-12-06T21:44:01+00:00"
     },
     {
       "fixture_id": 1552843,
@@ -3644,22 +3644,32 @@
       "away_team_id": 84,
       "home_logo": "https://media.api-sports.io/football/teams/81.png",
       "away_logo": "https://media.api-sports.io/football/teams/84.png",
-      "status": "2H",
-      "home_goals": 0,
+      "status": "FT",
+      "home_goals": 1,
       "away_goals": 0,
       "venue": "Orange Vélodrome",
       "league_code": "F1",
       "normalized_stats": {},
-      "elapsed": 88,
+      "elapsed": 90,
       "extra_time": null,
       "live_goal_tracking": true,
-      "goal_events": [],
-      "goal_events_score": [
-        0,
-        0
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-06T21:44:01+00:00",
+      "goal_events": [
+        {
+          "fixtureId": "1552839",
+          "team": "Marseille",
+          "player": "Pierre-Emile Højbjerg",
+          "minute": 90,
+          "extraMinute": 4,
+          "ownGoal": false,
+          "penalty": false
+        }
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-06T21:30:47+00:00"
+      "goal_events_score": [
+        1,
+        0
+      ]
     },
     {
       "fixture_id": 1552847,
@@ -7255,7 +7265,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/france/ligue-1/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-06T00:00:53+00:00",
-  "resultsCheckedAtUTC": "2026-12-06T21:30:47+00:00",
+  "resultsCheckedAtUTC": "2026-12-06T21:44:01+00:00",
   "standingsCheckedAtUTC": "2026-12-06T21:30:47+00:00",
   "standings": [
     {
@@ -7770,8 +7780,9 @@
   "officialSingleStandingsGroup": true,
   "standingsSource": "official",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2026-12-06T21:30:47+00:00",
-    "appliedFixtureIds": []
+    "status": "awaiting_official",
+    "checkedAtUTC": "2026-12-06T21:44:01+00:00",
+    "appliedFixtureIds": [],
+    "reason": "new_tie_requires_official_sporting_order"
   }
 }
