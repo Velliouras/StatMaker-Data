@@ -3,8 +3,8 @@
   "profile": "main",
   "repository": "Velliouras/StatMaker-Data",
   "branch": "main",
-  "contentVersion": "96fd461c136fd08715036cc39bcb904bd41316ccecdcedbaf97626c594abd8c5",
-  "generatedAt": "2026-12-07T12:47:31.194458Z",
+  "contentVersion": "9db910de881ce2d8dba61ed1cfee89ef987dd445189f88a6ab723570f884d089",
+  "generatedAt": "2026-12-07T13:03:03.312495Z",
   "artifactCount": 9,
   "artifacts": [
     {
@@ -12,17 +12,17 @@
       "group": "history",
       "path": "data/statmaker/domestic_enriched/index.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/domestic_enriched/index.json",
-      "sha256": "5edc7edd7e9f75ba4e7788c8cc7b01fee536fb0387965dfa44959801119544a5",
+      "sha256": "cfd2543ba422bfedea859e21e45f05bd9edf8fbfe8aed7e4cab15a8cce6dd1ab",
       "bytes": 74917,
-      "generatedAt": "2026-12-07T12:47:27Z"
+      "generatedAt": "2026-12-07T13:03:00Z"
     },
     {
       "id": "domestic_normalized_fixture_stats",
       "group": "history",
       "path": "data/api_football/domestic_normalized_fixture_stats.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/api_football/domestic_normalized_fixture_stats.json",
-      "sha256": "386734c97e3555131b2c0fae09a84e50663213368486f9bcde9b1338b24331b5",
-      "bytes": 9008538,
+      "sha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
+      "bytes": 9009869,
       "generatedAt": ""
     },
     {
@@ -66,9 +66,9 @@
       "group": "support",
       "path": "data/statmaker/uefa_support_history.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/uefa_support_history.json",
-      "sha256": "8813c2c228054871cdb876bcee28a00b03603854efdb000d21d4b55abdc1e7a5",
-      "bytes": 9658499,
-      "generatedAt": "2026-12-07T12:47:31.194458Z"
+      "sha256": "e3d57bfcf00c285627f3fcd1b29e1c38a99bb59601408922001ad8234b0b56f6",
+      "bytes": 9658498,
+      "generatedAt": "2026-12-07T13:03:03.312495Z"
     },
     {
       "id": "uefa_team_logos",
@@ -802,7 +802,7 @@
   "normalizedStatsDelta": {
     "schemaVersion": 1,
     "targetArtifactId": "domestic_normalized_fixture_stats",
-    "targetSha256": "386734c97e3555131b2c0fae09a84e50663213368486f9bcde9b1338b24331b5",
+    "targetSha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
     "transitions": [
       {
         "fromSha256": "6a7188d715de05734895cafa352ee6cb8b1e9e176d664e99c037656c09758cb9",
@@ -1132,6 +1132,67 @@
               "AGoalsPrevented": null,
               "HFreeKicks": null,
               "AFreeKicks": null
+            }
+          }
+        ]
+      },
+      {
+        "fromSha256": "386734c97e3555131b2c0fae09a84e50663213368486f9bcde9b1338b24331b5",
+        "toSha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
+        "removedFixtures": [],
+        "upserts": [
+          {
+            "fixture_id": 1565552,
+            "league_id": 333,
+            "league_code": "UKR",
+            "country": "Ukraine",
+            "league": "Premier League",
+            "season": "2026-2027",
+            "api_football_season": "2026",
+            "date": "2026-12-07",
+            "home_team": "Veres Rivne",
+            "away_team": "Livyi Bereh",
+            "stats": {
+              "HC1H": 2,
+              "AC1H": 1,
+              "HS": 6,
+              "AS": 11,
+              "HST": 4,
+              "AST": 5,
+              "HC": 5,
+              "AC": 5,
+              "HF": null,
+              "AF": null,
+              "HY": 2,
+              "AY": 2,
+              "HR": 0,
+              "AR": 0,
+              "HPossession": 37,
+              "APossession": 63,
+              "HSaves": null,
+              "ASaves": null,
+              "HPasses": null,
+              "APasses": null,
+              "HPassesAccurate": null,
+              "APassesAccurate": null,
+              "HxG": null,
+              "AxG": null,
+              "HShotsOffGoal": 2,
+              "AShotsOffGoal": 6,
+              "HBlockedShots": 0,
+              "ABlockedShots": 0,
+              "HShotsInsideBox": null,
+              "AShotsInsideBox": null,
+              "HShotsOutsideBox": null,
+              "AShotsOutsideBox": null,
+              "HOffsides": null,
+              "AOffsides": null,
+              "HPassAccuracy": null,
+              "APassAccuracy": null,
+              "HGoalsPrevented": null,
+              "AGoalsPrevented": null,
+              "HFreeKicks": 0,
+              "AFreeKicks": 0
             }
           }
         ]
