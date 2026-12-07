@@ -3,8 +3,8 @@
   "profile": "main",
   "repository": "Velliouras/StatMaker-Data",
   "branch": "main",
-  "contentVersion": "9db910de881ce2d8dba61ed1cfee89ef987dd445189f88a6ab723570f884d089",
-  "generatedAt": "2026-12-07T13:03:03.312495Z",
+  "contentVersion": "b0c48ef5d49cf7f87370c9ad5a84ecaf99766f6fdf6d855db0220b3f7c94a8fb",
+  "generatedAt": "2026-12-07T13:17:19.602973Z",
   "artifactCount": 9,
   "artifacts": [
     {
@@ -12,17 +12,17 @@
       "group": "history",
       "path": "data/statmaker/domestic_enriched/index.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/domestic_enriched/index.json",
-      "sha256": "cfd2543ba422bfedea859e21e45f05bd9edf8fbfe8aed7e4cab15a8cce6dd1ab",
+      "sha256": "20759477514f4338ffbd587b7792d1d8f741f2e39a93c35e9c2e76770e4c5158",
       "bytes": 74917,
-      "generatedAt": "2026-12-07T13:03:00Z"
+      "generatedAt": "2026-12-07T13:17:17Z"
     },
     {
       "id": "domestic_normalized_fixture_stats",
       "group": "history",
       "path": "data/api_football/domestic_normalized_fixture_stats.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/api_football/domestic_normalized_fixture_stats.json",
-      "sha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
-      "bytes": 9009869,
+      "sha256": "54bd800228f9a8d2fba8dc5c2d4f85d776d4cb8e5c97a226bfef76619d352409",
+      "bytes": 9011201,
       "generatedAt": ""
     },
     {
@@ -66,9 +66,9 @@
       "group": "support",
       "path": "data/statmaker/uefa_support_history.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/uefa_support_history.json",
-      "sha256": "e3d57bfcf00c285627f3fcd1b29e1c38a99bb59601408922001ad8234b0b56f6",
-      "bytes": 9658498,
-      "generatedAt": "2026-12-07T13:03:03.312495Z"
+      "sha256": "4dcbfd653bfaa40ad51f584a109ae3e136c995fb29d0b3b13ea7a9a7b4bdbc26",
+      "bytes": 9658502,
+      "generatedAt": "2026-12-07T13:17:19.602973Z"
     },
     {
       "id": "uefa_team_logos",
@@ -802,7 +802,7 @@
   "normalizedStatsDelta": {
     "schemaVersion": 1,
     "targetArtifactId": "domestic_normalized_fixture_stats",
-    "targetSha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
+    "targetSha256": "54bd800228f9a8d2fba8dc5c2d4f85d776d4cb8e5c97a226bfef76619d352409",
     "transitions": [
       {
         "fromSha256": "6a7188d715de05734895cafa352ee6cb8b1e9e176d664e99c037656c09758cb9",
@@ -1179,6 +1179,67 @@
               "AxG": null,
               "HShotsOffGoal": 2,
               "AShotsOffGoal": 6,
+              "HBlockedShots": 0,
+              "ABlockedShots": 0,
+              "HShotsInsideBox": null,
+              "AShotsInsideBox": null,
+              "HShotsOutsideBox": null,
+              "AShotsOutsideBox": null,
+              "HOffsides": null,
+              "AOffsides": null,
+              "HPassAccuracy": null,
+              "APassAccuracy": null,
+              "HGoalsPrevented": null,
+              "AGoalsPrevented": null,
+              "HFreeKicks": 0,
+              "AFreeKicks": 0
+            }
+          }
+        ]
+      },
+      {
+        "fromSha256": "fe6919a480f9045de0d11db415827633cd55ca5c286e4eaeb849621b97c8e4d1",
+        "toSha256": "54bd800228f9a8d2fba8dc5c2d4f85d776d4cb8e5c97a226bfef76619d352409",
+        "removedFixtures": [],
+        "upserts": [
+          {
+            "fixture_id": 1565547,
+            "league_id": 333,
+            "league_code": "UKR",
+            "country": "Ukraine",
+            "league": "Premier League",
+            "season": "2026-2027",
+            "api_football_season": "2026",
+            "date": "2026-12-07",
+            "home_team": "Zorya Luhansk",
+            "away_team": "Kudrivka",
+            "stats": {
+              "HC1H": 3,
+              "AC1H": 2,
+              "HS": 24,
+              "AS": 3,
+              "HST": 12,
+              "AST": 1,
+              "HC": 5,
+              "AC": 2,
+              "HF": null,
+              "AF": null,
+              "HY": 1,
+              "AY": 3,
+              "HR": 0,
+              "AR": 1,
+              "HPossession": 31,
+              "APossession": 69,
+              "HSaves": null,
+              "ASaves": null,
+              "HPasses": null,
+              "APasses": null,
+              "HPassesAccurate": null,
+              "APassesAccurate": null,
+              "HxG": null,
+              "AxG": null,
+              "HShotsOffGoal": 12,
+              "AShotsOffGoal": 2,
               "HBlockedShots": 0,
               "ABlockedShots": 0,
               "HShotsInsideBox": null,
