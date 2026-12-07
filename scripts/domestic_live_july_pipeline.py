@@ -393,7 +393,16 @@ def _published_stats_continuity_rows(
         output_path = str(previous.get("output_path") or "").strip()
         if output_path and not (ROOT / output_path).is_file():
             continue
-        if code in refreshed_codes:
+        legacy_history = (
+            code in scope_payload.get("publishedHistoryExceptionLeagueCodes", [])
+            and previous.get("lifecycle") == "schedule_only"
+            and previous.get("betting_enabled") is False
+            and season.isdigit() and len(season) == 4
+            and any(c == code and y > season for c, y in refreshed_keys)
+            and output_path and previous.get("cache_path")
+            and (ROOT / previous["cache_path"]).is_file()
+        )
+        if code in refreshed_codes and not legacy_history:
             snapshot = frozen.get(f"{code}:{season}") or {}
             cache_path = str(previous.get("cache_path") or "").strip()
             if (not season or previous.get("stats_role") != "historical_support"

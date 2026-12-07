@@ -91,6 +91,7 @@ RULES: dict[str, LeagueRule] = {
     "F2": LeagueRule(ORDERED, 1, format_label="Double round-robin"),
     "D1": LeagueRule(ORDERED, 1, format_label="Double round-robin"),
     "D2": LeagueRule(ORDERED, 1, format_label="Double round-robin"),
+    "G2": LeagueRule(ORDERED, 1, format_label="30-round double round-robin"),
     "G1": LeagueRule(
         ORDERED, 1,
         (StageSpec(4, ORDERED, 1), StageSpec(4, ORDERED, 1), StageSpec(6, ORDERED, 1)),

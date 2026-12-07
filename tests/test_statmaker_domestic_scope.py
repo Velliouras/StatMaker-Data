@@ -17,12 +17,12 @@ EXPANSION_CODES = {
 
 
 class StatMakerDomesticScopeTest(unittest.TestCase):
-    def test_stats_universe_contains_exactly_sixty_nine_leagues(self):
-        self.assertEqual(69, len(scope.stats_universe_codes()))
+    def test_stats_universe_contains_exactly_seventy_leagues(self):
+        self.assertEqual(70, len(scope.stats_universe_codes()))
 
     def test_odds_universe_contains_exactly_sixty_nine_leagues(self):
         self.assertEqual(69, len(scope.odds_universe_codes()))
-        self.assertEqual(scope.stats_universe_codes(), scope.odds_universe_codes())
+        self.assertEqual(scope.stats_universe_codes() - {"G2"}, scope.odds_universe_codes())
 
     def test_core_odds_scope_remains_exactly_twenty_seven_priority_leagues(self):
         self.assertEqual(27, len(scope.included_codes()))

@@ -132,8 +132,8 @@ jobs:
           odds_codes = {normalize(item.get('leagueCode')) for item in odds.get('leagues', [])}
           normalized_codes = {normalize(item.get('league_code')) for item in normalized.get('fixtures', [])}
 
-          if len(stats_universe) != 69:
-              raise SystemExit(f'Stats universe contract must contain 69 leagues, got {len(stats_universe)}')
+          if len(stats_universe) != 70 or 'G2' not in stats_universe:
+              raise SystemExit(f'Stats universe contract must contain 70 leagues including G2, got {len(stats_universe)}')
           if len(expansion) != 16 or not expansion.issubset(stats_universe):
               raise SystemExit(f'Top-flight expansion contract must contain 16 in-scope leagues, got {len(expansion)}')
           if len(core_odds) != 27:
@@ -155,6 +155,8 @@ jobs:
           exception_rows = [
               item for item in index.get('leagues', [])
               if normalize(item.get('league_code')) in history_exceptions
+              and (normalize(item.get('league_code')) not in stats_universe
+                   or item.get('lifecycle') == 'schedule_only')
           ]
           bad_history_exceptions = [
               normalize(item.get('league_code'))
