@@ -3,8 +3,8 @@
   "profile": "main",
   "repository": "Velliouras/StatMaker-Data",
   "branch": "main",
-  "contentVersion": "81406030cdd961e80bf3c4c903d9eba583c01896de7337e3c882ecf2c7a6e674",
-  "generatedAt": "2026-12-07T17:12:43Z",
+  "contentVersion": "4b1c67bf94027ec7b9f37096d732d1a47f782db771c06ef8217be27907b871fe",
+  "generatedAt": "2026-12-07T17:17:19.839319Z",
   "artifactCount": 9,
   "artifacts": [
     {
@@ -12,17 +12,17 @@
       "group": "history",
       "path": "data/statmaker/domestic_enriched/index.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/domestic_enriched/index.json",
-      "sha256": "886fca7f938592b7ed48e559bf71aa1ed46a6c402b5bd1e9f0fa742b14b0bef1",
+      "sha256": "cf11ebb6fb6a8b77525893d294676203bc1ab1f6206fc15be0b03e652be3657a",
       "bytes": 74922,
-      "generatedAt": "2026-12-07T17:02:48Z"
+      "generatedAt": "2026-12-07T17:17:15Z"
     },
     {
       "id": "domestic_normalized_fixture_stats",
       "group": "history",
       "path": "data/api_football/domestic_normalized_fixture_stats.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/api_football/domestic_normalized_fixture_stats.json",
-      "sha256": "3d65c4527dac140af27d870642957526a6a98d97bb4e9bf22d4f9f54f9741c9d",
-      "bytes": 9322043,
+      "sha256": "a0050a2ddb657c808f7f88b5c22cc750a336ff8c37233d7eb41e17951ab9e769",
+      "bytes": 9323333,
       "generatedAt": ""
     },
     {
@@ -66,9 +66,9 @@
       "group": "support",
       "path": "data/statmaker/uefa_support_history.json",
       "url": "https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/data/statmaker/uefa_support_history.json",
-      "sha256": "1847a453f992509b653b08c07b48b9b6c49b33e5b6fe607aa4362370a264cd63",
-      "bytes": 9658853,
-      "generatedAt": "2026-12-07T17:02:51.982070Z"
+      "sha256": "3ddc3d80e33237b0fad1fbaae68f9a04a05da3740d003c289c9a0363cd088d03",
+      "bytes": 9658847,
+      "generatedAt": "2026-12-07T17:17:19.839319Z"
     },
     {
       "id": "uefa_team_logos",
@@ -801,7 +801,7 @@
   "normalizedStatsDelta": {
     "schemaVersion": 1,
     "targetArtifactId": "domestic_normalized_fixture_stats",
-    "targetSha256": "3d65c4527dac140af27d870642957526a6a98d97bb4e9bf22d4f9f54f9741c9d",
+    "targetSha256": "a0050a2ddb657c808f7f88b5c22cc750a336ff8c37233d7eb41e17951ab9e769",
     "transitions": [
       {
         "fromSha256": "6a7188d715de05734895cafa352ee6cb8b1e9e176d664e99c037656c09758cb9",
@@ -14079,6 +14079,67 @@
               "AGoalsPrevented": null,
               "HFreeKicks": null,
               "AFreeKicks": null
+            }
+          }
+        ]
+      },
+      {
+        "fromSha256": "3d65c4527dac140af27d870642957526a6a98d97bb4e9bf22d4f9f54f9741c9d",
+        "toSha256": "a0050a2ddb657c808f7f88b5c22cc750a336ff8c37233d7eb41e17951ab9e769",
+        "removedFixtures": [],
+        "upserts": [
+          {
+            "fixture_id": 1570048,
+            "league_id": 141,
+            "league_code": "SP2",
+            "country": "Spain",
+            "league": "Segunda División",
+            "season": "2026-2027",
+            "api_football_season": "2026",
+            "date": "2026-12-07",
+            "home_team": "Burgos",
+            "away_team": "Cadiz",
+            "stats": {
+              "HC1H": 5,
+              "AC1H": 2,
+              "HS": 19,
+              "AS": 13,
+              "HST": 7,
+              "AST": 5,
+              "HC": 7,
+              "AC": 3,
+              "HF": 17,
+              "AF": 12,
+              "HY": 2,
+              "AY": 3,
+              "HR": 0,
+              "AR": 0,
+              "HPossession": 47,
+              "APossession": 53,
+              "HSaves": 2,
+              "ASaves": 3,
+              "HPasses": 378,
+              "APasses": 432,
+              "HPassesAccurate": 295,
+              "APassesAccurate": 357,
+              "HxG": 2,
+              "AxG": 1.35,
+              "HShotsOffGoal": 4,
+              "AShotsOffGoal": 6,
+              "HBlockedShots": 8,
+              "ABlockedShots": 2,
+              "HShotsInsideBox": 8,
+              "AShotsInsideBox": 8,
+              "HShotsOutsideBox": 11,
+              "AShotsOutsideBox": 5,
+              "HOffsides": 1,
+              "AOffsides": 0,
+              "HPassAccuracy": null,
+              "APassAccuracy": null,
+              "HGoalsPrevented": null,
+              "AGoalsPrevented": null,
+              "HFreeKicks": 12,
+              "AFreeKicks": 17
             }
           }
         ]
