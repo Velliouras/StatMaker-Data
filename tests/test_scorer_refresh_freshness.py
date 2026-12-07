@@ -131,6 +131,37 @@ class ScorerArchiveCheckoutTests(unittest.TestCase):
             "output_path": "data/statmaker/domestic_enriched/england_2026.json",
         }]}))
 
+    def test_checkout_and_builder_use_active_greek_second_tier_archive(self):
+        from build_statmaker_schedule_scorers import canonical_index
+
+        prefix = "data/statmaker/domestic_enriched/"
+        historical = prefix + "greece_super_league_2_2025.json"
+        current = prefix + "greece_super_league_2_2026.json"
+        (self.root / (prefix + "index.json")).write_text(json.dumps({
+            "schema_version": 3,
+            "leagues": [
+                {"league_code": "G2", "app_season": "2025-2026",
+                 "lifecycle": "schedule_only", "output_path": historical},
+                {"league_code": "G2", "app_season": "2026-2027",
+                 "lifecycle": "active", "stats_role": "historical_support",
+                 "output_path": current},
+            ],
+        }))
+        with patch.object(archive_sources.subprocess, "run",
+                          return_value=subprocess.CompletedProcess([], 0, "", "")) as run:
+            archive_sources.include_current_archives(self.root)
+
+        self.assertEqual("/" + current + "\n", run.call_args.kwargs["input"])
+        # Sparse checkout has left the older archive out of the working tree.
+        (self.root / current).write_text(json.dumps({
+            "competition": {"league_code": "G2"},
+            "matches": [{"fixture_id": 25, "status": "FT", "home_goals": 2,
+                         "away_goals": 0, "home_team": "Home", "away_team": "Away"}],
+        }))
+        leagues, fixtures = canonical_index(self.root)
+        self.assertEqual(current, leagues["G2"]["output_path"])
+        self.assertEqual(2, fixtures["25"]["totalGoals"])
+
     def test_transient_checkout_retries_with_http11_and_same_selected_paths(self):
         failed = subprocess.CompletedProcess([], 128, "", "Error in the HTTP2 framing layer")
         success = subprocess.CompletedProcess([], 0, "", "")

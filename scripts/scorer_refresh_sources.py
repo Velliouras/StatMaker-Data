@@ -52,19 +52,26 @@ def recent_final(root, entry, now, hours=6):
     return False
 
 
-def include_current_archives(root):
+def select_scorer_archives(rows):
+    """Use the same canonical source in sparse checkout and scorer builds."""
     selected = {}
-    for row in load(root / "data/statmaker/domestic_enriched/index.json").get("leagues", []):
-        code = row.get("league_code")
-        if not code:
+    for row in rows:
+        code = str(row.get("league_code") or "")
+        path = str(row.get("output_path") or "")
+        if (not code or not path.startswith("data/statmaker/domestic_enriched/")
+                or ".." in Path(path).parts):
             continue
         old = selected.get(code)
         rank = lambda r: (r.get("stats_role") == "current_target", str(r.get("app_season", "")))
         if old is None or rank(row) > rank(old):
             selected[code] = row
-    paths = sorted({"/" + row["output_path"] for row in selected.values()
-                    if str(row.get("output_path", "")).startswith("data/statmaker/domestic_enriched/")
-                    and ".." not in Path(row["output_path"]).parts})
+    return selected
+
+
+def include_current_archives(root):
+    index = load(root / "data/statmaker/domestic_enriched/index.json")
+    selected = select_scorer_archives(index.get("leagues", []))
+    paths = sorted({"/" + row["output_path"] for row in selected.values()})
     if paths:
         command = ["git", "-c", "http.version=HTTP/1.1", "sparse-checkout", "add", "--stdin"]
         transient_errors = (

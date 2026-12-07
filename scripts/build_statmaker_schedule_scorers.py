@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-from scorer_refresh_sources import priority_completed
+from scorer_refresh_sources import priority_completed, select_scorer_archives
 
 TOP_LEAGUES = ("E0", "SP1", "I1", "D1", "F1", "G1")
 COMPLETED = {"FT", "AET", "PEN"}
@@ -59,18 +59,7 @@ def canonical_index(root: Path):
     index = read_json(root / "data/statmaker/domestic_enriched/index.json")
     if index.get("schema_version") != 3:
         raise ValueError("Unrecognized fixture source index")
-    leagues = {}
-    for item in index.get("leagues", []):
-        code = str(item.get("league_code") or "")
-        path = str(item.get("output_path") or "")
-        if not code or not path.startswith("data/statmaker/domestic_enriched/") or ".." in Path(path).parts:
-            continue
-        previous = leagues.get(code)
-        if (previous is None or
-                (item.get("stats_role") == "current_target" and previous.get("stats_role") != "current_target") or
-                (item.get("stats_role") == previous.get("stats_role") and
-                 str(item.get("app_season", "")) > str(previous.get("app_season", "")))):
-            leagues[code] = item
+    leagues = select_scorer_archives(index.get("leagues", []))
     fixtures = {}
     for code, league in leagues.items():
         path = root / league["output_path"]
