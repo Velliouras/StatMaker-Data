@@ -248,6 +248,14 @@ def build_live_registry(
             continue
 
         all_seasons = seasons_map.get(league_id, [])
+        # A verified opening fixture can precede the provider's nominal season start.
+        first_dates = domestic.get("firstFixtureDateBySeason", {})
+        if first_dates:
+            all_seasons = [
+                {**season, "start": min(season["start"], first_dates[str(season["year"])])}
+                if season.get("start") and str(season.get("year")) in first_dates else season
+                for season in all_seasons
+            ]
         target_choice = select_target_season(all_seasons, today)
         if target_choice is None:
             continue

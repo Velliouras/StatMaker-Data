@@ -16,6 +16,16 @@ class StatsUniverseRegistryTest(unittest.TestCase):
     def season(year, start, end):
         return {"year": year, "start": start, "end": end}
 
+    def test_greek_second_tier_includes_the_verified_opening_fixture(self):
+        league = {"leagueCode": "G2", "apiFootballLeagueId": 494, "country": "Greece",
+                  "firstFixtureDateBySeason": {"2026": "2026-09-05"}}
+        catalog = [{"league": {"id": 494, "type": "League"}, "country": {"name": "Greece"},
+                    "seasons": [self.season(2026, "2026-09-06", "2027-04-11")]}]
+        rows = registry.pipeline.build_live_registry({"leagues": [league]}, {}, catalog, dt.date(2026, 9, 5))
+        self.assertEqual("2026-09-05", rows[0]["targetSeasonStart"])
+        self.assertEqual("2026-09-05", rows[0]["historySeasonStart"])
+        self.assertEqual("2026-09-06", catalog[0]["seasons"][0]["start"])
+
     def test_active_season_is_selected(self):
         result = registry.select_target_season_rolling(
             [self.season(2026, "2026-03-01", "2026-11-30")],
