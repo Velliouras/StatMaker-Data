@@ -13,8 +13,16 @@ class UatLedgerWriterOwnershipTest(unittest.TestCase):
     def test_uat_has_own_fast_publication_workflow(self):
         self.assertIn("canonical_recommendation_ledger_uat_hybrid.json",UAT)
         self.assertIn("UAT_VALUE_FIRST_LEDGER_EMPTY_REFUSING_PUBLISH",UAT)
-    def test_uat_refresh_is_scheduled_without_heavy_publisher(self):
-        self.assertIn("cron:",UAT)
-        self.assertIn("--uat-hybrid --backfill-dates 0",UAT)
+    def test_legacy_uat_publisher_is_manual_on_main(self):
+        triggers = UAT.split("\npermissions:", 1)[0]
+        self.assertIn("  workflow_dispatch:", triggers)
+        self.assertNotIn("  schedule:", triggers)
+        verify, repair = UAT.split("\n  repair:\n", 1)
+        self.assertIn("  push:", triggers)
+        self.assertIn("  verify:\n", verify)
+        self.assertNotIn("git push", verify)
+        self.assertIn("needs: verify", repair)
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", repair)
+        self.assertIn("--uat-hybrid --backfill-dates 0", repair)
 
 if __name__=='__main__':unittest.main()

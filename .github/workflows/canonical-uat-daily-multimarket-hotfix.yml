@@ -1,36 +1,44 @@
 name: Canonical UAT Daily Multi-Market Hotfix
 on:
-  schedule:
-    - cron: '11,41 * * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/canonical-uat-daily-multimarket-hotfix.yml'
       - 'scripts/materialize_canonical_recommendation_ledger.py'
+      - 'tests/test_canonical_daily_multi_market.py'
       - 'tests/test_value_first_uat_ledger.py'
       - 'tests/test_uat_ledger_writer_ownership.py'
 
 permissions:
-  contents: write
-
-concurrency:
-  group: statmaker-uat-daily-multimarket-hotfix
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  repair:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 150
       - name: Verify all independent market recommendations
         run: python -m unittest discover -s tests -p 'test_canonical_daily_multi_market.py' -v
       - name: Test UAT Value-First selector and publisher ownership
         run: |
           python -m unittest discover -s tests -p 'test_value_first_uat_ledger.py' -v
           python -m unittest discover -s tests -p 'test_uat_ledger_writer_ownership.py' -v
+
+  repair:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency:
+      group: statmaker-uat-daily-multimarket-hotfix
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 150
       - name: Rebuild ONLY UAT Value-First canonical Daily ledger
         run: |
           set -euo pipefail
