@@ -1,12 +1,12 @@
 # API-Football domestic fixture history/statistics fetch
 
-Generated at: `2026-12-07T20:55:10Z`
+Generated at: `2026-12-08T07:51:59Z`
 Requests used: `3` / `48`
 
 API-Football is the active domestic historical/stat source. Football-Data CSV is inactive archive/fallback.
 
 | Country | League | Season | API league ID | Completed fixtures found | Already cached | Newly fetched | Metadata refreshed | Missing scores | Missing stats responses | Requests used | Fixture query used | Fixtures returned | Cache path | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| France | Ligue 1 | 2026 | 61 | 117 | 117 | 0 | 117 | 0 | 0 | 1 | league+season:2026 | 306 | data/api_football/fixture_stats/france/ligue-1/2026/fixture_stats.json | league+season:2026 returned=306 completed=117 |
-| Italy | Serie A | 2026 | 135 | 139 | 139 | 0 | 139 | 0 | 0 | 1 | league+season:2026 | 380 | data/api_football/fixture_stats/italy/serie-a/2026/fixture_stats.json | league+season:2026 returned=380 completed=139 |
-| Germany | Bundesliga | 2026 | 78 | 108 | 108 | 0 | 108 | 0 | 0 | 1 | league+season:2026 | 306 | data/api_football/fixture_stats/germany/bundesliga/2026/fixture_stats.json | league+season:2026 returned=306 completed=108 |
+| Spain | La Liga | 2026 | 140 | 151 | 151 | 0 | 151 | 0 | 0 | 1 | league+season:2026 | 380 | data/api_football/fixture_stats/spain/la-liga/2026/fixture_stats.json | league+season:2026 returned=380 completed=151 |
+| England | Premier League | 2026 | 39 | 140 | 140 | 0 | 140 | 0 | 0 | 1 | league+season:2026 | 380 | data/api_football/fixture_stats/england/premier-league/2026/fixture_stats.json | league+season:2026 returned=380 completed=140 |
+| Greece | Super League | 2026 | 197 | 89 | 89 | 0 | 89 | 0 | 0 | 1 | league+season:2026 | 182 | data/api_football/fixture_stats/greece/super-league/2026/fixture_stats.json | league+season:2026 returned=182 completed=89 |
