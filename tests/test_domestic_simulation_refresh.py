@@ -51,6 +51,22 @@ class DomesticSimulationRefreshTest(unittest.TestCase):
                 rows = sim.current_season_fixtures(league, {'fixtures': [regular, playoff]})
                 self.assertEqual([regular], rows)
 
+    def test_korean_promotion_final_is_not_a_league_table_fixture(self):
+        league = entry('KOR')
+        league['target_season_start'] = '2026-01-01'
+        regular, championship, relegation, playoff = [final(i) for i in range(1, 5)]
+        for fixture, phase in zip(
+            (regular, championship, relegation, playoff),
+            ('Regular Season - 33', 'Championship Group - 34', 'Relegation Group - 34', 'Final'),
+        ):
+            fixture['source_league'] = {'round': phase}
+        playoff['home_team'] = 'Seoul E-Land FC'
+        rows = sim.current_season_fixtures(
+            league, {'fixtures': [regular, championship, relegation, playoff]}
+        )
+        self.assertEqual([regular, championship, relegation], rows)
+        self.assertNotIn(sim.norm('Seoul E-Land FC'), sim.build_table(rows))
+
     def test_missing_current_elo_requests_recovery_before_fingerprinting(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'outputs'

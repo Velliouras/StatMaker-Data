@@ -224,6 +224,7 @@ TABLE_PHASE_PREFIXES = {
     "SWE2": ("regular season",),
     "FIN": ("regular season", "championship group", "relegation group"),
     "FIN2": ("regular season", "group stage"),
+    "KOR": ("regular season", "championship group", "relegation group"),
 }
 
 def is_simulation_current_entry(row: dict[str, Any]) -> bool:
@@ -383,9 +384,8 @@ def current_season_fixtures(entry: dict[str, Any], payload: dict[str, Any]) -> l
     for row in (payload.get("fixtures") or []):
         if not isinstance(row, dict):
             continue
-        # Finnish endpoints also contain cross-division playoff ties. The two
-        # legs can have different phase labels (Relegation, then Final). Only
-        # the documented table phases contribute points or define the roster.
+        # Some endpoints also contain cross-division promotion/relegation ties.
+        # Only the documented table phases contribute points or define the roster.
         source = row.get("source_league")
         round_name = str(source.get("round") or "").strip().casefold() if isinstance(source, dict) else ""
         code = str(entry.get("league_code") or "").upper()
