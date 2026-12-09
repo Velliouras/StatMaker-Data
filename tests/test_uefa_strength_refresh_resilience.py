@@ -26,6 +26,27 @@ class StrengthRefreshResilienceTest(unittest.TestCase):
             sourceAsOf=stamp.isoformat(),fetchedAt=stamp.isoformat(),clubs=[])))
         return self.path.read_bytes()
 
+    def test_explicit_alternate_catalog_label_keeps_federation_and_rejects_ambiguity(self):
+        self.anchor(timedelta(days=1))
+        alias_path = self.root / "config/uefa_clubelo_aliases.json"
+        alias_path.parent.mkdir()
+        alias_path.write_text(json.dumps({"teams": {"Kairat Almaty": {
+            "name": "FK Kairat", "alternateNames": ["Kairat"], "country": "KAZ"
+        }}}))
+        data = json.loads(self.path.read_text())
+        previous = dict(name="FK Kairat", country="KAZ", elo=1444)
+        current = dict(name="Kairat", country="KAZ", elo=1462)
+        wrong_country = dict(name="Kairat", country="GEO", elo=1300)
+        for expected in (previous, current):
+            data["clubs"] = [expected, wrong_country]
+            self.path.write_text(json.dumps(data))
+            self.assertEqual(expected, source.load_catalog(self.root)[1]["Kairat Almaty"])
+        for rows in ([wrong_country], [previous, current]):
+            data["clubs"] = rows
+            self.path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(source.ClubStrengthCoverageError, "Kairat Almaty"):
+                source.load_catalog(self.root)
+
     def test_recent_verified_cache_survives_403_without_faking_fetched_time(self):
         previous=self.anchor(timedelta(days=2))
         with patch.object(source,'load_catalog'),patch.object(source.urllib.request,'urlopen',side_effect=self.offline) as fetch:

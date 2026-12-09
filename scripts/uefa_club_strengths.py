@@ -79,7 +79,8 @@ def load_catalog(root=ROOT):
             indexed[(row["country"], norm(row["name"]))].append(row)
     mapped = {}
     for canonical, source in aliases.items():
-        rows = indexed[(source["country"], norm(source["name"]))]
+        names = {norm(name) for name in (source["name"], *source.get("alternateNames", ()))}
+        rows = [row for name in names for row in indexed[(source["country"], name)]]
         unique = {(r["country"], r["name"], float(r["elo"])) for r in rows}
         if len(unique) != 1:
             raise ClubStrengthCoverageError(f"Missing/ambiguous club strength: {canonical}")
