@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-10T22:02:05+00:00",
+  "generatedAtUTC": "2026-12-10T22:31:24+00:00",
   "leagueCode": "EL",
   "country": "UEFA",
   "competition": "Europa League",
@@ -4569,12 +4569,19 @@
       "away_team_id": 549,
       "home_logo": "https://media.api-sports.io/football/teams/168.png",
       "away_logo": "https://media.api-sports.io/football/teams/549.png",
-      "status": "2H",
-      "home_goals": 3,
+      "status": "FT",
+      "home_goals": 4,
       "away_goals": 0,
       "venue": "BayArena",
       "league_code": "EL",
-      "normalized_stats": {}
+      "normalized_stats": {
+        "HPenTaken": 0,
+        "HPenScored": 0,
+        "HPenMissed": 0,
+        "APenTaken": 0,
+        "APenScored": 0,
+        "APenMissed": 0
+      }
     },
     {
       "fixture_id": 1636230,
@@ -5395,6 +5402,19 @@
     },
     {
       "rank": 2,
+      "team": "Leverkusen",
+      "teamId": 168,
+      "teamLogo": "https://media.api-sports.io/football/teams/168.png",
+      "played": 6,
+      "wins": 5,
+      "draws": 0,
+      "losses": 1,
+      "goalsFor": 14,
+      "goalsAgainst": 1,
+      "points": 15
+    },
+    {
+      "rank": 3,
       "team": "Benfica",
       "teamId": 211,
       "teamLogo": "https://media.api-sports.io/football/teams/211.png",
@@ -5407,7 +5427,7 @@
       "points": 15
     },
     {
-      "rank": 3,
+      "rank": 4,
       "team": "Bournemouth",
       "teamId": 35,
       "teamLogo": "https://media.api-sports.io/football/teams/35.png",
@@ -5420,7 +5440,7 @@
       "points": 15
     },
     {
-      "rank": 4,
+      "rank": 5,
       "team": "Ferencvarosi TC",
       "teamId": 651,
       "teamLogo": "https://media.api-sports.io/football/teams/651.png",
@@ -5433,7 +5453,7 @@
       "points": 13
     },
     {
-      "rank": 5,
+      "rank": 6,
       "team": "NEC Nijmegen",
       "teamId": 413,
       "teamLogo": "https://media.api-sports.io/football/teams/413.png",
@@ -5444,19 +5464,6 @@
       "goalsFor": 14,
       "goalsAgainst": 12,
       "points": 13
-    },
-    {
-      "rank": 6,
-      "team": "Leverkusen",
-      "teamId": 168,
-      "teamLogo": "https://media.api-sports.io/football/teams/168.png",
-      "played": 5,
-      "wins": 4,
-      "draws": 0,
-      "losses": 1,
-      "goalsFor": 10,
-      "goalsAgainst": 1,
-      "points": 12
     },
     {
       "rank": 7,
@@ -5515,12 +5522,12 @@
       "team": "Beşiktaş",
       "teamId": 549,
       "teamLogo": "https://media.api-sports.io/football/teams/549.png",
-      "played": 5,
+      "played": 6,
       "wins": 3,
       "draws": 1,
-      "losses": 1,
+      "losses": 2,
       "goalsFor": 13,
-      "goalsAgainst": 9,
+      "goalsAgainst": 13,
       "points": 10
     },
     {
@@ -8606,6 +8613,42 @@
       "penalty": false
     },
     {
+      "fixtureId": "1636226",
+      "team": "Leverkusen",
+      "player": "Afonso Moreira",
+      "minute": 18,
+      "extraMinute": 0,
+      "ownGoal": false,
+      "penalty": false
+    },
+    {
+      "fixtureId": "1636226",
+      "team": "Leverkusen",
+      "player": "Christian Kofane",
+      "minute": 55,
+      "extraMinute": 0,
+      "ownGoal": false,
+      "penalty": false
+    },
+    {
+      "fixtureId": "1636226",
+      "team": "Leverkusen",
+      "player": "Jarell Quansah",
+      "minute": 86,
+      "extraMinute": 0,
+      "ownGoal": false,
+      "penalty": false
+    },
+    {
+      "fixtureId": "1636226",
+      "team": "Leverkusen",
+      "player": "Jarell Quansah",
+      "minute": 90,
+      "extraMinute": 1,
+      "ownGoal": false,
+      "penalty": false
+    },
+    {
       "fixtureId": "1636230",
       "team": "Benfica",
       "player": "Vangelis Pavlidis",
@@ -8888,8 +8931,8 @@
   "scorers": {
     "verified": true,
     "season": 2026,
-    "completedFixtures": 107,
-    "verifiedFixtures": 107,
+    "completedFixtures": 108,
+    "verifiedFixtures": 108,
     "players": [
       {
         "player": "Bryan Linssen",
@@ -9084,6 +9127,11 @@
       {
         "player": "Hugo Alvarez Antunez",
         "team": "Celta",
+        "goals": 2
+      },
+      {
+        "player": "Jarell Quansah",
+        "team": "Leverkusen",
         "goals": 2
       },
       {
@@ -9287,6 +9335,11 @@
         "goals": 1
       },
       {
+        "player": "Afonso Moreira",
+        "team": "Leverkusen",
+        "goals": 1
+      },
+      {
         "player": "Aitor Cantalapiedra",
         "team": "OFI Crete",
         "goals": 1
@@ -9409,6 +9462,11 @@
       {
         "player": "Chris Richards",
         "team": "Crystal Palace",
+        "goals": 1
+      },
+      {
+        "player": "Christian Kofane",
+        "team": "Leverkusen",
         "goals": 1
       },
       {
@@ -10090,6 +10148,19 @@
     },
     {
       "rank": 2,
+      "team": "Benfica",
+      "teamId": 211,
+      "teamLogo": "https://media.api-sports.io/football/teams/211.png",
+      "played": 6,
+      "wins": 5,
+      "draws": 0,
+      "losses": 1,
+      "goalsFor": 19,
+      "goalsAgainst": 8,
+      "points": 15
+    },
+    {
+      "rank": 3,
       "team": "Bournemouth",
       "teamId": 35,
       "teamLogo": "https://media.api-sports.io/football/teams/35.png",
@@ -10102,20 +10173,20 @@
       "points": 15
     },
     {
-      "rank": 3,
+      "rank": 4,
       "team": "Ferencvarosi TC",
       "teamId": 651,
       "teamLogo": "https://media.api-sports.io/football/teams/651.png",
-      "played": 5,
+      "played": 6,
       "wins": 4,
       "draws": 1,
-      "losses": 0,
-      "goalsFor": 11,
-      "goalsAgainst": 3,
+      "losses": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 5,
       "points": 13
     },
     {
-      "rank": 4,
+      "rank": 5,
       "team": "NEC Nijmegen",
       "teamId": 413,
       "teamLogo": "https://media.api-sports.io/football/teams/413.png",
@@ -10128,7 +10199,7 @@
       "points": 13
     },
     {
-      "rank": 5,
+      "rank": 6,
       "team": "Leverkusen",
       "teamId": 168,
       "teamLogo": "https://media.api-sports.io/football/teams/168.png",
@@ -10141,20 +10212,20 @@
       "points": 12
     },
     {
-      "rank": 6,
-      "team": "Benfica",
-      "teamId": 211,
-      "teamLogo": "https://media.api-sports.io/football/teams/211.png",
-      "played": 5,
-      "wins": 4,
-      "draws": 0,
-      "losses": 1,
-      "goalsFor": 13,
-      "goalsAgainst": 7,
+      "rank": 7,
+      "team": "Union SG",
+      "teamId": 1393,
+      "teamLogo": "https://media.api-sports.io/football/teams/1393.png",
+      "played": 6,
+      "wins": 3,
+      "draws": 3,
+      "losses": 0,
+      "goalsFor": 14,
+      "goalsAgainst": 6,
       "points": 12
     },
     {
-      "rank": 7,
+      "rank": 8,
       "team": "AZ Alkmaar",
       "teamId": 201,
       "teamLogo": "https://media.api-sports.io/football/teams/201.png",
@@ -10165,19 +10236,6 @@
       "goalsFor": 12,
       "goalsAgainst": 6,
       "points": 12
-    },
-    {
-      "rank": 8,
-      "team": "Union SG",
-      "teamId": 1393,
-      "teamLogo": "https://media.api-sports.io/football/teams/1393.png",
-      "played": 5,
-      "wins": 3,
-      "draws": 2,
-      "losses": 0,
-      "goalsFor": 12,
-      "goalsAgainst": 4,
-      "points": 11
     },
     {
       "rank": 9,
@@ -10220,6 +10278,19 @@
     },
     {
       "rank": 12,
+      "team": "Salzburg",
+      "teamId": 571,
+      "teamLogo": "https://media.api-sports.io/football/teams/571.png",
+      "played": 6,
+      "wins": 3,
+      "draws": 1,
+      "losses": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 8,
+      "points": 10
+    },
+    {
+      "rank": 13,
       "team": "Crystal Palace",
       "teamId": 52,
       "teamLogo": "https://media.api-sports.io/football/teams/52.png",
@@ -10232,7 +10303,20 @@
       "points": 9
     },
     {
-      "rank": 13,
+      "rank": 14,
+      "team": "Milan",
+      "teamId": 489,
+      "teamLogo": "https://media.api-sports.io/football/teams/489.png",
+      "played": 6,
+      "wins": 3,
+      "draws": 0,
+      "losses": 3,
+      "goalsFor": 11,
+      "goalsAgainst": 9,
+      "points": 9
+    },
+    {
+      "rank": 15,
       "team": "Anderlecht",
       "teamId": 554,
       "teamLogo": "https://media.api-sports.io/football/teams/554.png",
@@ -10245,7 +10329,7 @@
       "points": 9
     },
     {
-      "rank": 14,
+      "rank": 16,
       "team": "Rennes",
       "teamId": 94,
       "teamLogo": "https://media.api-sports.io/football/teams/94.png",
@@ -10258,7 +10342,20 @@
       "points": 9
     },
     {
-      "rank": 15,
+      "rank": 17,
+      "team": "Lyon",
+      "teamId": 80,
+      "teamLogo": "https://media.api-sports.io/football/teams/80.png",
+      "played": 6,
+      "wins": 2,
+      "draws": 3,
+      "losses": 1,
+      "goalsFor": 8,
+      "goalsAgainst": 9,
+      "points": 9
+    },
+    {
+      "rank": 18,
       "team": "Celtic",
       "teamId": 247,
       "teamLogo": "https://media.api-sports.io/football/teams/247.png",
@@ -10271,46 +10368,46 @@
       "points": 9
     },
     {
-      "rank": 16,
-      "team": "Sunderland",
-      "teamId": 746,
-      "teamLogo": "https://media.api-sports.io/football/teams/746.png",
-      "played": 5,
+      "rank": 19,
+      "team": "Real Sociedad",
+      "teamId": 548,
+      "teamLogo": "https://media.api-sports.io/football/teams/548.png",
+      "played": 6,
       "wins": 2,
       "draws": 2,
-      "losses": 1,
-      "goalsFor": 5,
-      "goalsAgainst": 5,
+      "losses": 2,
+      "goalsFor": 13,
+      "goalsAgainst": 8,
       "points": 8
     },
     {
-      "rank": 17,
-      "team": "Lyon",
-      "teamId": 80,
-      "teamLogo": "https://media.api-sports.io/football/teams/80.png",
-      "played": 5,
+      "rank": 20,
+      "team": "Levski Sofia",
+      "teamId": 646,
+      "teamLogo": "https://media.api-sports.io/football/teams/646.png",
+      "played": 6,
       "wins": 2,
       "draws": 2,
-      "losses": 1,
-      "goalsFor": 6,
+      "losses": 2,
+      "goalsFor": 7,
       "goalsAgainst": 7,
       "points": 8
     },
     {
-      "rank": 18,
-      "team": "Levski Sofia",
-      "teamId": 646,
-      "teamLogo": "https://media.api-sports.io/football/teams/646.png",
-      "played": 5,
+      "rank": 21,
+      "team": "Sunderland",
+      "teamId": 746,
+      "teamLogo": "https://media.api-sports.io/football/teams/746.png",
+      "played": 6,
       "wins": 2,
-      "draws": 1,
+      "draws": 2,
       "losses": 2,
-      "goalsFor": 4,
-      "goalsAgainst": 4,
-      "points": 7
+      "goalsFor": 5,
+      "goalsAgainst": 8,
+      "points": 8
     },
     {
-      "rank": 19,
+      "rank": 22,
       "team": "GNK Dinamo",
       "teamId": 620,
       "teamLogo": "https://media.api-sports.io/football/teams/620.png",
@@ -10323,20 +10420,7 @@
       "points": 7
     },
     {
-      "rank": 20,
-      "team": "Salzburg",
-      "teamId": 571,
-      "teamLogo": "https://media.api-sports.io/football/teams/571.png",
-      "played": 5,
-      "wins": 2,
-      "draws": 1,
-      "losses": 2,
-      "goalsFor": 5,
-      "goalsAgainst": 8,
-      "points": 7
-    },
-    {
-      "rank": 21,
+      "rank": 23,
       "team": "Marseille",
       "teamId": 81,
       "teamLogo": "https://media.api-sports.io/football/teams/81.png",
@@ -10349,7 +10433,7 @@
       "points": 7
     },
     {
-      "rank": 22,
+      "rank": 24,
       "team": "Viktoria Plzeň",
       "teamId": 567,
       "teamLogo": "https://media.api-sports.io/football/teams/567.png",
@@ -10362,42 +10446,16 @@
       "points": 6
     },
     {
-      "rank": 23,
-      "team": "Milan",
-      "teamId": 489,
-      "teamLogo": "https://media.api-sports.io/football/teams/489.png",
-      "played": 5,
-      "wins": 2,
-      "draws": 0,
-      "losses": 3,
-      "goalsFor": 8,
-      "goalsAgainst": 9,
-      "points": 6
-    },
-    {
-      "rank": 24,
-      "team": "OFI Crete",
-      "teamId": 1124,
-      "teamLogo": "https://media.api-sports.io/football/teams/1124.png",
-      "played": 5,
-      "wins": 2,
-      "draws": 0,
-      "losses": 3,
-      "goalsFor": 6,
-      "goalsAgainst": 7,
-      "points": 6
-    },
-    {
       "rank": 25,
       "team": "Torreense",
       "teamId": 4799,
       "teamLogo": "https://media.api-sports.io/football/teams/4799.png",
-      "played": 5,
+      "played": 6,
       "wins": 2,
       "draws": 0,
-      "losses": 3,
-      "goalsFor": 8,
-      "goalsAgainst": 11,
+      "losses": 4,
+      "goalsFor": 10,
+      "goalsAgainst": 14,
       "points": 6
     },
     {
@@ -10428,16 +10486,16 @@
     },
     {
       "rank": 28,
-      "team": "Real Sociedad",
-      "teamId": 548,
-      "teamLogo": "https://media.api-sports.io/football/teams/548.png",
-      "played": 5,
-      "wins": 1,
-      "draws": 2,
-      "losses": 2,
-      "goalsFor": 10,
-      "goalsAgainst": 6,
-      "points": 5
+      "team": "OFI Crete",
+      "teamId": 1124,
+      "teamLogo": "https://media.api-sports.io/football/teams/1124.png",
+      "played": 6,
+      "wins": 2,
+      "draws": 0,
+      "losses": 4,
+      "goalsFor": 7,
+      "goalsAgainst": 13,
+      "points": 6
     },
     {
       "rank": 29,
@@ -10454,19 +10512,32 @@
     },
     {
       "rank": 30,
-      "team": "Sparta Praha",
-      "teamId": 628,
-      "teamLogo": "https://media.api-sports.io/football/teams/628.png",
-      "played": 5,
+      "team": "Lech Poznań",
+      "teamId": 347,
+      "teamLogo": "https://media.api-sports.io/football/teams/347.png",
+      "played": 6,
       "wins": 1,
-      "draws": 1,
+      "draws": 2,
       "losses": 3,
-      "goalsFor": 8,
-      "goalsAgainst": 10,
-      "points": 4
+      "goalsFor": 6,
+      "goalsAgainst": 15,
+      "points": 5
     },
     {
       "rank": 31,
+      "team": "Sparta Praha",
+      "teamId": 628,
+      "teamLogo": "https://media.api-sports.io/football/teams/628.png",
+      "played": 6,
+      "wins": 1,
+      "draws": 1,
+      "losses": 4,
+      "goalsFor": 8,
+      "goalsAgainst": 11,
+      "points": 4
+    },
+    {
+      "rank": 32,
       "team": "Celta",
       "teamId": 538,
       "teamLogo": "https://media.api-sports.io/football/teams/538.png",
@@ -10479,7 +10550,7 @@
       "points": 4
     },
     {
-      "rank": 32,
+      "rank": 33,
       "team": "Sturm Graz",
       "teamId": 637,
       "teamLogo": "https://media.api-sports.io/football/teams/637.png",
@@ -10492,30 +10563,17 @@
       "points": 4
     },
     {
-      "rank": 33,
+      "rank": 34,
       "team": "Lillestrøm",
       "teamId": 321,
       "teamLogo": "https://media.api-sports.io/football/teams/321.png",
-      "played": 5,
+      "played": 6,
       "wins": 0,
-      "draws": 2,
+      "draws": 3,
       "losses": 3,
-      "goalsFor": 2,
-      "goalsAgainst": 10,
-      "points": 2
-    },
-    {
-      "rank": 34,
-      "team": "Lech Poznań",
-      "teamId": 347,
-      "teamLogo": "https://media.api-sports.io/football/teams/347.png",
-      "played": 5,
-      "wins": 0,
-      "draws": 2,
-      "losses": 3,
-      "goalsFor": 4,
-      "goalsAgainst": 14,
-      "points": 2
+      "goalsFor": 5,
+      "goalsAgainst": 13,
+      "points": 3
     },
     {
       "rank": 35,
@@ -10548,17 +10606,11 @@
   "standingsSource": "europa_league_verified_finals",
   "standingsReconciliation": {
     "status": "reconciled",
-    "checkedAtUTC": "2026-12-10T22:02:00+00:00",
+    "checkedAtUTC": "2026-12-10T22:31:20+00:00",
     "appliedFixtureIds": [
-      1636209,
-      1636230,
-      1636237,
-      1636281,
-      1636284,
-      1636292,
-      1636322,
-      1636331
+      1636226,
+      1636237
     ]
   },
-  "standingsReconciledAtUTC": "2026-12-10T22:02:00+00:00"
+  "standingsReconciledAtUTC": "2026-12-10T22:31:20+00:00"
 }
