@@ -9,6 +9,7 @@ Only StatMaker-Data/main is written; requests are bounded with quota reserve.
 """
 from __future__ import annotations
 
+from penalty_statistics import penalty_stats
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -135,7 +136,7 @@ def current_fixtures(root=None):
             if fid in fixtures:
                 raise ValueError("Duplicate canonical fixture ID " + str(fid))
             fixtures[fid] = {"fixtureId": fid, "leagueCode": code,
-                             "season": int(row["api_football_season"]),
+                             "season": int(row["api_football_season"]), "status": m.get("status"),
                              "home": home, "away": away, "homeGoals": h, "awayGoals": a,
                              "date": m.get("date_utc") or ""}
     for code, season, row in priority_completed(root, leagues):
@@ -143,7 +144,7 @@ def current_fixtures(root=None):
         if fid in fixtures and fixtures[fid]["leagueCode"] != code:
             raise ValueError("Fast result fixture league collision: " + str(fid))
         fixtures[fid] = {"fixtureId": fid, "leagueCode": code, "season": season,
-                         "home": row["home_team"], "away": row["away_team"],
+                         "status": row.get("status"), "home": row["home_team"], "away": row["away_team"],
                          "homeGoals": row["home_goals"], "awayGoals": row["away_goals"],
                          "homeId": row.get("home_team_id"), "awayId": row.get("away_team_id"),
                          "venue": row.get("venue"), "date": row["date_utc"]}
@@ -286,6 +287,7 @@ def normalized(value):
 def build(fixtures, state, cache=None):
     cache = cache or CACHE
     events, venues = [], {}
+    penalties = {}
     total_with_events = 0
     for f in fixtures:
         fid = f["fixtureId"]
@@ -341,12 +343,15 @@ def build(fixtures, state, cache=None):
         if (len(scored) == f["homeGoals"] + f["awayGoals"] and
                 sum(g["team"] == f["home"] for g in scored) == f["homeGoals"] and
                 sum(g["team"] == f["away"] for g in scored) == f["awayGoals"]):
+            counts = penalty_stats(row["response"], f.get("status"), home_id, away_id, f["home"], f["away"])
+            if counts is not None:
+                penalties[str(fid)] = counts
             events.extend(scored)
             total_with_events += 1
     return {"contract": CONTRACT, "schemaVersion": 1,
             "generatedAtUTC": datetime.now(timezone.utc).isoformat(),
             "source": "VERIFIED_API_FOOTBALL_FIXTURE_DETAILS_AND_EVENTS",
-            "fixtureVenues": venues,
+            "fixtureVenues": venues, "fixturePenalties": penalties,
             "goalEvents": sorted(events, key=lambda g: (
                 int(g["fixtureId"]), g["minute"], g["extraMinute"])),
             "coverage": {"completedFixtures": len(fixtures), "venues": len(venues),

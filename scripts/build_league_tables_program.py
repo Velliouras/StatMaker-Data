@@ -7,6 +7,7 @@ No Android build, estimated fixtures/dates, bookmaker API or synthetic goals.
 """
 from __future__ import annotations
 
+from penalty_statistics import penalty_stats
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
@@ -259,6 +260,10 @@ def uefa_document(root, code, comp, provider, rows=None, standings_raw=None):
         if verified is None:
             continue
         validated += 1
+        counts = penalty_stats(rows, match["status"], match.get("home_team_id"), match.get("away_team_id"),
+                               match["home_team"], match["away_team"])
+        if counts is not None:
+            match.setdefault("normalized_stats", {}).update(counts)
         events.extend(verified)
         for goal in verified:
             if not goal["ownGoal"]:
