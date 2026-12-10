@@ -175,6 +175,32 @@ def goal_events(raw_events, match):
     return goals
 
 
+def verified_goal_fallback(match, season):
+    """Use a documented official timeline only for the exact missing fixture."""
+    if (season, match["league_code"], match["fixture_id"], match["status"],
+            match["date_utc"], match["home_team_id"], match["away_team_id"],
+            match["home_goals"], match["away_goals"]) != (
+            2026, "UECL", 1636421, "FT", "2026-11-26T17:45:00+00:00", 254, 91, 2, 3):
+        return None
+    # Timing from AS Monaco; both clubs corroborate the five goals and the penalty.
+    # https://www.asmonaco.com/en/news/four-in-a-row-after-a-dramatic-finish-for-as-monaco-against-hearts-in-the-conference-league
+    # https://www.heartsfc.co.uk/blogs/news/match-report-hearts-2-3-as-monaco
+    events = (
+        ("home", "J. Altena", 15, 0, False),
+        ("away", "F. Balogun", 24, 0, True),
+        ("away", "E. Diop", 41, 0, False),
+        ("home", "S. Kerjota", 44, 0, False),
+        ("away", "F. Balogun", 90, 4, False),
+    )
+    sides = Counter(side for side, *_ in events)
+    if (sides["home"], sides["away"]) != (match["home_goals"], match["away_goals"]):
+        return None
+    return [{"fixtureId": str(match["fixture_id"]), "team": match[side + "_team"],
+             "player": player, "minute": minute, "extraMinute": extra, "ownGoal": False,
+             "penalty": penalty, "source": "official_club_match_reports"}
+            for side, player, minute, extra, penalty in events]
+
+
 def uefa_document(root, code, comp, provider, rows=None, standings_raw=None):
     league_id, name = UEFA[code]
     season = int(comp["season"])
@@ -261,12 +287,15 @@ def uefa_document(root, code, comp, provider, rows=None, standings_raw=None):
                             validator=lambda events: goal_events(events, match) is not None)
         verified = goal_events(rows, match)
         if verified is None:
-            continue
+            verified = verified_goal_fallback(match, season)
+            if verified is None:
+                continue
+        else:
+            counts = penalty_stats(rows, match["status"], match.get("home_team_id"), match.get("away_team_id"),
+                                   match["home_team"], match["away_team"])
+            if counts is not None:
+                match.setdefault("normalized_stats", {}).update(counts)
         validated += 1
-        counts = penalty_stats(rows, match["status"], match.get("home_team_id"), match.get("away_team_id"),
-                               match["home_team"], match["away_team"])
-        if counts is not None:
-            match.setdefault("normalized_stats", {}).update(counts)
         events.extend(verified)
         for goal in verified:
             if not goal["ownGoal"]:
