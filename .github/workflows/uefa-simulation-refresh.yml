@@ -72,7 +72,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
+          max_attempts=5
+          for ((attempt=1; attempt<=max_attempts; attempt++)); do
             git add -A data/statmaker/app_ready data/statmaker/uefa_clubelo_strengths.json reports/uefa_simulation_refresh.json
             if [[ -f reports/uefa_club_strength_refresh.json ]] || git ls-files --error-unmatch reports/uefa_club_strength_refresh.json >/dev/null 2>&1; then
               git add -A -- reports/uefa_club_strength_refresh.json
@@ -82,12 +83,24 @@ jobs:
               exit 0
             fi
             git commit -m "Record verified UEFA simulation refresh outcome"
-            if git push origin HEAD:main; then
+            if push_output=$(LC_ALL=C git push origin HEAD:main 2>&1); then
+              printf '%s\n' "$push_output"
+              echo "UEFA_SIMULATION_PUBLISH_OK attempt=$attempt"
               exit 0
             fi
+            printf '%s\n' "$push_output" >&2
+            # A competing writer advanced main. Never overwrite it or retry policy failures.
+            if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' <<< "$push_output"; then
+              exit 1
+            fi
+            if (( attempt == max_attempts )); then
+              break
+            fi
+            echo "UEFA_SIMULATION_PUBLISH_RETRY attempt=$attempt"
+            sleep "$((attempt * 3 + RANDOM % 5))"
             git fetch --no-tags origin +main:refs/remotes/origin/main
             git reset --hard refs/remotes/origin/main
             python -m scripts.refresh_uefa_simulations
           done
-          echo "Unable to publish UEFA simulations after 3 fresh-generation attempts" >&2
+          echo "Unable to publish UEFA simulations after $max_attempts fresh-generation attempts" >&2
           exit 1
