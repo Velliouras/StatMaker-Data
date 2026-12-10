@@ -7,7 +7,10 @@ No Android build, estimated fixtures/dates, bookmaker API or synthetic goals.
 """
 from __future__ import annotations
 
-from penalty_statistics import penalty_stats
+try:
+    from .penalty_statistics import penalty_stats
+except ImportError:
+    from penalty_statistics import penalty_stats
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
