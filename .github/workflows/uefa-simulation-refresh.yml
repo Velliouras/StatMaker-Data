@@ -89,8 +89,17 @@ jobs:
               exit 0
             fi
             printf '%s\n' "$push_output" >&2
-            # A competing writer advanced main. Never overwrite it or retry policy failures.
-            if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' <<< "$push_output"; then
+            # Retry a server-side compare-and-swap rejection only for a moved main.
+            main_ref_race=false
+            race_pattern="^[[:space:]]*![[:space:]]+\[remote rejected\][[:space:]]+HEAD[[:space:]]+->[[:space:]]+main[[:space:]]+\(cannot lock ref 'refs/heads/main': is at ([[:xdigit:]]{40}) but expected ([[:xdigit:]]{40})\)$"
+            while IFS= read -r push_line; do
+              if [[ $push_line =~ $race_pattern ]] && [[ ${BASH_REMATCH[1],,} != ${BASH_REMATCH[2],,} ]]; then
+                main_ref_race=true
+                break
+              fi
+            done <<< "$push_output"
+            # Never overwrite concurrent changes or retry policy failures.
+            if [[ $main_ref_race == false ]] && ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' <<< "$push_output"; then
               exit 1
             fi
             if (( attempt == max_attempts )); then
