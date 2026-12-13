@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-13T18:32:30Z",
+  "generated_at": "2026-12-13T18:47:20Z",
   "data_contract": {
     "consumer": "StatMaker Android app",
     "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
@@ -45,37 +45,37 @@
   "readiness": {
     "min_fixtures": 15,
     "min_coverage": 0.65,
-    "completed_fixtures": 69,
-    "fixtures_with_any_stats": 44,
+    "completed_fixtures": 70,
+    "fixtures_with_any_stats": 45,
     "fixtures_with_bb_core_stats": 36,
-    "any_stats_coverage": 0.6377,
-    "bb_core_coverage": 0.5217,
+    "any_stats_coverage": 0.6429,
+    "bb_core_coverage": 0.5143,
     "group_counts": {
       "shots_total": 36,
       "shots_on_target": 36,
       "corners": 36,
       "fouls": 0,
-      "yellow_cards": 44,
-      "red_cards": 44,
+      "yellow_cards": 45,
+      "red_cards": 45,
       "possession": 36,
       "passes": 0,
       "xg": 0
     },
     "group_coverage": {
-      "shots_total": 0.5217,
-      "shots_on_target": 0.5217,
-      "corners": 0.5217,
+      "shots_total": 0.5143,
+      "shots_on_target": 0.5143,
+      "corners": 0.5143,
       "fouls": 0.0,
-      "yellow_cards": 0.6377,
-      "red_cards": 0.6377,
-      "possession": 0.5217,
+      "yellow_cards": 0.6429,
+      "red_cards": 0.6429,
+      "possession": 0.5143,
       "passes": 0.0,
       "xg": 0.0
     },
     "bb_ready_candidate": false,
     "notes": [
-      "low any-stats coverage: 0.6377 < 0.65",
-      "low BB-core coverage: 0.5217 < 0.65",
+      "low any-stats coverage: 0.6429 < 0.65",
+      "low BB-core coverage: 0.5143 < 0.65",
       "required BB groups below threshold",
       "no shot group reaches threshold"
     ]
@@ -5866,6 +5866,90 @@
         "fulltime": {
           "home": 3,
           "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1651758,
+      "date_utc": "2026-12-13T16:00:00+00:00",
+      "country": "Morocco",
+      "league": "Botola Pro",
+      "league_code": "MAR",
+      "season": "2026",
+      "app_season": "2026",
+      "api_football_season": "2026",
+      "api_football_league_id": 200,
+      "round": "Regular Season - 10",
+      "home_team": "Ittihad Tanger",
+      "away_team": "Renaissance Berkane",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": null,
+      "htag": null,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": null,
+          "away": null
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
         },
         "extratime": {
           "home": null,
