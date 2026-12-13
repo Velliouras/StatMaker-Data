@@ -34,7 +34,26 @@ ELO_WEIGHT_FLOOR = 0.35
 ELO_WEIGHT_DECAY_PER_MATCH = 0.03
 
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
-METRICS = ("goals", "shots", "sot", "corners", "cards", "yellow_cards")
+# Counts use observed values only. A missing provider field is never a zero.
+EXTRA_STAT_FIELDS = {
+    "offsides": (("Offsides",), "Offsides", 12.0, 35),
+    "fouls": (("Fouls",), "F", 35.0, 65),
+    "free_kicks": (("Free Kicks",), "FreeKicks", 40.0, 75),
+    "saves": (("Goalkeeper Saves",), "Saves", 16.0, 40),
+    "red_cards": (("Red Cards",), "R", 3.0, 10),
+    "shots_off_target": (("Shots off Goal",), "ShotsOffGoal", 22.0, 50),
+    "blocked_shots": (("Blocked Shots",), "BlockedShots", 22.0, 50),
+    "shots_inside_box": (("Shots insidebox",), "ShotsInsideBox", 30.0, 60),
+    "shots_outside_box": (("Shots outsidebox",), "ShotsOutsideBox", 22.0, 50),
+    "throw_ins": (("Throw-ins", "Throw Ins", "Throw In"), "ThrowIns", 50.0, 90),
+    "woodwork": (("Hit Woodwork", "Hit the Woodwork", "Woodwork"), "Woodwork", 4.0, 15),
+    "penalties": ((), "PenTaken", 3.0, 12),
+    "corners_1h": ((), "C1H", 12.0, 30),
+    "corners_2h": ((), "C2H", 14.0, 35),
+    "goals_1h": ((), "", 4.0, 14),
+    "goals_2h": ((), "", 5.0, 14),
+}
+METRICS = ("goals", "shots", "sot", "corners", "cards", "yellow_cards", *EXTRA_STAT_FIELDS)
 STAT_LABELS = {
     "shots": "Total Shots",
     "sot": "Shots on Goal",
@@ -110,7 +129,42 @@ def metric_values(fixture: dict[str, Any]) -> tuple[dict[str, float], dict[str, 
         }
         return {k: float(v) for k, v in values.items() if v is not None and v >= 0.0}
 
-    return side(home_stats, home_goals), side(away_stats, away_goals)
+    home_values, away_values = side(home_stats, home_goals), side(away_stats, away_goals)
+    normalized = fixture.get("normalized_stats") or {}
+
+    def observed(value: Any) -> float | None:
+        count = finite(value)
+        return count if count is not None and count >= 0 and count.is_integer() else None
+
+    for values, raw, prefix in ((home_values, home_stats, "H"), (away_values, away_stats, "A")):
+        for metric, (labels, suffix, _, _) in EXTRA_STAT_FIELDS.items():
+            value = next((raw[label] for label in labels if observed(raw.get(label)) is not None), None)
+            if value is None and suffix:
+                value = normalized.get(prefix + suffix)
+            value = observed(value)
+            if value is not None:
+                values[metric] = value
+
+        half_side = "home" if prefix == "H" else "away"
+        half = observed(fixture.get("hthg" if prefix == "H" else "htag"))
+        score = fixture.get("score") or {}
+        if half is None:
+            half = observed((score.get("halftime") or {}).get(half_side))
+        full = observed((score.get("fulltime") or {}).get(half_side))
+        if full is None and str(fixture.get("status", "")).upper() == "FT":
+            full = values.get("goals")
+        if half is not None and full is not None and full >= half:
+            values["goals_1h"] = half
+            values["goals_2h"] = full - half
+
+        # A recorded half-time corner count may be subtracted from full time.
+        # Full-time totals alone contain no information about either half.
+        first_corners = values.get("corners_1h")
+        full_corners = values.get("corners")
+        if first_corners is not None and full_corners is not None and full_corners >= first_corners:
+            values["corners_2h"] = full_corners - first_corners
+
+    return home_values, away_values
 
 
 class LeagueHistory:
@@ -197,7 +251,7 @@ class LeagueHistory:
             "cards": (0.0, 11.0),
             "yellow_cards": (0.0, 10.0),
         }
-        lo, hi = bounds[metric]
+        lo, hi = bounds[metric] if metric in bounds else (0.0, EXTRA_STAT_FIELDS[metric][2])
         expected_home = min(hi, max(lo, expected_home))
         expected_away = min(hi, max(lo, expected_away))
         return (
@@ -254,6 +308,51 @@ def distribution_cdf(mean: float, size: float | None, max_count: int) -> list[fl
 
 def simulate_counts(rng: random.Random, cdf: list[float], runs: int) -> list[int]:
     return [bisect.bisect_left(cdf, rng.random()) for _ in range(runs)]
+
+
+def simulate_goal_halves(
+    history: LeagueHistory, home: str, away: str,
+    full_home: list[int], full_away: list[int], rng: random.Random,
+) -> dict[str, tuple]:
+    """Split the same full-time draws using observed, opponent-adjusted half shares."""
+    first = history.expected(home, away, "goals_1h")
+    second = history.expected(home, away, "goals_2h")
+    if any(expected is None or min(expected[2:4]) < 3 or expected[4] < 20
+           for expected in (first, second)):
+        return {}
+    home_total, away_total = first[0] + second[0], first[1] + second[1]
+    if home_total <= 0 or away_total <= 0:
+        return {}
+    home_share, away_share = first[0] / home_total, first[1] / away_total
+    first_home = [sum(rng.random() < home_share for _ in range(goals)) for goals in full_home]
+    first_away = [sum(rng.random() < away_share for _ in range(goals)) for goals in full_away]
+    second_home = [full - half for full, half in zip(full_home, first_home)]
+    second_away = [full - half for full, half in zip(full_away, first_away)]
+    runs = len(full_home)
+
+    def result(h: int, a: int) -> str:
+        return "HOME" if h > a else "AWAY" if h < a else "DRAW"
+
+    htft: dict[str, float] = defaultdict(float)
+    for h, a, fh, fa in zip(first_home, first_away, full_home, full_away):
+        htft[result(h, a) + "_" + result(fh, fa)] += 1 / runs
+
+    out = {}
+    for period, hvalues, avalues, source in (
+        ("goals_1h", first_home, first_away, first),
+        ("goals_2h", second_home, second_away, second),
+    ):
+        outcomes = {
+            "homeWin": sum(h > a for h, a in zip(hvalues, avalues)) / runs,
+            "draw": sum(h == a for h, a in zip(hvalues, avalues)) / runs,
+            "awayWin": sum(h < a for h, a in zip(hvalues, avalues)) / runs,
+            "btts": sum(h > 0 and a > 0 for h, a in zip(hvalues, avalues)) / runs,
+        }
+        if period == "goals_1h":
+            outcomes["htFt"] = dict(htft)
+        expected = (statistics.fmean(hvalues), statistics.fmean(avalues), *source[2:])
+        out[period] = hvalues, avalues, expected, outcomes
+    return out
 
 
 def metric_for_submarket(submarket: str) -> str | None:
@@ -410,7 +509,7 @@ UEFA_COMPETITION_CODES = {
 def load_uefa_team_history(
     league_code: str,
     fixture_date: str,
-    cache: dict[str, LeagueHistory],
+    cache: dict[str, Any],
 ) -> LeagueHistory | None:
     """Verified UEFA club + participating teams' genuine prior results.
 
@@ -462,6 +561,7 @@ def load_uefa_team_history(
             "home_goals": hg, "away_goals": ag,
         }
         if stats:
+            normalized["normalized_stats"] = stats
             # Normalize only genuinely observed numerical match stats.
             home_stats = {}
             away_stats = {}
@@ -508,7 +608,7 @@ def load_uefa_team_history(
     return history
 
 
-def load_history(entry: dict[str, Any], cache: dict[str, LeagueHistory]) -> LeagueHistory | None:
+def load_history(entry: dict[str, Any], cache: dict[str, Any]) -> LeagueHistory | None:
     path = ROOT / str(entry.get("cache_path") or "")
     key = str(path)
     if key in cache:
@@ -517,7 +617,30 @@ def load_history(entry: dict[str, Any], cache: dict[str, LeagueHistory]) -> Leag
         payload = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
-    history = LeagueHistory(payload.get("fixtures") or [])
+    fixtures = payload.get("fixtures") or []
+    context_path = ROOT / "data/statmaker/schedule_scorers/domestic_match_context.json"
+    context_key = str(context_path)
+    if context_key not in cache:
+        try:
+            context = json.loads(context_path.read_text(encoding="utf-8"))
+            cache[context_key] = context.get("fixturePenalties") or {}
+        except (OSError, ValueError):
+            cache[context_key] = {}
+    penalties = cache[context_key]
+    for fixture in fixtures:
+        verified = penalties.get(str(fixture.get("fixture_id")))
+        if isinstance(verified, dict):
+            stats = dict(fixture.get("normalized_stats") or {})
+            for prefix in ("H", "A"):
+                taken = finite(verified.get(prefix + "PenTaken"))
+                scored = finite(verified.get(prefix + "PenScored"))
+                missed = finite(verified.get(prefix + "PenMissed"))
+                if (taken is not None and scored is not None and missed is not None
+                        and min(taken, scored, missed) >= 0 and taken == scored + missed
+                        and taken.is_integer() and scored.is_integer() and missed.is_integer()):
+                    stats[prefix + "PenTaken"] = taken
+            fixture["normalized_stats"] = stats
+    history = LeagueHistory(fixtures)
     cache[key] = history
     return history
 
@@ -702,6 +825,7 @@ def main() -> int:
                 home_histogram_json TEXT NOT NULL,
                 away_histogram_json TEXT NOT NULL,
                 total_histogram_json TEXT NOT NULL,
+                period_outcomes_json TEXT,
                 generated_at_ms INTEGER NOT NULL,
                 PRIMARY KEY (competition_id, snapshot_version, match_key, metric_key)
             );
@@ -802,7 +926,7 @@ def main() -> int:
         for row in selection_rows:
             by_match[(row["competition_id"], row["snapshot_version"], row["match_key"])].append(row)
 
-        history_cache: dict[str, LeagueHistory] = {}
+        history_cache: dict[str, Any] = {}
         generated_at_ms = int(time.time() * 1000)
         inserted = 0
         match_summaries = 0
@@ -839,7 +963,8 @@ def main() -> int:
             seed_material = "|".join(match_key) + f"|{runs}|{MODEL_VERSION}"
             simulated: dict[str, tuple[list[int], list[int], tuple[float, float, int, int, int], str]] = {}
 
-            for metric in sorted(needed_metrics):
+            period_outcomes: dict[str, dict] = {}
+            for metric in sorted(needed_metrics - {"goals_1h", "goals_2h"}):
                 metric_seed = seed_material + "|" + metric
                 rng = random.Random(
                     int(hashlib.sha256(metric_seed.encode("utf-8")).hexdigest()[:16], 16)
@@ -853,16 +978,13 @@ def main() -> int:
                 if home_sample < 3 or away_sample < 3 or league_sample < 20:
                     continue
                 size = history.dispersion_size(metric)
-                max_count = {
-                    "goals": 14,
-                    "shots": 60,
-                    "sot": 30,
-                    "corners": 35,
-                    "cards": 25,
-                    "yellow_cards": 25,
-                }[metric]
-                home_cdf = distribution_cdf(home_mean, size, max_count)
-                away_cdf = distribution_cdf(away_mean, size, max_count)
+                max_counts = {
+                    "goals": 14, "shots": 60, "sot": 30,
+                    "corners": 35, "cards": 25, "yellow_cards": 25,
+                }
+                max_count = max_counts[metric] if metric in max_counts else EXTRA_STAT_FIELDS[metric][3]
+                home_cdf = [1.0] if home_mean == 0 else distribution_cdf(home_mean, size, max_count)
+                away_cdf = [1.0] if away_mean == 0 else distribution_cdf(away_mean, size, max_count)
                 home_draws = simulate_counts(rng, home_cdf, runs)
                 away_draws = simulate_counts(rng, away_cdf, runs)
                 model_kind = "POISSON" if size is None else f"NEGATIVE_BINOMIAL(k={size:.2f})"
@@ -876,43 +998,6 @@ def main() -> int:
             if not simulated:
                 continue
             simulated_matches += 1
-
-            # Publish one independent distribution per fixture/metric, even
-            # when prepared_selections contains no corresponding market.
-            # All probabilities originate in the actual 10,000 simulated draws.
-            for metric, (home_draws, away_draws, expected, model_kind) in simulated.items():
-                if metric == "goals":
-                    continue  # Goals use the existing Elo-backed score distribution.
-                home_mean, away_mean, home_sample, away_sample, league_sample = expected
-                def histogram(values: list[int]) -> str:
-                    counts: dict[int, int] = defaultdict(int)
-                    for value in values:
-                        counts[value] += 1
-                    return json.dumps(
-                        [[value, count / runs] for value, count in sorted(counts.items())],
-                        separators=(",", ":"),
-                    )
-
-                con.execute(
-                    """
-                    INSERT OR REPLACE INTO prepared_match_metric_simulations(
-                        competition_id,snapshot_version,match_key,metric_key,
-                        simulation_runs,simulation_model,
-                        expected_home_count,expected_away_count,
-                        history_home_sample,history_away_sample,history_league_sample,
-                        home_histogram_json,away_histogram_json,total_histogram_json,
-                        generated_at_ms
-                    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                    """,
-                    (
-                        match_key[0], match_key[1], match_key[2], metric,
-                        runs, f"{MODEL_VERSION}:{model_kind}",
-                        home_mean, away_mean, home_sample, away_sample, league_sample,
-                        histogram(home_draws), histogram(away_draws),
-                        histogram([h + a for h, a in zip(home_draws, away_draws)]),
-                        generated_at_ms,
-                    ),
-                )
 
             if "goals" in simulated:
                 # Match Explorer gets an Elo-backed goal model in its own tables. The legacy
@@ -953,6 +1038,13 @@ def main() -> int:
                     elo_away_draws = simulate_counts(
                         elo_rng, distribution_cdf(away_mean, None, 14), runs
                     )
+                    halves = simulate_goal_halves(
+                        history, home_team, away_team, elo_home_draws, elo_away_draws,
+                        random.Random(int(hashlib.sha256((elo_seed + "|halves").encode()).hexdigest()[:16], 16)),
+                    )
+                    for period, (half_home, half_away, half_expected, outcomes) in halves.items():
+                        simulated[period] = (half_home, half_away, half_expected, "ELO_CONDITIONAL_HALF_SPLIT")
+                        period_outcomes[period] = outcomes
                     home_wins = sum(
                         1 for h, a in zip(elo_home_draws, elo_away_draws) if h > a
                     )
@@ -1031,6 +1123,44 @@ def main() -> int:
                             ),
                         )
                         match_explorer_rows += 1
+
+            # Publish one independent distribution per fixture/metric, even
+            # when prepared_selections contains no corresponding market.
+            # All probabilities originate in the actual 10,000 simulated draws.
+            for metric, (home_draws, away_draws, expected, model_kind) in simulated.items():
+                if metric == "goals":
+                    continue  # Goals use the existing Elo-backed score distribution.
+                home_mean, away_mean, home_sample, away_sample, league_sample = expected
+                def histogram(values: list[int]) -> str:
+                    counts: dict[int, int] = defaultdict(int)
+                    for value in values:
+                        counts[value] += 1
+                    return json.dumps(
+                        [[value, count / runs] for value, count in sorted(counts.items())],
+                        separators=(",", ":"),
+                    )
+
+                con.execute(
+                    """
+                    INSERT OR REPLACE INTO prepared_match_metric_simulations(
+                        competition_id,snapshot_version,match_key,metric_key,
+                        simulation_runs,simulation_model,
+                        expected_home_count,expected_away_count,
+                        history_home_sample,history_away_sample,history_league_sample,
+                        home_histogram_json,away_histogram_json,total_histogram_json,
+                        generated_at_ms,period_outcomes_json
+                    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    """,
+                    (
+                        match_key[0], match_key[1], match_key[2], metric,
+                        runs, f"{MODEL_VERSION}:{model_kind}",
+                        home_mean, away_mean, home_sample, away_sample, league_sample,
+                        histogram(home_draws), histogram(away_draws),
+                        histogram([h + a for h, a in zip(home_draws, away_draws)]),
+                        generated_at_ms,
+                        json.dumps(period_outcomes[metric], separators=(",", ":")) if metric in period_outcomes else None,
+                    ),
+                )
 
             for row in rows:
                 metric = metric_for_submarket(str(row["identity_sub_market_key"] or ""))
