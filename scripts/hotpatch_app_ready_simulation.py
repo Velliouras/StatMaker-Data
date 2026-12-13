@@ -105,6 +105,15 @@ def main() -> int:
 
         precision_before = protected_digest(db_path) if season_update else None
         match_before = protected_digest(db_path, MATCH_TABLES) if args.match_precision_only else None
+        # A targeted refresh preserves the published UEFA coverage. A bundle
+        # with no UEFA match rows may still contain valid domestic simulations.
+        minimum_uefa_matches = 1
+        if args.match_precision_only:
+            with sqlite3.connect(db_path) as source:
+                minimum_uefa_matches = source.execute(
+                    "SELECT COUNT(*) FROM prepared_match_simulations "
+                    "WHERE simulation_model='uefa-match-monte-carlo-v1'"
+                ).fetchone()[0]
         precision_proof = None
         match_proof = None
         if season_update:
@@ -190,7 +199,9 @@ def main() -> int:
         if args.match_precision_only:
             if match_before != protected_digest(db_path, MATCH_TABLES):
                 raise ValueError("Match precision refresh modified protected seasons, statistics, ratings or recommendation tables")
-            match_proof = validate_match_precision(db_path, MATCH_SIMULATION_RUNS)
+            match_proof = validate_match_precision(
+                db_path, MATCH_SIMULATION_RUNS, minimum_uefa_matches=minimum_uefa_matches
+            )
             print("MATCH_PRECISION_VERIFIED", match_proof, flush=True)
 
         con = sqlite3.connect(db_path)

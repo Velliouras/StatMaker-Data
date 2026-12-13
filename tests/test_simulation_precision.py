@@ -140,6 +140,22 @@ class MatchPrecisionAuditTest(unittest.TestCase):
             proof = validate_match_precision(self.database(td), MATCH_SIMULATION_RUNS)
         self.assertEqual({"matchRuns":50000,"matches":1,"uefaMatches":1,"metricHistograms":1}, proof)
 
+    def test_targeted_domestic_refresh_accepts_an_explicitly_empty_uefa_baseline(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = self.database(td)
+            with sqlite3.connect(db) as con:
+                con.execute("UPDATE prepared_match_simulations SET simulation_model='match-monte-carlo-v2-elo'")
+            proof = validate_match_precision(db, MATCH_SIMULATION_RUNS, minimum_uefa_matches=0)
+            self.assertEqual(0, proof["uefaMatches"])
+            with self.assertRaisesRegex(ValueError, "UEFA match simulations are missing"):
+                validate_match_precision(db, MATCH_SIMULATION_RUNS)
+
+    def test_targeted_refresh_cannot_drop_previously_published_uefa_matches(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = self.database(td)
+            with self.assertRaisesRegex(ValueError, "expected at least 2"):
+                validate_match_precision(db, MATCH_SIMULATION_RUNS, minimum_uefa_matches=2)
+
     def test_one_old_metric_row_cannot_hide_behind_50000_summary(self):
         with tempfile.TemporaryDirectory() as td:
             db = self.database(td)

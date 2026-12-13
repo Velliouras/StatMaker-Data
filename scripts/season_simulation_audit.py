@@ -62,7 +62,7 @@ def validate_precision(path: Path, runs: int) -> dict:
         return {"domesticLeagues": domestic, "uefaCompetitions": len(stages), "seasonRuns": runs}
 
 
-def validate_match_precision(path: Path, runs: int) -> dict:
+def validate_match_precision(path: Path, runs: int, minimum_uefa_matches: int = 1) -> dict:
     """Check the actual summary, metric and market distributions before publication."""
     def probability_mass(values, label):
         values = list(values)
@@ -101,7 +101,9 @@ def validate_match_precision(path: Path, runs: int) -> dict:
                 if not 0 <= win <= 1 or not 0 <= push <= 1 or win+push > 1+1e-7:
                     raise ValueError(f"Invalid market probability: {table}")
         uefa = con.execute("SELECT COUNT(*) FROM prepared_match_simulations WHERE simulation_model='uefa-match-monte-carlo-v1'").fetchone()[0]
-        if not uefa:
-            raise ValueError("UEFA match simulations are missing")
+        if uefa < minimum_uefa_matches:
+            raise ValueError(
+                f"UEFA match simulations are missing: expected at least {minimum_uefa_matches}, found {uefa}"
+            )
         return {"matchRuns": runs, "matches": counts["prepared_match_simulations"],
                 "uefaMatches": uefa, "metricHistograms": counts["prepared_match_metric_simulations"]}

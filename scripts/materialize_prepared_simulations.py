@@ -983,8 +983,8 @@ def main() -> int:
                     "corners": 35, "cards": 25, "yellow_cards": 25,
                 }
                 max_count = max_counts[metric] if metric in max_counts else EXTRA_STAT_FIELDS[metric][3]
-                home_cdf = [1.0] if home_mean == 0 else distribution_cdf(home_mean, size, max_count)
-                away_cdf = [1.0] if away_mean == 0 else distribution_cdf(away_mean, size, max_count)
+                home_cdf = [1.0] if metric in EXTRA_STAT_FIELDS and home_mean == 0 else distribution_cdf(home_mean, size, max_count)
+                away_cdf = [1.0] if metric in EXTRA_STAT_FIELDS and away_mean == 0 else distribution_cdf(away_mean, size, max_count)
                 home_draws = simulate_counts(rng, home_cdf, runs)
                 away_draws = simulate_counts(rng, away_cdf, runs)
                 model_kind = "POISSON" if size is None else f"NEGATIVE_BINOMIAL(k={size:.2f})"
