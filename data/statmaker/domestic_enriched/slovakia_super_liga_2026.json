@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-14T19:02:51Z",
+  "generated_at": "2026-12-14T19:21:21Z",
   "data_contract": {
     "consumer": "StatMaker Android app",
     "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
@@ -13,7 +13,7 @@
   "source": {
     "provider": "api-football",
     "cache_path": "data/api_football/fixture_stats/slovakia/super-liga/2026/fixture_stats.json",
-    "cache_generated_at": "2026-12-13T17:50:01Z",
+    "cache_generated_at": "2026-12-14T19:19:41Z",
     "api_football_season": "2026",
     "season_window": [
       "2026-07-01",
@@ -45,11 +45,11 @@
   "readiness": {
     "min_fixtures": 15,
     "min_coverage": 0.65,
-    "completed_fixtures": 107,
+    "completed_fixtures": 108,
     "fixtures_with_any_stats": 49,
     "fixtures_with_bb_core_stats": 46,
-    "any_stats_coverage": 0.4579,
-    "bb_core_coverage": 0.4299,
+    "any_stats_coverage": 0.4537,
+    "bb_core_coverage": 0.4259,
     "group_counts": {
       "shots_total": 49,
       "shots_on_target": 49,
@@ -62,20 +62,20 @@
       "xg": 47
     },
     "group_coverage": {
-      "shots_total": 0.4579,
-      "shots_on_target": 0.4579,
-      "corners": 0.4579,
-      "fouls": 0.4579,
-      "yellow_cards": 0.4299,
-      "red_cards": 0.0935,
-      "possession": 0.4579,
-      "passes": 0.4579,
-      "xg": 0.4393
+      "shots_total": 0.4537,
+      "shots_on_target": 0.4537,
+      "corners": 0.4537,
+      "fouls": 0.4537,
+      "yellow_cards": 0.4259,
+      "red_cards": 0.0926,
+      "possession": 0.4537,
+      "passes": 0.4537,
+      "xg": 0.4352
     },
     "bb_ready_candidate": false,
     "notes": [
-      "low any-stats coverage: 0.4579 < 0.65",
-      "low BB-core coverage: 0.4299 < 0.65",
+      "low any-stats coverage: 0.4537 < 0.65",
+      "low BB-core coverage: 0.4259 < 0.65",
       "required BB groups below threshold",
       "no shot group reaches threshold"
     ]
@@ -9058,6 +9058,90 @@
         "fulltime": {
           "home": 1,
           "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1551620,
+      "date_utc": "2026-12-13T17:00:00+00:00",
+      "country": "Slovakia",
+      "league": "Super Liga",
+      "league_code": "SVK",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 332,
+      "round": "Regular Season - 18",
+      "home_team": "Slovan Bratislava",
+      "away_team": "Dunajska Streda",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
         },
         "extratime": {
           "home": null,
