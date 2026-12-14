@@ -78,3 +78,32 @@ class UefaMatchExpansionTest(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class SimFinderQuoteIndexTest(unittest.TestCase):
+    def test_prices_are_joined_by_provider_identity_and_keep_actual_quote_time(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            path=root/"data/statmaker"
+            path.mkdir(parents=True)
+            q={"market":"MATCH_GOALS","selection":"Over","line":2.5,"odds":1.8,
+               "exactBookmakerOdds":True,"bookmaker":"Bet365","oddsUpdatedAt":"2026-12-14T06:00:00Z"}
+            doc={"contract":"statmaker-sim-finder-quotes-v1","feeds":[{"leagueCode":"G1","matches":[
+                {"apiFootballFixtureId":"10","homeTeam":"Athens","awayTeam":"Sparta",
+                 "kickoff":"2026-12-20T20:00:00Z","markets":[q]}]}]}
+            (path/"sim_finder_odds.json").write_text(json.dumps(doc))
+            c=sqlite3.connect(":memory:")
+            fixtures.create_schema(c)
+            c.execute("""INSERT INTO prepared_fixture_matches(
+                competition_id,snapshot_version,match_key,local_date,id,date,kickoff,
+                league_code,country,competition,season,provider_home_team,provider_away_team,
+                home_team,away_team,team_mapping_status,usable_for_stats)
+                VALUES('domestic','v','10','2026-12-20','10','2026-12-20','2026-12-20T20:00:00Z',
+                    'G1','Greece','Super League','2026-2027','Athens','Sparta','Athens','Sparta','matched',1)""")
+            with patch.object(fixtures,"REPO_ROOT",root):
+                self.assertEqual(1,fixtures.apply_sim_finder_quotes(c))
+                self.assertEqual((1.8,"2026-12-14T06:00:00Z","Bet365"),
+                    c.execute("SELECT odd,quoted_at,quote_source FROM prepared_fixture_markets").fetchone())
+                doc["feeds"][0]["matches"][0]["apiFootballFixtureId"]="11"
+                (path/"sim_finder_odds.json").write_text(json.dumps(doc))
+                self.assertEqual(0,fixtures.apply_sim_finder_quotes(c))
+            c.close()

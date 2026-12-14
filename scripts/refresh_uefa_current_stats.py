@@ -206,6 +206,7 @@ def normalized_fixture(
             "home": home_status,
             "away": away_status,
         },
+        "rawStatistics": (previous or {}).get("rawStatistics") or [],
         "statsFetched": bool(stats_fetched),
         "simulationMetricsVersion": 1 if stats_fetched else 0,
         "score": dict(item.get("score") or {}),

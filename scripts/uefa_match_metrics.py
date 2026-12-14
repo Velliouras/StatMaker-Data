@@ -13,8 +13,6 @@ CODES = {"champions_league": "CL", "europa_league": "EL", "conference_league": "
 
 def materialize(con, competition, version, key, home, away, kickoff, draws, runs, stamp):
     history = counts.load_uefa_team_history(CODES[competition], kickoff, {})
-    if history is None:
-        return 0
     con.execute("""CREATE TABLE IF NOT EXISTS prepared_match_metric_simulations(
         competition_id TEXT NOT NULL,snapshot_version TEXT NOT NULL,match_key TEXT NOT NULL,
         metric_key TEXT NOT NULL,simulation_runs INTEGER NOT NULL,simulation_model TEXT NOT NULL,
@@ -26,6 +24,10 @@ def materialize(con, competition, version, key, home, away, kickoff, draws, runs
     columns = {r[1] for r in con.execute("PRAGMA table_info(prepared_match_metric_simulations)")}
     if "period_outcomes_json" not in columns:
         con.execute("ALTER TABLE prepared_match_metric_simulations ADD COLUMN period_outcomes_json TEXT")
+    con.execute("DELETE FROM prepared_match_metric_simulations WHERE competition_id=? AND snapshot_version=? AND match_key=?",
+                (competition,version,key))
+    if history is None:
+        return 0
     seed = f"{competition}|{version}|{key}|{runs}|uefa-metrics-v1"
     def rng(metric):
         return random.Random(int(hashlib.sha256((seed+"|"+metric).encode()).hexdigest()[:16],16))

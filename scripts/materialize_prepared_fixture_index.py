@@ -381,6 +381,48 @@ def supplemental_uefa_schedule_rows(snapshots: dict) -> list[tuple]:
     return rows
 
 
+def apply_sim_finder_quotes(connection):
+    path=REPO_ROOT/"data/statmaker/sim_finder_odds.json"
+    if not path.is_file():
+        return 0
+    doc=json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("contract")!="statmaker-sim-finder-quotes-v1":
+        raise ValueError("Invalid Sim Finder quote contract")
+    inserted=0
+    for feed in doc.get("feeds",[]):
+        for match in feed.get("matches",[]):
+            fid=str(match.get("apiFootballFixtureId") or "")
+            code=str(feed["leagueCode"])
+            # IDs are provider API-Football identities. Never compare Odds-API.io IDs.
+            targets=connection.execute("""
+                SELECT competition_id,snapshot_version,match_key,home_team,away_team,kickoff
+                FROM prepared_fixture_matches
+                WHERE league_code=? AND (id=? OR match_key=?)
+            """,(code,fid,fid)).fetchall()
+            for cid,version,key,home,away,kickoff in targets:
+                if (identity_key(home)!=identity_key(match["homeTeam"]) or
+                        identity_key(away)!=identity_key(match["awayTeam"]) or
+                        betting_local_date({"kickoff":kickoff})!=betting_local_date(match)):
+                    continue
+                connection.execute("DELETE FROM prepared_fixture_markets WHERE competition_id=? AND snapshot_version=? AND match_key=?",
+                    (cid,version,key))
+                for ordinal,q in enumerate(match.get("markets",[])):
+                    if q.get("exactBookmakerOdds") is not True:
+                        continue
+                    price=float(q.get("odds") or 0)
+                    if not 1<price<10000:
+                        continue
+                    connection.execute("""
+                        INSERT INTO prepared_fixture_markets(competition_id,snapshot_version,match_key,ordinal,
+                            market,selection,team,line,odd,quoted_at,quote_source)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                        (cid,version,key,ordinal,q["market"],q["selection"],q.get("team"),q.get("line"),price,
+                         q.get("oddsUpdatedAt") or q.get("oddsObservedAt"),q.get("bookmaker")))
+                    inserted+=1
+    print("SIM_FINDER_QUOTE_INDEX_OK",inserted)
+    return inserted
+
+
 def fixture_dispositions() -> list[dict]:
     if not FIXTURE_VALIDITY_PATH.is_file():
         return []
@@ -610,6 +652,7 @@ def materialize(prepared_db: Path) -> dict[str, int]:
                 home_team_logo,away_team_logo,team_mapping_status,usable_for_stats,venue)
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", uefa_rows)
         print("UEFA_SCHEDULE_INDEX_OK", len(uefa_rows))
+        apply_sim_finder_quotes(connection)
         apply_fixture_validity_gate(connection)
         connection.commit()
     except Exception:

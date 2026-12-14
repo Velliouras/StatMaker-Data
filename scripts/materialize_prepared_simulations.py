@@ -529,10 +529,11 @@ def load_uefa_team_history(
     key = "UEFA|" + competition + "|" + target_day
     if key in cache:
         return cache[key]
-    if not UEFA_CURRENT_HISTORY_PATH.is_file() or not UEFA_TEAM_HISTORY_PATH.is_file():
+    if not UEFA_CURRENT_HISTORY_PATH.is_file():
         return None
     current = json.loads(UEFA_CURRENT_HISTORY_PATH.read_text(encoding="utf-8"))
-    support = json.loads(UEFA_TEAM_HISTORY_PATH.read_text(encoding="utf-8"))
+    support = (json.loads(UEFA_TEAM_HISTORY_PATH.read_text(encoding="utf-8"))
+               if UEFA_TEAM_HISTORY_PATH.is_file() else {"participants": []})
     # These are the current-season real UEFA participant identities, not
     # previous-year guessed team lists.
     current_comp = next((c for c in current.get("competitions", [])

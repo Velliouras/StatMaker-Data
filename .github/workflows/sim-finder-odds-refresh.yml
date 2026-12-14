@@ -1,0 +1,66 @@
+name: Sim Finder Odds Refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/sim-finder-odds-refresh-request"]
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: statmaker-sim-finder-quotes-v1
+  cancel-in-progress: false
+env:
+  STATMAKER_API_BUDGET_ENFORCE: "true"
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: rolling
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/
+            /data/api_football/fixture_stats/
+            /data/api_football/league_tables/
+            /data/statmaker/sim_finder_odds.json
+            /data/statmaker/sim_finder_odds_state.json
+            /reports/sim_finder_odds.json
+      - name: Refresh exact current bookmaker quotes
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False)"
+          python scripts/refresh_sim_finder_odds.py --max-requests 96
+      - name: Publish quotes with branch-race retries
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish_dir="$(mktemp -d)"
+          cp data/statmaker/sim_finder_odds.json "$publish_dir/quotes.json"
+          cp data/statmaker/sim_finder_odds_state.json "$publish_dir/state.json"
+          cp reports/sim_finder_odds.json "$publish_dir/report.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main
+            git reset --hard refs/remotes/origin/main
+            cp "$publish_dir/quotes.json" data/statmaker/sim_finder_odds.json
+            cp "$publish_dir/state.json" data/statmaker/sim_finder_odds_state.json
+            cp "$publish_dir/report.json" reports/sim_finder_odds.json
+            git add data/statmaker/sim_finder_odds.json data/statmaker/sim_finder_odds_state.json reports/sim_finder_odds.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh exact Sim Finder bookmaker quotes"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
