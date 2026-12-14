@@ -89,7 +89,8 @@ class ScheduleGapsTest(unittest.TestCase):
                                      "line": 2.5, "odd": 1.9}]}]}), "ready"))
             db.commit()
             db.close()
-            with patch.object(index, "fixture_dispositions", return_value=[]), \
+            with patch.object(index, "REPO_ROOT", Path(tmp)), \
+                 patch.object(index, "fixture_dispositions", return_value=[]), \
                  patch.object(index, "supplemental_domestic_schedule_rows", return_value=[
                      fixture("api-1"), fixture("api-2", "Everton", "Fulham")]), \
                  contextlib.redirect_stdout(io.StringIO()):
