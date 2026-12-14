@@ -509,6 +509,29 @@ UEFA_COMPETITION_CODES = {
 }
 
 
+def cached_uefa_penalties(match: dict) -> dict:
+    """Reuse an exact provider event archive without a new API request."""
+    fid = str(match.get("fixtureId") or "")
+    if not fid.isdigit():
+        return {}
+    path = ROOT / "data/api_football/league_tables" / ("events_" + fid + ".json")
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if (payload.get("endpoint") != "fixtures/events" or
+            str((payload.get("params") or {}).get("fixture")) != fid or
+            not isinstance(payload.get("response"), list)):
+        return {}
+    try:
+        from .penalty_statistics import penalty_stats
+    except ImportError:
+        from penalty_statistics import penalty_stats
+    return penalty_stats(payload["response"], match.get("status"),
+                         match.get("homeTeamId"), match.get("awayTeamId"),
+                         match.get("providerHomeTeam"), match.get("providerAwayTeam")) or {}
+
+
 def load_uefa_team_history(
     league_code: str,
     fixture_date: str,
@@ -604,7 +627,8 @@ def load_uefa_team_history(
             add(match, "participant")
     for match in current_comp.get("fixtures", []):
         if match.get("status") in FINISHED_STATUSES:
-            add(match, "uefa_current", match.get("normalizedStats"))
+            stats = {**(match.get("normalizedStats") or {}), **cached_uefa_penalties(match)}
+            add(match, "uefa_current", stats)
     history = LeagueHistory(list(candidates.values()))
     # Cannot model this UEFA match when neither team's historical scores exist.
     if not history.league_home.get("goals"):

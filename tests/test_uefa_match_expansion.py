@@ -14,6 +14,25 @@ import uefa_match_metrics
 
 
 class UefaMatchExpansionTest(unittest.TestCase):
+    def test_cached_penalties_require_the_exact_provider_fixture(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / "data/api_football/league_tables"
+            directory.mkdir(parents=True)
+            fixture = {"fixtureId": 10, "status": "FT", "homeTeamId": 1, "awayTeamId": 2}
+            payload = {"endpoint": "fixtures/events", "params": {"fixture": 10}, "response": [
+                {"type": "Goal", "detail": "Penalty", "team": {"id": 2}}]}
+            path = directory / "events_10.json"
+            path.write_text(json.dumps(payload))
+            with patch.object(counts, "ROOT", root):
+                stats = counts.cached_uefa_penalties(fixture)
+                self.assertEqual((0, 1), (stats["HPenTaken"], stats["APenTaken"]))
+                payload["params"]["fixture"] = 11
+                path.write_text(json.dumps(payload))
+                self.assertEqual({}, counts.cached_uefa_penalties(fixture))
+                path.unlink()
+                self.assertEqual({}, counts.cached_uefa_penalties(fixture))
+
     def test_halftime_and_extra_statistics_use_provider_identity_and_keep_missing_unknown(self):
         item={"fixture":{"id":10,"status":{"short":"FT"}},"teams":{"home":{"id":1},"away":{"id":2}}}
         raw=[{"team":{"id":2},"statistics":[{"type":"Offsides","value":2}],
