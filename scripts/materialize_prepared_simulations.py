@@ -17,7 +17,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = ROOT / "data/statmaker/domestic_enriched/index.json"
-from simulation_precision import MATCH_SIMULATION_RUNS
+try:
+    from .simulation_precision import MATCH_SIMULATION_RUNS
+except ImportError:
+    from simulation_precision import MATCH_SIMULATION_RUNS
 
 DEFAULT_RUNS = MATCH_SIMULATION_RUNS
 # Keep MODEL_VERSION stable: prepared_simulations is consumed by the existing Hybrid/Betting

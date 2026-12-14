@@ -3,7 +3,10 @@ import hashlib
 import json
 import random
 from collections import Counter
-import materialize_prepared_simulations as counts
+try:
+    from . import materialize_prepared_simulations as counts
+except ImportError:
+    import materialize_prepared_simulations as counts
 
 CODES = {"champions_league": "CL", "europa_league": "EL", "conference_league": "CONF"}
 

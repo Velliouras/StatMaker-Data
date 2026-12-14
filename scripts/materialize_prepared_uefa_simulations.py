@@ -727,7 +727,10 @@ def materialize_match_simulations(
                 rng = random.Random(int(hashlib.sha256(seed.encode()).hexdigest()[:16], 16))
                 simulated_scores = [model.draw(home, away, rng) for _ in range(runs)]
                 scores = Counter(simulated_scores)
-                import uefa_match_metrics
+                try:
+                    from . import uefa_match_metrics
+                except ImportError:
+                    import uefa_match_metrics
                 uefa_match_metrics.materialize(
                     con,cid,version,key,home,away,kickoff,simulated_scores,runs,now_ms)
 
