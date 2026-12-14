@@ -139,6 +139,9 @@ def main() -> int:
         elif args.uefa_only:
             run_uefa_materializer(db_path, cached=True)
         elif args.uefa_match_only:
+            subprocess.run(
+                ["python",str(ROOT / "scripts/materialize_prepared_fixture_index.py"),str(db_path)],
+                cwd=ROOT,check=True)
             run_uefa_materializer(db_path, matches_only=True)
         elif not args.score_edge_only:
             # Refresh the fixture index first so schedule-only upcoming domestic fixtures

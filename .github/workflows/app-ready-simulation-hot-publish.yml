@@ -10,6 +10,7 @@ on:
       - 'tests/test_prepared_fixture_schedule_gaps.py'
   workflow_run:
     workflows:
+      - "UEFA Current Stats Refresh"
       - "StatMaker App-Ready Artifact Publisher"
       - "API-Football Standings Fetch"
       - "API-Football Targeted Fixture Schedule Refresh"
@@ -52,7 +53,7 @@ jobs:
           CACHED_RECOVERY: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'StatMaker App-Ready Artifact Publisher') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[cached-recovery]')) }}
           SEASON_PRECISION_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[season-precision-only]') }}
           MATCH_PRECISION_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[match-precision-only]') }}
-          UEFA_MATCH_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[uefa-match-only]') }}
+          UEFA_MATCH_ONLY: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[uefa-match-only]')) || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'UEFA Current Stats Refresh') }}
         shell: bash
         run: |
           set -euo pipefail

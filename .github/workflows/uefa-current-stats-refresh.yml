@@ -76,7 +76,11 @@ jobs:
       - name: Check whether finished UEFA matchdays are missing (no API calls)
         id: freshness
         run: |
-          python scripts/uefa_postmatch_refresh_due.py --target stats >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == "push" || "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "refresh_needed=true" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/uefa_postmatch_refresh_due.py --target stats >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Validate producer
         if: steps.freshness.outputs.refresh_needed == 'true'
@@ -87,7 +91,7 @@ jobs:
         if: steps.freshness.outputs.refresh_needed == 'true'
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          INPUT_MAX_REQUESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_requests || (github.event_name == 'workflow_run' && '48' || '64') }}
+          INPUT_MAX_REQUESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_requests || (github.event_name == 'push' && contains(github.event.head_commit.message, '[uefa-sim-enrichment]') && '350') || (github.event_name == 'workflow_run' && '48' || '64') }}
         run: |
           python scripts/refresh_uefa_current_stats.py             --max-requests "${INPUT_MAX_REQUESTS:-64}"
 

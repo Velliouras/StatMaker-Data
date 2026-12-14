@@ -725,7 +725,12 @@ def materialize_match_simulations(
                     continue
                 seed = f"{cid}|{version}|{key}|{MATCH_MODEL_VERSION}|{rating_ms}|{runs}"
                 rng = random.Random(int(hashlib.sha256(seed.encode()).hexdigest()[:16], 16))
-                scores = Counter(model.draw(home, away, rng) for _ in range(runs))
+                simulated_scores = [model.draw(home, away, rng) for _ in range(runs)]
+                scores = Counter(simulated_scores)
+                import uefa_match_metrics
+                uefa_match_metrics.materialize(
+                    con,cid,version,key,home,away,kickoff,simulated_scores,runs,now_ms)
+
                 home_wins = sum(n for (h, a), n in scores.items() if h > a)
                 draws = sum(n for (h, a), n in scores.items() if h == a)
                 home_mean, away_mean = model.means(home, away)

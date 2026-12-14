@@ -344,6 +344,42 @@ def create_schema(connection: sqlite3.Connection) -> None:
         """
     )
 
+    columns = {r[1] for r in connection.execute("PRAGMA table_info(prepared_fixture_markets)")}
+    for name in ("quoted_at","quote_source"):
+        if name not in columns:
+            connection.execute("ALTER TABLE prepared_fixture_markets ADD COLUMN " + name + " TEXT")
+
+
+def supplemental_uefa_schedule_rows(snapshots: dict) -> list[tuple]:
+    """Use the verified remaining UEFA schedule, including the winter restart."""
+    rows = []
+    now = datetime.now(timezone.utc)
+    for code, cid in (("CL","champions_league"),("EL","europa_league"),("UECL","conference_league")):
+        path = REPO_ROOT / "data/statmaker/league_tables" / (code + ".json")
+        if not path.is_file() or cid not in snapshots:
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("leagueCode") != code or doc.get("country") != "UEFA":
+            raise ValueError("Invalid cached UEFA schedule " + code)
+        for f in doc.get("fixtures") or []:
+            if f.get("status") in SCHEDULE_EXCLUDED_STATUSES:
+                continue
+            try:
+                instant = datetime.fromisoformat(str(f["date_utc"]).replace("Z","+00:00"))
+            except (ValueError, KeyError):
+                continue
+            if instant.tzinfo is None or instant <= now:
+                continue
+            home,away = str(f.get("home_team") or ""),str(f.get("away_team") or "")
+            fid = str(f.get("fixture_id") or "")
+            if not fid or not home or not away or home == away:
+                continue
+            rows.append((cid,snapshots[cid][0],fid,instant.astimezone(ATHENS).date().isoformat(),
+                fid,instant.date().isoformat(),instant.isoformat(),code,"UEFA",str(doc["competition"]),
+                str(doc["displaySeason"]),home,away,home,away,home,away,
+                f.get("home_logo"),f.get("away_logo"),"matched",1,f.get("venue")))
+    return rows
+
 
 def fixture_dispositions() -> list[dict]:
     if not FIXTURE_VALIDITY_PATH.is_file():
@@ -487,6 +523,8 @@ def materialize(prepared_db: Path) -> dict[str, int]:
                             nullable_text(market.get("team")),
                             market.get("line"),
                             float(odd),
+                            nullable_text(payload.get("generatedAt")),
+                            nullable_text(payload.get("bookmaker")),
                         )
                     )
 
@@ -506,8 +544,8 @@ def materialize(prepared_db: Path) -> dict[str, int]:
                 """
                 INSERT INTO prepared_fixture_markets(
                     competition_id, snapshot_version, match_key, ordinal,
-                    market, selection, team, line, odd
-                ) VALUES(?,?,?,?,?,?,?,?,?)
+                    market, selection, team, line, odd, quoted_at, quote_source
+                ) VALUES(?,?,?,?,?,?,?,?,?,?,?)
                 """,
                 market_rows,
             )
@@ -562,6 +600,16 @@ def materialize(prepared_db: Path) -> dict[str, int]:
                 f"horizon_days={SCHEDULE_SIMULATION_HORIZON_DAYS}",
             )
 
+        uefa_rows = supplemental_uefa_schedule_rows(by_competition)
+        uefa_rows = supplemental_rows_for_gaps(connection, uefa_rows)
+        connection.executemany("""
+            INSERT OR IGNORE INTO prepared_fixture_matches(
+                competition_id,snapshot_version,match_key,local_date,id,date,kickoff,
+                league_code,country,competition,season,provider_home_team,provider_away_team,
+                home_team,away_team,canonical_home_team,canonical_away_team,
+                home_team_logo,away_team_logo,team_mapping_status,usable_for_stats,venue)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", uefa_rows)
+        print("UEFA_SCHEDULE_INDEX_OK", len(uefa_rows))
         apply_fixture_validity_gate(connection)
         connection.commit()
     except Exception:

@@ -559,6 +559,7 @@ def load_uefa_team_history(
             "date": date, "status": "FT",
             "home_team": home, "away_team": away,
             "home_goals": hg, "away_goals": ag,
+            "score": source.get("score") or {},
         }
         if stats:
             normalized["normalized_stats"] = stats

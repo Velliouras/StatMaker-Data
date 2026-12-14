@@ -207,6 +207,9 @@ def normalized_fixture(
             "away": away_status,
         },
         "statsFetched": bool(stats_fetched),
+        "simulationMetricsVersion": 1 if stats_fetched else 0,
+        "score": dict(item.get("score") or {}),
+
         "normalizedStats": dict(stats or previous.get("normalizedStats") or {}) if previous else dict(stats or {}),
         "sourceLeague": {
             "id": league.get("id"),
@@ -217,6 +220,43 @@ def normalized_fixture(
         },
         "source": "API-Football current UEFA season",
     }
+
+
+def simulation_statistics(raw, fixture):
+    from penalty_statistics import penalty_stats
+    fields = {"Offsides":"Offsides","Shots off Goal":"ShotsOffGoal","Blocked Shots":"BlockedShots",
+        "Shots insidebox":"ShotsInsideBox","Shots outsidebox":"ShotsOutsideBox",
+        "Free Kicks":"FreeKicks","Throw-ins":"ThrowIns","Hit Woodwork":"Woodwork"}
+    out = {}
+    teams = fixture.get("teams") or {}
+    for prefix,name in (("H","home"),("A","away")):
+        team = teams.get(name) or {}
+        side = next((r for r in raw if (r.get("team") or {}).get("id") == team.get("id")),None)
+        if not side:
+            continue
+        def values(key):
+            return {r.get("type"):api.parse_number(r.get("value")) for r in side.get(key) or []}
+        full = values("statistics")
+        for label,suffix in fields.items():
+            value = full.get(label)
+            if value is not None and value >= 0:
+                out[prefix+suffix] = value
+        for key,suffix in (("statistics_1h","C1H"),("statistics_2h","C2H")):
+            value = values(key).get("Corner Kicks")
+            if value is not None and value >= 0:
+                out[prefix+suffix] = value
+    fid = fixture_id(fixture)
+    cached = ROOT / "data/api_football/league_tables" / ("events_"+str(fid)+".json")
+    if cached.is_file():
+        payload = load_json(cached,{})
+        events = payload.get("response") or []
+        if isinstance(events,list):
+            home,away = teams.get("home") or {},teams.get("away") or {}
+            penalties = penalty_stats(events,fixture_status(fixture),home.get("id"),away.get("id"),
+                home.get("name"),away.get("name"))
+            if penalties:
+                out.update(penalties)
+    return out
 
 
 def refresh_competition(
@@ -263,10 +303,11 @@ def refresh_competition(
         if fid is None:
             continue
         old = existing.get(fid)
-        if old and bool(old.get("statsFetched")) and isinstance(old.get("normalizedStats"), dict):
+        if old and bool(old.get("statsFetched")) and old.get("simulationMetricsVersion") == 1 and isinstance(old.get("normalizedStats"), dict):
             output_rows.append(
                 normalized_fixture(
-                    item, competition, provider_row, index, old, old.get("normalizedStats"), True
+                    item, competition, provider_row, index, old,
+                    {**old.get("normalizedStats"), **simulation_statistics(old.get("rawStatistics") or [],item)}, True
                 )
             )
             stats_reused += 1
@@ -275,7 +316,7 @@ def refresh_competition(
         stats_payload = api.api_get(
             api_key,
             "fixtures/statistics",
-            {"fixture": fid},
+            {"fixture": fid, "half": "true"},
             request_state,
             max_requests,
         )
@@ -286,9 +327,10 @@ def refresh_competition(
             stats_requested += 1
         else:
             stats_missing += 1
-        output_rows.append(
-            normalized_fixture(item, competition, provider_row, index, old, normalized, fetched)
-        )
+        normalized.update(simulation_statistics(raw_stats, item))
+        row = normalized_fixture(item, competition, provider_row, index, old, normalized, fetched)
+        row["rawStatistics"] = raw_stats
+        output_rows.append(row)
 
     participants = [
         str(team).strip()
