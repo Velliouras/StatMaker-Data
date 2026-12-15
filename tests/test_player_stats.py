@@ -84,8 +84,39 @@ class PlayerStatsTest(unittest.TestCase):
    if path=='/leagues':return Response({'response':[{'league':{'id':197},'seasons':[{'year':2026,'coverage':{'players':True}}]}]})
    page=int(q['page'][0]);return Response({'response':[{'player':player(page),'statistics':[block()]}],'paging':{'current':page,'total':3}})
   with tempfile.TemporaryDirectory()as tmp,patch.dict(os.environ,{'API_FOOTBALL_KEY':'test'}):
-   root=self.root(tmp);now=datetime(2026,12,15,tzinfo=timezone.utc);m.refresh(root,3,now,api)
+   root=self.root(tmp);now=datetime(2026,12,15,tzinfo=timezone.utc);m.refresh(root,4,now,api)
    d=m.load(root/'data/statmaker/players/store/G1-2026.json',{});self.assertFalse(d['seasonComplete']);self.assertEqual(1,len(d['players']))
    m.refresh(root,8,now,api);d=m.load(root/'data/statmaker/players/store/G1-2026.json',{});self.assertTrue(d['seasonComplete']);self.assertEqual(3,len(d['players']))
+ def test_out_of_range_provider_page_keeps_partial_data_and_is_not_marked_complete(self):
+  from urllib.parse import urlparse,parse_qs
+  def api(req,**kw):
+   path=urlparse(req.full_url).path;q=parse_qs(urlparse(req.full_url).query)
+   if path=='/leagues':return Response({'response':[{'league':{'id':197},'seasons':[{'year':2026,'coverage':{'players':True}}]}]})
+   page=int(q['page'][0]);return Response({'response':[{'player':player(page),'statistics':[block()]}],'paging':{'current':page,'total':3 if page==1 else 1}})
+  with tempfile.TemporaryDirectory()as tmp,patch.dict(os.environ,{'API_FOOTBALL_KEY':'test'}):
+   root=self.root(tmp);report=m.refresh(root,20,datetime(2026,12,15,tzinfo=timezone.utc),api)
+   doc=m.load(root/'data/statmaker/players/store/G1-2026.json',{})
+   self.assertFalse(doc['seasonComplete']);self.assertEqual(1,len(doc['players']));self.assertEqual(0,report['ready'])
+   self.assertEqual('Invalid player pagination',report['errors'][0]['error'])
+ def test_bulk_support_is_per_competition(self):
+  from urllib.parse import urlparse,parse_qs
+  def api(req,**kw):
+   path=urlparse(req.full_url).path;q=parse_qs(urlparse(req.full_url).query)
+   if path=='/leagues':return Response({'response':[{'league':{'id':lid},'seasons':[{'year':2026,'coverage':{'fixtures':{'statistics_players':True}}}]}for lid in(197,198)]})
+   lid=int(q.get('league',['197'])[0]);fid=100 if lid==197 else 200
+   if path=='/fixtures'and'ids'in q:
+    fid=int(q['ids'][0].split('-')[0]);raw=raw_fixture(fid);raw['league']['id']=197 if fid==100 else 198
+    return Response({'response':[dict(raw,players=fixture_sides())if fid==200 else raw]})
+   if path=='/fixtures':
+    raw=raw_fixture(fid);raw['league']['id']=lid;return Response({'response':[raw]})
+   if path=='/fixtures/players':return Response({'response':fixture_sides()})
+   raise AssertionError(path)
+  with tempfile.TemporaryDirectory()as tmp,patch.dict(os.environ,{'API_FOOTBALL_KEY':'test'}):
+   root=self.root(tmp);p=root/'config/api_football_refresh_policy.json';policy=m.load(p,{})
+   policy['leagueIds']['198']=dict(policy['leagueIds']['197'],code='TWO');m.write(p,policy)
+   report=m.refresh(root,20,datetime(2026,12,15,tzinfo=timezone.utc),api)
+   state=m.load(root/'data/statmaker/players/state.json',{})
+   self.assertFalse(state['competitions']['G1-2026']['batchSupported']);self.assertTrue(state['competitions']['TWO-2026']['batchSupported'])
+   self.assertEqual(2,report['matches']);self.assertTrue(report['batchSupported'])
 
 if __name__=='__main__':unittest.main()

@@ -149,6 +149,7 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
  state.setdefault("competitions",{});state.setdefault("coverage",{})
  initial=not state.get("initialSeasonsComplete",False)
  daily_cap=1800 if initial else 800
+ if not initial:max_requests=min(max_requests,200)
  client=Client(state,max_requests,daily_cap,os.environ.get("API_FOOTBALL_KEY",""),now,opener)
  if not client.key:raise ValueError("API_FOOTBALL_KEY required")
  entries=[];documents={};tasks=[]
@@ -176,8 +177,10 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
     available[lid]=selected.get("coverage")or{}
    state["coverage"][str(year)]={"updatedAt":stamp,"leagues":available}
  # Complete unfinished imports first. A refresh never replaces a complete snapshot with partial pages.
- season_allowance=max(1,int(max_requests*.70))
- for lid,meta,key,s,doc in sorted(tasks,key=lambda x:(x[4].get("seasonComplete",False),ordered.index((str(x[0]),x[1])))):
+ remaining=max(0,min(max_requests,daily_cap-state.get("used",0)))
+ season_allowance=max(1,int(remaining*.60))
+ for lid,meta,key,s,doc in sorted(tasks,key=lambda x:(x[4].get("seasonComplete",False),
+     x[4].get("seasonUpdatedAt","") if not initial else "",ordered.index((str(x[0]),x[1])))):
   year_coverage=state["coverage"].get(str(meta["season"]))
   coverage=year_coverage.get("leagues",{}).get(str(lid),{}) if year_coverage else None
   s["coverage"]=coverage
@@ -190,6 +193,7 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
    paging=result.get("paging")or{};total=paging.get("total")
    if paging.get("current")!=page or not isinstance(total,int)or not page<=total<=250:
     client.errors.append({"league":lid,"error":"Invalid player pagination"})
+    if not doc.get("seasonComplete")and s.get("pendingPlayers"):doc["players"]=list(s["pendingPlayers"].values())
     s["nextPage"]=1;s["pendingPlayers"]={};break
    try:page_players=season_players(result["response"],lid,meta["season"])
    except ValueError as exc:
@@ -220,16 +224,18 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
   for lid,meta,key,s,doc in tasks:
    queue=queues.get(key,[])
    if not queue or client.stopped:continue
-   batch=queue[:(20 if state.get("batchSupported")is True else 2 if state.get("batchSupported")is None else 1)]
+   if s.get("batchCheckedAt","")<(now-timedelta(days=7)).isoformat():s.pop("batchSupported",None)
+   batch=queue[:(20 if s.get("batchSupported")is True else 2 if s.get("batchSupported")is None else 1)]
    result=None
-   if state.get("batchSupported")is not False:
+   if s.get("batchSupported")is not False:
     result=client.get("fixtures",ids='-'.join(str(f["id"])for f in batch))
     if result and not result.get("errors"):
      by_id={(r.get("fixture")or{}).get("id"):r for r in result["response"]}
-     state["batchSupported"]=all(fid in by_id for fid in(f["id"]for f in batch)) and any(bool(r.get("players"))for r in by_id.values())
-    elif result:state["batchSupported"]=False
+     s["batchSupported"]=all(fid in by_id for fid in(f["id"]for f in batch)) and any(bool(r.get("players"))for r in by_id.values())
+     s["batchCheckedAt"]=stamp
+    elif result:s["batchSupported"]=False;s["batchCheckedAt"]=stamp
    if client.stopped:break
-   if state.get("batchSupported")is not True:
+   if s.get("batchSupported")is not True:
     batch=batch[:1];result=client.get("fixtures/players",fixture=batch[0]["id"])
     by_id={batch[0]["id"]:{"players":result["response"]}}if result and not result.get("errors")else{}
    for fixture in batch:
@@ -242,6 +248,7 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
    del queue[:len(batch)];progressed=True
   if not progressed or client.stopped:break
  state["initialSeasonsComplete"]=all(s.get("coverage") is not None and (d.get("seasonComplete")or not s["coverage"].get("players"))for _,_,_,s,d in tasks)
+ state["batchSupported"]=any(s.get("batchSupported")is True for _,_,_,s,_ in tasks)
  for lid,meta,key,s,doc in tasks:
   coverage=s.get("coverage");supported=bool(coverage and(coverage.get("players")or(coverage.get("fixtures")or{}).get("statistics_players")))
   metadata={"key":key,"leagueId":lid,"code":meta["code"],"country":meta["country"],"name":meta["competition"],"season":meta["season"],"displaySeason":meta.get("displaySeason",str(meta["season"]))}
