@@ -201,27 +201,30 @@ def match_simulation(f,means,ratings,samples,runs=10000):
 
 def refresh(root=ROOT,maximum=140):
  base=root/'data/statmaker/cups_uat';cache=base/'cache';cache.mkdir(parents=True,exist_ok=True)
- calls=0;key=os.environ.get('API_FOOTBALL_KEY','');now=datetime.now(timezone.utc)
+ calls=0;pages_total=1;key=os.environ.get('API_FOOTBALL_KEY','');now=datetime.now(timezone.utc)
  def get(endpoint,**params):
-  nonlocal calls
+  nonlocal calls,pages_total
   if calls>=maximum:raise RuntimeError('Cup request cap reached')
   calls+=1;time.sleep(.35)
   req=Request('https://v3.football.api-sports.io/'+endpoint+'?'+urlencode(params),headers={'x-apisports-key':key})
   with urlopen(req,timeout=40)as r:doc=json.loads(r.read())
   if doc.get('errors'):raise RuntimeError('Cup provider returned an error: '+str(doc['errors']))
+  pages_total=(doc.get('paging')or{}).get('total',1)
   return doc['response']
  metadata=get('leagues',country='Greece',type='cup')
- candidates=[r for r in metadata if r.get('league',{}).get('id')==196]
+ candidates=[r for r in metadata if r.get('league',{}).get('name','').lower() in ('cup','greek cup') and r.get('country',{}).get('name')=='Greece']
  if len(candidates)!=1 or not any(s['year']==2026 for s in candidates[0]['seasons']):raise ValueError('Greek Cup 2026 not available')
- rows=get('fixtures',league=196,season=2026)
- fixtures=[fixture(x,196,2026)for x in rows]
+ cup_id=candidates[0]['league']['id']
+ print('CUP_PROVIDER_ID',cup_id,flush=True)
+ rows=get('fixtures',league=cup_id,season=2026)
+ fixtures=[fixture(x,cup_id,2026)for x in rows]
  if not fixtures:raise ValueError('Empty Greek Cup season')
- standings_doc=get('standings',league=196,season=2026)
+ standings_doc=get('standings',league=cup_id,season=2026)
  standings=[x for r in standings_doc for group in r.get('league',{}).get('standings',[])for x in group]
  history=list(rows)
- for lid in (196,197,494):
+ for lid in (cup_id,197,494):
   for season in (2025,2026):
-   if (lid,season)==(196,2026):continue
+   if (lid,season)==(cup_id,2026):continue
    history.extend(get('fixtures',league=lid,season=season))
  for f in sorted(fixtures,key=lambda x:x['kickoff'],reverse=True):
   if f['status']not in DONE:continue
@@ -233,15 +236,68 @@ def refresh(root=ROOT,maximum=140):
   f['events']=[dict(minute=e.get('time',{}).get('elapsed'),extra=e.get('time',{}).get('extra'),
     teamId=e.get('team',{}).get('id'),player=e.get('player',{}).get('name'),type=e.get('type'),detail=e.get('detail'))for e in get('fixtures/events',fixture=f['id'])]
   save(p,dict(status=f['status'],stats=f['stats'],events=f['events']))
+ # Reuse the competition-filtered player normalizer; Cup snapshots never enter the league index.
+ from refresh_player_stats import season_players,fixture_players,FIELD_KEYS
+ player_state=load(cache/'players-state.json',{'pending':{},'next':1,'complete':False})
+ if player_state.get('updatedAt','')[:10]!=now.date().isoformat():player_state={'pending':{},'next':1,'complete':False}
+ for _ in range(35):
+  if player_state['complete'] or calls>=maximum-10:break
+  page=player_state['next'];response=get('players',league=cup_id,season=2026,page=page)
+  for player in season_players(response,cup_id,2026):player_state['pending'][str(player['id'])]=player
+  if page>=pages_total:player_state.update(complete=True,updatedAt=now.isoformat());break
+  player_state['next']=page+1;player_state['updatedAt']=now.isoformat()
+ save(cache/'players-state.json',player_state)
+ player_fixtures=[]
+ for f in sorted(fixtures,key=lambda x:x['kickoff'],reverse=True):
+  if f['status']not in DONE:continue
+  pp=cache/('players-'+str(f['id'])+'.json');saved=load(pp,None)
+  if saved is None and calls<maximum:
+   descriptor={**f,'homeName':f['home'],'awayName':f['away']}
+   try:saved={**descriptor,'players':fixture_players(get('fixtures/players',fixture=f['id']),descriptor)}
+   except ValueError:saved=None
+   if saved:save(pp,saved)
+  if saved:player_fixtures.append(saved)
+ player_dataset=dict(schemaVersion=1,key='GRCUP-2026',code=CODE,leagueId=cup_id,season=2026,fields=FIELD_KEYS,
+  seasonComplete=player_state['complete'],seasonUpdatedAt=player_state.get('updatedAt',''),players=list(player_state['pending'].values()),fixtures=player_fixtures)
  means,ratings,samples=build_model(history)
  for f in fixtures:
-  if f['status']=='NS':f['simulation']=match_simulation(f,means,ratings,samples)
+  if f['status']=='NS':
+   f['simulation']=match_simulation(f,means,ratings,samples)
+   metrics=[]
+   for metric in ('corners','shots','sot','yellow','fouls'):
+    def observed(team,against=False):
+     result=[]
+     for past in fixtures:
+      if past['status']not in DONE:continue
+      side='home' if past['homeId']==team else 'away' if past['awayId']==team else None
+      if side is None:continue
+      if against:side='away' if side=='home' else 'home'
+      v=past.get('stats',{}).get(side,{}).get(metric)
+      if v is not None:result.append(v)
+     return result[-10:]
+    hv,av,ha,aa=observed(f['homeId']),observed(f['awayId']),observed(f['homeId'],True),observed(f['awayId'],True)
+    if min(map(len,(hv,av,ha,aa)))<3:continue
+    hm=(sum(hv)/len(hv)+sum(aa)/len(aa))/2;am=(sum(av)/len(av)+sum(ha)/len(ha))/2
+    rng=random.Random(f['id']+sum(map(ord,metric)));hs=[poisson(rng,hm)for _ in range(10000)];ass=[poisson(rng,am)for _ in range(10000)]
+    hist=lambda values:[{'value':v,'probability':n/10000}for v,n in sorted(collections.Counter(values).items())]
+    metrics.append(dict(key=metric,homeMean=hm,awayMean=am,home=hist(hs),away=hist(ass),total=hist([x+y for x,y in zip(hs,ass)])))
+   f['simulation']['metrics']=metrics
+   f['quotes']=[]
+   if calls<maximum:
+    quotes=get('odds',fixture=f['id'],bookmaker=8)
+    for block in quotes:
+     for bookmaker in block.get('bookmakers',[]):
+      for bet in bookmaker.get('bets',[]):
+       for value in bet.get('values',[]):
+        odd=number(value.get('odd'))
+        if odd is not None and odd>1:f['quotes'].append(dict(market=bet['name'],selection=value['value'],odd=odd,bookmaker=bookmaker['name'],quotedAt=block.get('update')))
+
  teams={}
  for f in fixtures:
   for side in ('home','away'):teams[f[side+'Id']]=dict(id=f[side+'Id'],name=f[side],logo=f[side+'Logo'])
- out=dict(schemaVersion=1,code=CODE,apiLeagueId=196,season=2026,name='Greek Cup',country='Greece',
+ out=dict(schemaVersion=1,code=CODE,apiLeagueId=cup_id,season=2026,name='Greek Cup',country='Greece',
   updatedAt=now.isoformat(),rules=RULES,teams=list(teams.values()),fixtures=fixtures,standings=standings,
-  tournament=cup_simulation(fixtures,standings,means),modelNote='Elo from league and cup results; displayed statistics are cup-only.',requests=calls)
+  playerDataset=player_dataset,tournament=cup_simulation(fixtures,standings,means),modelNote='Elo from league and cup results; displayed statistics are cup-only.',requests=calls)
  save(base/'GRCUP-2026.json',out)
  print(json.dumps({'fixtures':len(fixtures),'completed':sum(f['status']in DONE for f in fixtures),'requests':calls,'tournament':out['tournament']['status']}))
 
