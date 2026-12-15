@@ -25,6 +25,13 @@ class CupTests(unittest.TestCase):
  def test_final_winner_respects_completed_fixture(self):
   f=c.fixture(self.raw(),196,2026)
   self.assertEqual(c.one_winner(c.random.Random(1),lambda *a:(0,0),1,2,f,True,True),1)
+ def test_semifinal_aggregate_uses_actual_final_goals(self):
+  first=dict(id=1,phase='semi',homeId=2,awayId=1,status='FT',home90=1,away90=0)
+  second=dict(id=2,phase='semi',homeId=1,awayId=2,status='AET',home90=1,away90=0,homeFinal=2,awayFinal=0)
+  self.assertEqual(c.two_winner(c.random.Random(1),lambda *a:(0,0),1,2,[first,second]),1)
+ def test_provider_league_phase_label_is_not_qualifying(self):
+  self.assertEqual(c.phase('Greek Cup - 5'),'league')
+  self.assertEqual(c.phase('Qualifying Round'),'qualifying')
  def test_incomplete_cup_has_no_invented_probabilities(self):
   self.assertEqual(c.cup_simulation([],[],lambda *a:(1,1))['status'],'unavailable')
  def test_bracket_stage_probability_mass(self):

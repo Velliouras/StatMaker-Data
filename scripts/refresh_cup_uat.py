@@ -16,6 +16,7 @@ RULES={
  'season':2026,'leaguePhaseTeams':16,'leaguePhaseGames':4,
  'playoffSeeds':[[5,12],[6,11],[7,10],[8,9]],'quarterPaths':[[1,3],[2,2],[3,1],[4,0]],
  'semiPaths':[[0,3],[1,2]],'singleTieExtraTime':False,'semiLegs':2,'finalExtraTime':True,
+ 'rulebook':'https://www.epo.gr/el/superbet-kypello-elladas',
  'sources':['https://www.epo.gr/el/arthra/i-agonistiki-anaptyxi-toy-superbet-kypelloy-elladas',
  'https://www.epo.gr/el/arthra/superbet-kypello-elladas-i-klirosi-tis-league-phase']}
 METRICS={'Corner Kicks':'corners','Yellow Cards':'yellow','Red Cards':'red',
@@ -64,7 +65,7 @@ def fixture(raw,league_id,season):
  return dict(id=f['id'],competitionCode=CODE,season=season,kickoff=f['date'],round=league.get('round',''),
   phase=phase(league.get('round','')),status=status,homeId=h['id'],awayId=a['id'],home=h['name'],away=a['name'],
   homeLogo=h.get('logo',''),awayLogo=a.get('logo',''),home90=ft.get('home'),away90=ft.get('away'),
-  homeHT=ht.get('home'),awayHT=ht.get('away'),homeET=et.get('home'),awayET=et.get('away'),
+  homeHT=ht.get('home'),awayHT=ht.get('away'),homeFinal=goals.get('home'),awayFinal=goals.get('away'),homeET=et.get('home'),awayET=et.get('away'),
   homePEN=pen.get('home'),awayPEN=pen.get('away'),winner=winner,stats={},events=[])
 
 
@@ -129,18 +130,15 @@ def find_fixture(fixtures,stage,h,a):
 def two_winner(rng,means,h,a,fixtures):
  # First leg at a; return leg at h, matching EPO bracket paths.
  first=find_fixture(fixtures,'semi',a,h);second=find_fixture(fixtures,'semi',h,a)
- if second and second['status']in DONE and second['winner'] in (h,a) and first and known_score(first):
-  # Provider winner is a match winner, not necessarily aggregate winner. Recompute aggregate below.
-  pass
  s1=known_score(first) if first else None;s2=known_score(second) if second else None
  x1,y1=s1 if s1 is not None else score_draw(rng,means,a,h)
  x2,y2=s2 if s2 is not None else score_draw(rng,means,h,a)
  x,y=y1+x2,x1+y2
  if x==y:
   if second and second['status']in DONE:
-   etx,ety=second.get('homeET'),second.get('awayET')
-   # API extra-time score is cumulative after ET.
-   if etx is not None and ety is not None:x+=etx-x2;y+=ety-y2
+   finalx,finaly=second.get('homeFinal'),second.get('awayFinal')
+   # Final match goals exclude the shootout. Do not assume the provider ET sub-score semantics.
+   if finalx is not None and finaly is not None:x+=finalx-x2;y+=finaly-y2
    if x==y and second.get('homePEN')is not None and second.get('awayPEN')is not None:
     return h if second['homePEN']>second['awayPEN'] else a
   else:
@@ -205,14 +203,24 @@ def cup_simulation(fixtures,standings,means,runs=10000):
   teams=[dict(id=t,**{k:counts[t][k]/runs for k in ('playoff','quarter','semi','final','winner')})for t in sorted(teams)])
 
 
-def match_simulation(f,means,ratings,samples,runs=10000):
- rng=random.Random(f['id']);h,a=f['homeId'],f['awayId'];dist=collections.Counter(score_draw(rng,means,h,a)for _ in range(runs))
+def match_simulation(f,means,ratings,samples,runs=10000,fixtures=None):
+ rng=random.Random(f['id']);h,a=f['homeId'],f['awayId'];neutral=f['phase']=='final'
+ dist=collections.Counter(score_draw(rng,means,h,a,neutral)for _ in range(runs))
  win=sum(n for (x,y),n in dist.items()if x>y)/runs;draw=sum(n for (x,y),n in dist.items()if x==y)/runs
  out=dict(runs=runs,homeWin=win,draw=draw,awayWin=1-win-draw,
-  homeGoals=means(h,a)[0],awayGoals=means(h,a)[1],homeElo=ratings.get(h,1500),awayElo=ratings.get(a,1500),
+  homeGoals=means(h,a,neutral)[0],awayGoals=means(h,a,neutral)[1],homeElo=ratings.get(h,1500),awayElo=ratings.get(a,1500),
   homeSample=samples[h],awaySample=samples[a],scores=[dict(home=x,away=y,p=n/runs)for (x,y),n in dist.most_common()],
   metrics=[])
- if f['phase'] in ('playoff','quarter'):out['homeQualify']=win+draw*.5;out['awayQualify']=1-out['homeQualify']
+ if f['phase'] in ('qualifying','playoff','quarter'):out['homeQualify']=win+draw*.5;out['awayQualify']=1-out['homeQualify']
+ if f['phase']=='final':
+  out['homeQualify']=sum(one_winner(rng,means,h,a,extra=True,neutral=True)==h for _ in range(runs))/runs
+  out['awayQualify']=1-out['homeQualify']
+ if f['phase']=='semi' and fixtures:
+  ties=sorted([x for x in fixtures if x['phase']=='semi' and {x['homeId'],x['awayId']}=={h,a}],key=lambda x:x['kickoff'])
+  if len(ties)==2 and ties[0]['kickoff']!=ties[1]['kickoff']:
+   return_home=ties[-1]['homeId'];return_away=ties[-1]['awayId']
+   out['homeQualify']=sum(two_winner(rng,means,return_home,return_away,fixtures)==h for _ in range(runs))/runs
+   out['awayQualify']=1-out['homeQualify']
  return out
 
 
@@ -280,7 +288,7 @@ def refresh(root=ROOT,maximum=140):
  means,ratings,samples=build_model(history)
  for f in fixtures:
   if f['status']=='NS':
-   f['simulation']=match_simulation(f,means,ratings,samples)
+   f['simulation']=match_simulation(f,means,ratings,samples,fixtures=fixtures)
    metrics=[]
    for metric in ('corners','shots','sot','yellow','fouls'):
     def observed(team,against=False):
