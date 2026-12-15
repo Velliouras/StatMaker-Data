@@ -40,6 +40,23 @@ class PlayerStatsTest(unittest.TestCase):
   self.assertIsNotNone(c.get('players'));self.assertIsNone(c.get('players'));self.assertEqual(4,state['used'])
   c=m.Client({},8,100,'key',datetime(2026,12,15,tzinfo=timezone.utc),lambda *a,**k:(_ for _ in ()).throw(BudgetStop()))
   self.assertIsNone(c.get('players'));self.assertEqual(0,c.calls);self.assertEqual('shared-budget',c.stopped)
+ def test_time_budget_leaves_room_to_publish_instead_of_losing_progress_to_runner_timeout(self):
+  c=m.Client({},1200,1800,'key',datetime(2026,12,15,tzinfo=timezone.utc),lambda *a,**k:Response({'response':[]}))
+  with patch.object(m.time,'monotonic',return_value=c.started+24*60+1):
+   self.assertIsNone(c.get('players'));self.assertEqual(0,c.calls);self.assertEqual('player-time-budget',c.stopped)
+ def test_unsupported_bulk_endpoint_falls_back_to_fixture_players(self):
+  from urllib.parse import urlparse,parse_qs
+  paths=[]
+  def api(req,**kw):
+   path=urlparse(req.full_url).path;q=parse_qs(urlparse(req.full_url).query);paths.append(path)
+   if path=='/leagues':return Response({'response':[{'league':{'id':197},'seasons':[{'year':2026,'coverage':{'players':True,'fixtures':{'statistics_players':True}}}]}]})
+   if path=='/players':return Response({'response':[{'player':player(),'statistics':[block()]}],'paging':{'current':1,'total':1}})
+   if path=='/fixtures':return Response({'response':[raw_fixture()]})
+   if path=='/fixtures/players':return Response({'response':fixture_sides()})
+   raise AssertionError(path)
+  with tempfile.TemporaryDirectory()as tmp,patch.dict(os.environ,{'API_FOOTBALL_KEY':'test'}):
+   report=m.refresh(self.root(tmp),20,datetime(2026,12,15,tzinfo=timezone.utc),api)
+   self.assertFalse(report['batchSupported']);self.assertEqual(1,report['matches']);self.assertIn('/fixtures/players',paths)
  def test_pagination_completes_and_published_asset_hashes_match(self):
   from urllib.parse import urlparse,parse_qs
   requests=[]

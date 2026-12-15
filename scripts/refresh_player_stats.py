@@ -105,12 +105,14 @@ class Client:
   day=now.date().isoformat()
   if state.get("day")!=day:state.update(day=day,used=0)
   self.state,self.maximum,self.daily_cap,self.key,self.now=state,max_requests,daily_cap,key,now
-  self.calls=0;self.stopped=None;self.errors=[];self.opener=opener
+  self.calls=0;self.stopped=None;self.errors=[];self.opener=opener;self.started=time.monotonic()
  def get(self,endpoint,**params):
   if self.opener is urlopen:
    today=datetime.now(timezone.utc).date().isoformat()
    if self.state.get("day")!=today:self.state.update(day=today,used=0)
   if self.stopped:return None
+  if time.monotonic()-self.started>=24*60:
+   self.stopped="player-time-budget";return None
   if self.calls>=self.maximum or self.state["used"]>=self.daily_cap:
    self.stopped="player-budget";return None
   self.calls+=1;self.state["used"]+=1
@@ -154,6 +156,11 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
  for lid,meta in ordered:
   key=f'{meta["code"]}-{meta["season"]}';documents[key]=load(base/"store"/(key+".json"),{"players":[],"fixtures":[],"seasonComplete":False})
   s=state["competitions"].setdefault(key,{})
+  # A provider page cannot be beyond the advertised last page. Repair earlier imports
+  # without discarding the visible last-good data while pagination is retried.
+  if s.get("pagesTotal")is not None and s.get("pagesCollected",0)>s["pagesTotal"]:
+   documents[key]["seasonComplete"]=False;documents[key].pop("seasonUpdatedAt",None)
+   s["nextPage"]=1;s["pendingPlayers"]={}
   tasks.append((int(lid),meta,key,s,documents[key]))
  # Coverage is one response per season, not one charge per league.
  for year in sorted({m["season"]for _,m,_,_,_ in tasks}):
@@ -181,8 +188,9 @@ def refresh(root=ROOT,max_requests=1200,now=None,opener=urlopen):
    page=s["nextPage"];result=client.get("players",league=lid,season=meta["season"],page=page)
    if not result or result.get("errors"):break
    paging=result.get("paging")or{};total=paging.get("total")
-   if paging.get("current")!=page or not isinstance(total,int)or not 1<=total<=250:
-    client.errors.append({"league":lid,"error":"Invalid player pagination"});break
+   if paging.get("current")!=page or not isinstance(total,int)or not page<=total<=250:
+    client.errors.append({"league":lid,"error":"Invalid player pagination"})
+    s["nextPage"]=1;s["pendingPlayers"]={};break
    try:page_players=season_players(result["response"],lid,meta["season"])
    except ValueError as exc:
     client.errors.append({"league":lid,"error":str(exc)});break
