@@ -1,0 +1,72 @@
+name: Player Stats Refresh
+on:
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: Maximum player-data requests (shared background guard also applies)
+        default: '1200'
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/player-stats-refresh-request']
+  schedule:
+    - cron: '43 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: statmaker-player-stats-v1
+  cancel-in-progress: false
+env:
+  STATMAKER_API_BUDGET_ENFORCE: 'true'
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: background
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/api_football_refresh_policy.json
+            /tests/test_player_stats.py
+            /data/statmaker/players/
+            /reports/player_stats.json
+      - name: Validate player collector and shared guard
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False)"
+          python -m unittest discover -s tests -p test_player_stats.py -q
+      - name: Collect within player and shared background budgets
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          MAX_PLAYER_REQUESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_requests || '1200' }}
+        run: python -u scripts/refresh_player_stats.py --max-requests "$MAX_PLAYER_REQUESTS"
+      - name: Publish player snapshots with branch-race retries
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          publish_dir="$(mktemp -d)"
+          cp -a data/statmaker/players "$publish_dir/players"
+          cp reports/player_stats.json "$publish_dir/report.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main
+            git reset --hard refs/remotes/origin/main
+            rm -rf data/statmaker/players
+            mkdir -p data/statmaker
+            cp -a "$publish_dir/players" data/statmaker/players
+            cp "$publish_dir/report.json" reports/player_stats.json
+            git add data/statmaker/players reports/player_stats.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh shared player statistics [skip ci]'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
