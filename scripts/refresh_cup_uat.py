@@ -43,7 +43,7 @@ def number(v):
 
 def phase(raw):
  s=raw.lower()
- if 'league' in s or 'group' in s:return 'league'
+ if 'league' in s or 'group' in s or s.startswith('greek cup -'):return 'league'
  if 'quarter' in s:return 'quarter'
  if 'semi' in s:return 'semi'
  if s in ('final','finals'):return 'final'
@@ -148,6 +148,23 @@ def two_winner(rng,means,h,a,fixtures):
  return h if x>y else a if y>x else h if rng.random()<.5 else a
 
 
+def calculated_standings(fixtures):
+ league=[f for f in fixtures if f['phase']=='league']
+ if len(league)!=32 or any(known_score(f)is None for f in league):return []
+ table={};names={}
+ for f in league:
+  x,y=known_score(f)
+  for side,g,against,away in (('home',x,y,False),('away',y,x,True)):
+   team=f[side+'Id'];names[team]=f[side];v=table.setdefault(team,[0]*7)
+   v[0]+=3 if g>against else 1 if g==against else 0;v[1]+=g-against;v[2]+=g
+   v[3]+=g if away else 0;v[4]+=int(g>against);v[5]+=int(away and g>against);v[6]+=1
+ if len(table)!=16 or any(v[6]!=4 for v in table.values()):return []
+ # The final tiebreaker is last-season rank. Never invent it when the first six criteria tie.
+ if len({tuple(v[:6])for v in table.values()})!=16:return []
+ ordered=sorted(table,key=lambda t:table[t][:6],reverse=True)
+ return [dict(rank=i+1,team=dict(id=t,name=names[t]),points=table[t][0],source='calculated-from-cup-fixtures')for i,t in enumerate(ordered)]
+
+
 def cup_simulation(fixtures,standings,means,runs=10000):
  league=[f for f in fixtures if f['phase']=='league'];teams={t for f in league for t in (f['homeId'],f['awayId'])}
  if len(teams)!=RULES['leaguePhaseTeams'] or len(league)!=32:
@@ -221,6 +238,7 @@ def refresh(root=ROOT,maximum=140):
  if not fixtures:raise ValueError('Empty Greek Cup season')
  standings_doc=get('standings',league=cup_id,season=2026)
  standings=[x for r in standings_doc for group in r.get('league',{}).get('standings',[])for x in group]
+ if not standings:standings=calculated_standings(fixtures)
  history=list(rows)
  for lid in (cup_id,197,494):
   for season in (2025,2026):
@@ -231,7 +249,7 @@ def refresh(root=ROOT,maximum=140):
   p=cache/(str(f['id'])+'.json');old=load(p,{})
   if old and f['kickoff'][:10] < now.date().isoformat() and old.get('status')==f['status']:
    f['stats']=old.get('stats',{});f['events']=old.get('events',[]);continue
-  if calls+2>maximum:break
+  if calls+2>maximum-20:break
   f['stats']=normalize_stats(get('fixtures/statistics',fixture=f['id']),f)
   f['events']=[dict(minute=e.get('time',{}).get('elapsed'),extra=e.get('time',{}).get('extra'),
     teamId=e.get('team',{}).get('id'),player=e.get('player',{}).get('name'),type=e.get('type'),detail=e.get('detail'))for e in get('fixtures/events',fixture=f['id'])]
@@ -239,7 +257,7 @@ def refresh(root=ROOT,maximum=140):
  # Reuse the competition-filtered player normalizer; Cup snapshots never enter the league index.
  from refresh_player_stats import season_players,fixture_players,FIELD_KEYS
  player_state=load(cache/'players-state.json',{'pending':{},'next':1,'complete':False})
- if player_state.get('updatedAt','')[:10]!=now.date().isoformat():player_state={'pending':{},'next':1,'complete':False}
+ if player_state.get('complete') and player_state.get('updatedAt','')[:10]!=now.date().isoformat():player_state={'pending':{},'next':1,'complete':False}
  for _ in range(35):
   if player_state['complete'] or calls>=maximum-10:break
   page=player_state['next'];response=get('players',league=cup_id,season=2026,page=page)
@@ -251,12 +269,12 @@ def refresh(root=ROOT,maximum=140):
  for f in sorted(fixtures,key=lambda x:x['kickoff'],reverse=True):
   if f['status']not in DONE:continue
   pp=cache/('players-'+str(f['id'])+'.json');saved=load(pp,None)
-  if saved is None and calls<maximum:
+  if saved is None and calls<maximum-12:
    descriptor={**f,'homeName':f['home'],'awayName':f['away']}
    try:saved={**descriptor,'players':fixture_players(get('fixtures/players',fixture=f['id']),descriptor)}
-   except ValueError:saved=None
+   except ValueError:saved={'unsupported':True,'checkedAt':now.isoformat()}
    if saved:save(pp,saved)
-  if saved:player_fixtures.append(saved)
+  if saved and not saved.get('unsupported'):player_fixtures.append(saved)
  player_dataset=dict(schemaVersion=1,key='GRCUP-2026',code=CODE,leagueId=cup_id,season=2026,fields=FIELD_KEYS,
   seasonComplete=player_state['complete'],seasonUpdatedAt=player_state.get('updatedAt',''),players=list(player_state['pending'].values()),fixtures=player_fixtures)
  means,ratings,samples=build_model(history)
