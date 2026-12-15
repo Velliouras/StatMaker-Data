@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-15T21:35:33+00:00",
+  "generatedAtUTC": "2026-12-15T21:40:35+00:00",
   "leagueCode": "SC2",
   "country": "Scotland",
   "competition": "League One",
@@ -2380,7 +2380,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-15T21:35:33+00:00"
+      "goal_events_checked_at": "2026-12-15T21:40:35+00:00"
     },
     {
       "fixture_id": 1557093,
@@ -2447,17 +2447,50 @@
       "away_team_id": 6765,
       "home_logo": "https://media.api-sports.io/football/teams/6763.png",
       "away_logo": "https://media.api-sports.io/football/teams/6765.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 1,
       "away_goals": 2,
       "venue": "Balmoral Stadium",
       "league_code": "SC2",
       "normalized_stats": {},
       "elapsed": 90,
-      "extra_time": 4,
+      "extra_time": 6,
       "live_goal_tracking": true,
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-15T21:30:46+00:00"
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-15T21:40:35+00:00",
+      "goal_events": [
+        {
+          "fixtureId": "1557062",
+          "team": "Cove Rangers",
+          "player": "J. Teasdale",
+          "minute": 6,
+          "extraMinute": 0,
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "fixtureId": "1557062",
+          "team": "East Kilbride",
+          "player": "C. McKenzie",
+          "minute": 87,
+          "extraMinute": 0,
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "fixtureId": "1557062",
+          "team": "East Kilbride",
+          "player": "L. McGrattan",
+          "minute": 90,
+          "extraMinute": 2,
+          "ownGoal": false,
+          "penalty": true
+        }
+      ],
+      "goal_events_score": [
+        1,
+        2
+      ]
     },
     {
       "fixture_id": 1557096,
@@ -4172,7 +4205,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/scotland/league-one/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-15T00:01:04+00:00",
-  "resultsCheckedAtUTC": "2026-12-15T21:35:33+00:00",
+  "resultsCheckedAtUTC": "2026-12-15T21:40:35+00:00",
   "standingsCheckedAtUTC": "2026-12-15T21:00:32+00:00",
   "standings": [
     {
@@ -4205,13 +4238,13 @@
     },
     {
       "rank": 3,
-      "played": 17,
-      "wins": 8,
+      "played": 18,
+      "wins": 9,
       "draws": 4,
       "losses": 5,
-      "goalsFor": 31,
-      "goalsAgainst": 21,
-      "points": 28,
+      "goalsFor": 33,
+      "goalsAgainst": 22,
+      "points": 31,
       "team": "East Kilbride",
       "teamId": 6765,
       "teamLogo": "https://media.api-sports.io/football/teams/6765.png",
@@ -4247,12 +4280,12 @@
     },
     {
       "rank": 6,
-      "played": 17,
+      "played": 18,
       "wins": 5,
       "draws": 4,
-      "losses": 8,
-      "goalsFor": 22,
-      "goalsAgainst": 25,
+      "losses": 9,
+      "goalsFor": 23,
+      "goalsAgainst": 27,
       "points": 19,
       "team": "Cove Rangers",
       "teamId": 6763,
@@ -4461,10 +4494,13 @@
     }
   ],
   "officialSingleStandingsGroup": true,
-  "standingsSource": "official",
+  "standingsSource": "official_plus_verified_finals",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2026-12-15T21:35:33+00:00",
-    "appliedFixtureIds": []
-  }
+    "status": "reconciled",
+    "checkedAtUTC": "2026-12-15T21:40:35+00:00",
+    "appliedFixtureIds": [
+      1557062
+    ]
+  },
+  "standingsReconciledAtUTC": "2026-12-15T21:40:35+00:00"
 }
