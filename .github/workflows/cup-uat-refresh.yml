@@ -1,0 +1,60 @@
+name: Greek Cup UAT Refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/cup-uat-refresh-request']
+  schedule:
+    - cron: '17 */4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: statmaker-cup-uat
+  cancel-in-progress: false
+env:
+  STATMAKER_API_BUDGET_ENFORCE: 'true'
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: background
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /config/api_football_refresh_policy.json
+            /tests/test_cup_uat.py
+            /data/statmaker/cups_uat/
+      - name: Test cup rules and competition isolation
+        run: python -m unittest discover -s tests -p test_cup_uat.py -v
+      - name: Collect Greek Cup UAT data
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python -u scripts/refresh_cup_uat.py --max-requests 140
+      - name: Publish only UAT cup snapshots
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cup_saved="$(mktemp -d)"
+          cp -a data/statmaker/cups_uat "$cup_saved/cups_uat"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main
+            git reset --hard refs/remotes/origin/main
+            mkdir -p data/statmaker
+            cp -a "$cup_saved/cups_uat" data/statmaker/
+            git add data/statmaker/cups_uat
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh Greek Cup UAT snapshots [skip ci]'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*2))
+          done
+          exit 1
