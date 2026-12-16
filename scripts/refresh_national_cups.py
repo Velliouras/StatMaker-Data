@@ -139,7 +139,7 @@ def refresh_one(root,cup,get,limit=10,now=None):
             except ValueError:saved={'unsupported':True}
             greek.save(pp,saved)
         if saved and not saved.get('unsupported'):player_fixtures.append(saved)
-    means,ratings,samples=greek.build_model(history)
+    means,ratings,samples=greek.build_model(history,{cup['league']:1500.0},asof=now)
     upcoming=[f for f in fixtures if f['status']=='NS' and now<datetime.fromisoformat(f['kickoff'].replace('Z','+00:00'))<=now+timedelta(days=14)]
     for f in fixtures:
         if f['status']!='NS':continue

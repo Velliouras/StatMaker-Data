@@ -76,24 +76,9 @@ def normalize_stats(rows,f):
  return {side:sides.get(f[side+'Id'],{}) for side in ('home','away')}
 
 
-def build_model(history):
- ratings={};n=collections.Counter();gf=collections.defaultdict(list);ga=collections.defaultdict(list)
- for r in sorted(history,key=lambda r:r['fixture']['date']):
-  if r['fixture']['status']['short']not in DONE:continue
-  score=r.get('score',{}).get('fulltime')or{};h,a=score.get('home'),score.get('away')
-  if h is None or a is None:continue
-  hi=r['teams']['home']['id'];ai=r['teams']['away']['id']
-  rh=ratings.setdefault(hi,1500.0);ra=ratings.setdefault(ai,1500.0)
-  expected=1/(1+10**((ra-rh-55)/400));actual=1 if h>a else 0 if h<a else .5
-  change=24*(actual-expected);ratings[hi]+=change;ratings[ai]-=change
-  n[hi]+=1;n[ai]+=1;gf[hi].append(h);gf[ai].append(a);ga[hi].append(a);ga[ai].append(h)
- def means(h,a,neutral=False):
-  shift=max(-1.1,min(1.1,(ratings.get(h,1500)+ (0 if neutral else 55)-ratings.get(a,1500))/600))
-  def rate(values):return (sum(values[-15:])+8*1.25)/(len(values[-15:])+8)
-  hm=math.sqrt(rate(gf[h])*rate(ga[a]))*math.exp(shift*.45)
-  am=math.sqrt(rate(gf[a])*rate(ga[h]))*math.exp(-shift*.45)
-  return max(.15,min(4.5,hm)),max(.15,min(4.5,am))
- return means,ratings,n
+def build_model(history,league_baselines=None,asof=None):
+ from cup_strength import build_model as build_strength_model
+ return build_strength_model(history,league_baselines,asof)
 
 
 def poisson(rng,mean):
@@ -201,7 +186,7 @@ def cup_simulation(fixtures,standings,means,runs=10000):
    reversed_final=find_fixture(fixtures,'final',a,h)
    if reversed_final:h,a=a,h;actual=reversed_final
   counts[one_winner(rng,means,h,a,actual,True,True)]['winner']+=1
- return dict(status='ready',runs=runs,model='cup-elo-poisson-v1',
+ return dict(status='ready',runs=runs,model='cup-elo-opponent-adjusted-v2',
   teams=[dict(id=t,**{k:counts[t][k]/runs for k in ('playoff','quarter','semi','final','winner')})for t in sorted(teams)])
 
 
@@ -287,7 +272,8 @@ def refresh(root=ROOT,maximum=140):
   if saved and not saved.get('unsupported'):player_fixtures.append(saved)
  player_dataset=dict(schemaVersion=1,key='GRCUP-2026',code=CODE,leagueId=cup_id,season=2026,fields=FIELD_KEYS,
   seasonComplete=player_state['complete'],seasonUpdatedAt=player_state.get('updatedAt',''),players=list(player_state['pending'].values()),fixtures=player_fixtures)
- means,ratings,samples=build_model(history)
+ from materialize_prepared_team_elo import league_baseline
+ means,ratings,samples=build_model(history,{197:league_baseline('G1'),494:league_baseline('G2')},asof=now)
  for f in fixtures:
   if f['status']=='NS':
    f['simulation']=match_simulation(f,means,ratings,samples,fixtures=fixtures)
@@ -321,7 +307,7 @@ def refresh(root=ROOT,maximum=140):
   for side in ('home','away'):teams[f[side+'Id']]=dict(id=f[side+'Id'],name=f[side],logo=f[side+'Logo'])
  out=dict(schemaVersion=1,code=CODE,apiLeagueId=cup_id,season=2026,name='Greek Cup',country='Greece',
   updatedAt=now.isoformat(),rules=RULES,teams=list(teams.values()),fixtures=fixtures,standings=standings,
-  playerDataset=player_dataset,tournament=cup_simulation(fixtures,standings,means),modelNote='Elo from league and cup results; displayed statistics are cup-only.',requests=calls)
+  playerDataset=player_dataset,strengthModel=getattr(means,'model_info',{}),tournament=cup_simulation(fixtures,standings,means),modelNote='League-aware Elo and opponent-adjusted goals; displayed statistics are cup-only.',requests=calls)
  save(base/'GRCUP-2026.json',out)
  print(json.dumps({'fixtures':len(fixtures),'completed':sum(f['status']in DONE for f in fixtures),'requests':calls,'tournament':out['tournament']['status']}))
 
