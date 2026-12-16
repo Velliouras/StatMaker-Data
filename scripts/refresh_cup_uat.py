@@ -1,4 +1,4 @@
-"""Greek Cup UAT snapshots. Competition-scoped facts; cross-competition Elo is model input only.
+"""National-cup snapshots. Competition-scoped facts; cross-competition Elo is model input only.
 
 Only this Data producer calls the provider. No production manifest or domestic stats are changed.
 """
@@ -52,7 +52,7 @@ def phase(raw):
  return 'qualifying'
 
 
-def fixture(raw,league_id,season):
+def fixture(raw,league_id,season,code=CODE):
  league=raw.get('league')or{}
  if league.get('id')!=league_id or league.get('season')!=season:raise ValueError('Competition/season mismatch')
  f=raw['fixture'];h=raw['teams']['home'];a=raw['teams']['away'];score=raw.get('score')or{}
@@ -62,7 +62,7 @@ def fixture(raw,league_id,season):
  # AET/PEN must have explicit 90-minute scores. Shootout goals never enter statistics.
  if status=='FT':ft={side:ft.get(side) if ft.get(side)is not None else goals.get(side) for side in ('home','away')}
  winner=h['id'] if h.get('winner')is True else a['id'] if a.get('winner')is True else None
- return dict(id=f['id'],competitionCode=CODE,season=season,kickoff=f['date'],round=league.get('round',''),
+ return dict(id=f['id'],competitionCode=code,season=season,kickoff=f['date'],round=league.get('round',''),
   phase=phase(league.get('round','')),status=status,homeId=h['id'],awayId=a['id'],home=h['name'],away=a['name'],
   homeLogo=h.get('logo',''),awayLogo=a.get('logo',''),home90=ft.get('home'),away90=ft.get('away'),
   homeHT=ht.get('home'),awayHT=ht.get('away'),homeFinal=goals.get('home'),awayFinal=goals.get('away'),homeET=et.get('home'),awayET=et.get('away'),
@@ -97,6 +97,8 @@ def build_model(history):
 
 
 def poisson(rng,mean):
+ if not math.isfinite(mean) or mean<0:raise ValueError('Invalid Poisson mean')
+ if mean==0:return 0
  limit=math.exp(-mean);p=1.;k=0
  while p>limit:k+=1;p*=rng.random()
  return k-1
@@ -311,12 +313,8 @@ def refresh(root=ROOT,maximum=140):
    f['quotes']=[]
    if calls<maximum:
     quotes=get('odds',fixture=f['id'],bookmaker=8)
-    for block in quotes:
-     for bookmaker in block.get('bookmakers',[]):
-      for bet in bookmaker.get('bets',[]):
-       for value in bet.get('values',[]):
-        odd=number(value.get('odd'))
-        if odd is not None and odd>1:f['quotes'].append(dict(market=bet['name'],selection=value['value'],odd=odd,bookmaker=bookmaker['name'],quotedAt=block.get('update')))
+    from refresh_national_cups import normalized_quotes
+    f['quotes']=normalized_quotes(quotes,[dict(f,apiLeagueId=cup_id)],now).get(f['id'],[])
 
  teams={}
  for f in fixtures:
@@ -328,4 +326,6 @@ def refresh(root=ROOT,maximum=140):
  print(json.dumps({'fixtures':len(fixtures),'completed':sum(f['status']in DONE for f in fixtures),'requests':calls,'tournament':out['tournament']['status']}))
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--max-requests',type=int,default=140);args=p.parse_args();refresh(maximum=args.max_requests)
+ p=argparse.ArgumentParser();p.add_argument('--max-requests',type=int,default=140);args=p.parse_args()
+ from refresh_national_cups import refresh_all
+ refresh_all(maximum=args.max_requests)
