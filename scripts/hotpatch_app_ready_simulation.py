@@ -192,6 +192,12 @@ def main() -> int:
             run_uefa_materializer(db_path)
 
 
+        # Always repair changed domestic Match SIM goals after an existing non-season publish.
+        # The offline updater fingerprints inputs and preserves betting/UEFA/other metrics.
+        if not season_update and not args.score_edge_only:
+            subprocess.run(["python", str(ROOT / "scripts/refresh_prepared_match_goals.py"),
+                            str(db_path)], cwd=ROOT, check=True)
+
         # Strictly targeted: reuse the 10k draws already stored in this App-Ready DB.
         if not args.uefa_match_only and not args.uefa_only and not season_update:
             subprocess.run(
@@ -316,6 +322,7 @@ def main() -> int:
 
     metadata = payload.setdefault("metadata", {})
     metadata["preparedSimulationContract"] = "monte-carlo-v1-prod-data-uat-engine"
+    metadata["preparedMatchGoalModel"] = bundle_manifest.get("matchGoalModel", metadata.get("preparedMatchGoalModel", "match-monte-carlo-v2-elo"))
     metadata["preparedSimulationRowCount"] = rows
     metadata["preparedSimulationRuns"] = runs
     metadata["preparedMatchSimulationCount"] = match_rows
@@ -394,3 +401,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

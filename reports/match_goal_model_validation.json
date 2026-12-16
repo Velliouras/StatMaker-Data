@@ -1,0 +1,80 @@
+{
+  "model": "match-goals-v3",
+  "configuration": {
+    "xgWeight": 0.65,
+    "penalty": 5.0
+  },
+  "calibrationGames": 374,
+  "leagues": {
+    "G1": {
+      "n": 21,
+      "newLogLoss": 0.7994540417106679,
+      "oldLogLoss": 0.971724963361666,
+      "newBrier": 0.4581301206227656,
+      "oldBrier": 0.5770517999028998
+    },
+    "E0": {
+      "n": 40,
+      "newLogLoss": 1.0529968216895629,
+      "oldLogLoss": 1.0998615284840974,
+      "newBrier": 0.6285234547976346,
+      "oldBrier": 0.6667933285545783
+    },
+    "D1": {
+      "n": 27,
+      "newLogLoss": 1.0932206439955725,
+      "oldLogLoss": 1.0927754087075263,
+      "newBrier": 0.6690846623512483,
+      "oldBrier": 0.6654000418583558
+    },
+    "I1": {
+      "n": 30,
+      "newLogLoss": 1.072146582714896,
+      "oldLogLoss": 1.0346397179280438,
+      "newBrier": 0.6484892455577086,
+      "oldBrier": 0.6200317344173236
+    },
+    "SP1": {
+      "n": 38,
+      "newLogLoss": 0.9577122836876631,
+      "oldLogLoss": 1.0825427758296027,
+      "newBrier": 0.568780540541496,
+      "oldBrier": 0.6525960730908921
+    },
+    "F1": {
+      "n": 30,
+      "newLogLoss": 1.0529811443874224,
+      "oldLogLoss": 1.033103330938903,
+      "newBrier": 0.6381921568313305,
+      "oldBrier": 0.6245113062661608
+    }
+  },
+  "heldOut": {
+    "n": 186,
+    "newLogLoss": 1.0138293748633749,
+    "oldLogLoss": 1.0595405287773947,
+    "newBrier": 0.6077476302188989,
+    "oldBrier": 0.6391965810122476
+  },
+  "inputs": {
+    "G1": {
+      "sha256": "7e54cd2200ef8ad0f9fafc770df5e0293341ea36d6c06797581177824cfda5c6"
+    },
+    "E0": {
+      "sha256": "0fb9e69843aad9a9934ba3754fc6879572e7110035fbca095c0365f607c54529"
+    },
+    "D1": {
+      "sha256": "4165a086917d7237e72a02a0f65e71ff5ffc689b79890caa4d19b6a51cc4b15b"
+    },
+    "I1": {
+      "sha256": "3a14354c9a3b53d71771721d65303233e2c16bc022ecc36053c0f8dc604e2d16"
+    },
+    "SP1": {
+      "sha256": "908b9f2e8a80a3b6390688cde94650fef584739ebef01cbd29f7aefa679df3be"
+    },
+    "F1": {
+      "sha256": "ad2f0273f1b26ba11d28edd287fe1c2c9b6d6b3db609fde9b2ad4c43369756b3"
+    }
+  },
+  "metricNotes": "Lower is better. Chronological date folds; no odds inputs. Held-out period was not used for parameter selection. This is a limited six-league validation, not profitability evidence."
+}

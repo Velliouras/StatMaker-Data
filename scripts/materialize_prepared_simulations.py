@@ -1222,6 +1222,12 @@ def main() -> int:
                 inserted += 1
 
         con.commit()
+        # Every full producer publishes the corrected Match SIM model as well.
+        # The legacy betting-evidence rows above keep their established calculation.
+        if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='prepared_fixture_matches'").fetchone():
+            from refresh_prepared_match_goals import refresh_file
+            proof = refresh_file(args.db, ROOT, runs=runs)
+            print("MATCH_GOAL_MODEL_REFRESH", json.dumps(proof), flush=True)
         quick = con.execute("PRAGMA quick_check").fetchone()
         if not quick or quick[0] != "ok":
             raise SystemExit(f"Prepared DB quick_check failed after simulation: {quick}")
@@ -1247,3 +1253,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
