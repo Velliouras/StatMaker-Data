@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from scripts import materialize_prepared_uefa_simulations as sim
+from scripts.refresh_uefa_simulations import unaffected_digest
 
 
 class CachedUefaSimulationTests(unittest.TestCase):
@@ -144,6 +145,25 @@ class CachedUefaSimulationTests(unittest.TestCase):
                     (12 if ranks[team] != 12 else 1, team))
         with self.assertRaisesRegex(ValueError, "stale simulation current standing"):
             sim.verify_cached_simulations(con, one, root)
+
+    def test_protected_digest_allows_uefa_period_metrics_but_not_domestic_changes(self):
+        con = sqlite3.connect(":memory:")
+        self.addCleanup(con.close)
+        con.execute("CREATE TABLE prepared_match_metric_simulations ("
+                    "competition_id TEXT, match_key TEXT, metric_key TEXT,"
+                    "expected_home_count REAL, PRIMARY KEY (competition_id,match_key,metric_key))")
+        con.executemany("INSERT INTO prepared_match_metric_simulations VALUES (?,?,?,?)", [
+            ("champions_league", "uefa-1", "goals_1h", 1.0),
+            ("GR", "domestic-1", "goals_1h", 1.2),
+        ])
+        original = unaffected_digest(con)
+        con.execute("DELETE FROM prepared_match_metric_simulations WHERE competition_id='champions_league'")
+        con.execute("INSERT INTO prepared_match_metric_simulations VALUES (?,?,?,?)",
+                    ("europa_league", "uefa-2", "corners_1h", 4.0))
+        self.assertEqual(original, unaffected_digest(con))
+        con.execute("UPDATE prepared_match_metric_simulations SET expected_home_count=2.2 "
+                    "WHERE competition_id='GR'")
+        self.assertNotEqual(original, unaffected_digest(con))
 
     def test_fingerprint_ignores_publication_timestamps(self):
         source = copy.deepcopy(self.source)
