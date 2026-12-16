@@ -40,7 +40,9 @@ def unaffected_digest(con):
             continue
         quoted = '"' + table.replace('"', '""') + '"'
         query = "SELECT * FROM " + quoted
-        if table == "prepared_match_simulations":
+        # UEFA refresh also regenerates period metric rows for UEFA fixtures.
+        # Protect all domestic match and metric rows, but allow UEFA-owned rows.
+        if table in {"prepared_match_simulations", "prepared_match_metric_simulations"}:
             query += " WHERE competition_id NOT IN ('champions_league','europa_league','conference_league')"
         pk = [r[1] for r in sorted(con.execute("PRAGMA table_info(" + quoted + ")"), key=lambda r: r[5]) if r[5]]
         order = ",".join('"' + k.replace('"', '""') + '"' for k in pk) if pk else "rowid"
