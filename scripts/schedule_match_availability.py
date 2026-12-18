@@ -176,7 +176,7 @@ def retry_greek_injuries(rows, api, now, report):
     # Limit to two requests per run, using the same existing shared request cap.
     groups = {}
     for row in rows:
-        if row.get("leagueCode") not in {"G1", "G2"} or row.get("injuries"):
+        if row.get("leagueCode") not in {"G1", "G2"} or row.get("injuries") or row.get("injuriesCoverage") is False:
             continue
         league, season = number(row.get("providerLeagueId")), number(row.get("providerSeason"))
         last = parse_time(row.get("leagueInjuriesQueriedAt"))
@@ -209,7 +209,68 @@ def retry_greek_injuries(rows, api, now, report):
                 report["greekInjuryRetryFixturesWithData"] += 1
 
 
-def refresh(rows, api, now, extract_lineups, report):
+def refresh_coverage(rows, api, now, coverage, report):
+    """At most one metadata call, inside the unchanged shared request cap.
+
+    One country/season query can establish both Greek divisions. Coverage is
+    season-specific and expires after a day; successful empty injury batches
+    alone never establish that a league is covered.
+    """
+    groups = {}
+    for row in rows:
+        league, season = number(row.get("providerLeagueId")), number(row.get("providerSeason"))
+        if not league or not season:
+            continue
+        key = f"{league}:{season}"
+        saved = coverage.get(key, {})
+        checked = parse_time(saved.get("checkedAt"))
+        fresh = checked is not None and dt.timedelta(0) <= now-checked < dt.timedelta(hours=24)
+        if fresh and type(saved.get("supported")) is bool:
+            continue
+        country = str(row.get("providerCountry") or "").strip()
+        groups.setdefault((country, season, 0 if country else league), []).append(row)
+    report["scheduleInjuryCoverageRequests"] = 0
+    for (country, season, league), batch in sorted(groups.items(), key=lambda e:
+            (not any(r["leagueCode"] in {"G1", "G2"} for r in e[1]), e[0]))[:1]:
+        if api.remaining <= 0:
+            break
+        report["scheduleInjuryCoverageRequests"] += 1
+        params = {"country": country, "season": season} if country else {"id": league, "season": season}
+        items = api.get("/leagues", params)
+        if items is None:
+            continue
+        expected = {number(row.get("providerLeagueId")) for row in batch}
+        for item in items:
+            lid = number((item.get("league") or {}).get("id"))
+            if lid not in expected:
+                continue
+            seasons = [v for v in item.get("seasons", []) if number(v.get("year")) == season]
+            if len(seasons) != 1:
+                continue
+            supported = (seasons[0].get("coverage") or {}).get("injuries")
+            if type(supported) is bool:
+                coverage[f"{lid}:{season}"] = dict(supported=supported, checkedAt=stamp(now))
+    for row in rows:
+        key = f"{number(row.get('providerLeagueId'))}:{number(row.get('providerSeason'))}"
+        saved = coverage.get(key, {})
+        checked = parse_time(saved.get("checkedAt"))
+        fresh = checked is not None and dt.timedelta(0) <= now-checked < dt.timedelta(hours=24)
+        if fresh and type(saved.get("supported")) is bool:
+            row["injuriesCoverage"] = saved["supported"]
+            row["injuriesCoverageQueriedAt"] = saved["checkedAt"]
+
+
+def availability_status(row, now):
+    queried = parse_time(row.get("injuriesQueriedAt"))
+    valid = queried is not None and dt.timedelta(0) <= now-queried <= dt.timedelta(hours=24)
+    items = row.get("injuries")
+    row["injuriesStatus"] = "available" if valid and isinstance(items, list) and (
+        bool(items) or row.get("injuriesCoverage") is True) else "unavailable"
+
+
+def refresh(rows, api, now, extract_lineups, report, coverage=None):
+    if coverage is not None:
+        refresh_coverage(rows, api, now, coverage, report)
     retry_greek_injuries(rows, api, now, report)
     # Keep one existing-budget call for imminent confirmed lineups when necessary.
     lineups = [r for r in rows if not r.get("lineupConfirmed") and
@@ -231,7 +292,7 @@ def refresh(rows, api, now, extract_lineups, report):
                     report["scheduleConfirmedLineups"] += 1
     # An unqueried fixture has no injury report; an empty injury list is recorded
     # only after the provider returns a successful response for the batch.
-    for batch in batches(sorted((r for r in rows if due(r, now)), key=lambda r: priority(r, now))):
+    for batch in batches(sorted((r for r in rows if due(r, now) and r.get("injuriesCoverage") is not False), key=lambda r: priority(r, now))):
         if api.remaining <= 0:
             break
         by_id = {r["fixtureId"]: r for r in batch}
@@ -248,12 +309,30 @@ def publish(directory, output, odds_cache, api, now, extract_lineups, report):
     old = read(output, {})
     rows = merge_rows(schedule_rows(directory, now), list(odds_cache.get("matchMappings", {}).values()),
                       old.get("fixtures", []) if old.get("schemaVersion") == 1 else [], now)
+    registry = read(directory.parent / "domestic_live_july_registry.json", {})
+    by_code = {r.get("leagueCode"): r for r in registry.get("leagues", [])}
+    for row in rows:
+        meta = by_code.get(row["leagueCode"], {})
+        # Fill odds-only identities from the existing verified registry. Schedule
+        # identities stay authoritative; do not infer IDs or seasons from names.
+        if not number(row.get("providerLeagueId")):
+            row["providerLeagueId"] = number(meta.get("apiFootballLeagueId"))
+        if not number(row.get("providerSeason")):
+            row["providerSeason"] = number(meta.get("targetApiSeason"))
+        if meta.get("country"):
+            row["providerCountry"] = meta["country"]
+    coverage = old.get("injuryCoverage", {})
+    if not isinstance(coverage, dict):
+        coverage = {}
     report.update(scheduleAvailabilityFixtures=len(rows), scheduleInjuryFixturesRefreshed=0, scheduleConfirmedLineups=0)
-    refresh(rows, api, now, extract_lineups, report)
+    refresh(rows, api, now, extract_lineups, report, coverage)
+    for row in rows:
+        availability_status(row, now)
     report["scheduleAvailabilityChecked"] = sum(bool(r.get("injuriesQueriedAt")) for r in rows)
-    snapshot = {"schemaVersion": 1, "generatedAt": stamp(now),
+    snapshot = {"schemaVersion": 1, "generatedAt": stamp(now), "injuryCoverage": coverage,
                 "fixtures": sorted(rows, key=lambda r: (r["kickoff"], r["fixtureId"]))}
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".tmp")
     temporary.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(output)
+

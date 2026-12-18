@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from schedule_match_availability import schedule_rows, merge_rows, refresh
+from schedule_match_availability import schedule_rows, merge_rows, refresh, refresh_coverage, availability_status, publish
 
 NOW = dt.datetime.fromisoformat("2026-12-18T14:47:00+00:00")
 class FakeApi:
@@ -80,5 +80,67 @@ class ScheduleAvailabilityTest(unittest.TestCase):
         self.assertEqual(merge_rows([row],[old],[],NOW)[0]["injuries"],[])
         moved={**row,"kickoff":"2026-12-19T15:00:00Z"}
         self.assertNotIn("injuries",merge_rows([moved],[old],[old],NOW)[0])
+class CoverageStateTest(unittest.TestCase):
+    def row(self):
+        return dict(fixtureId=42,leagueCode="G1",kickoff="2026-12-19T13:00:00Z",homeTeam="A",awayTeam="B",
+                    homeTeamId=1,awayTeamId=2,providerLeagueId=197,providerSeason=2026,providerCountry="Greece",
+                    injuriesQueriedAt="2026-12-18T14:00:00Z",injuries=[])
+
+    def test_empty_is_not_no_absences_until_coverage_is_verified(self):
+        row=self.row();availability_status(row,NOW)
+        self.assertEqual("unavailable",row["injuriesStatus"])
+        row["injuriesCoverage"]=False;availability_status(row,NOW)
+        self.assertEqual("unavailable",row["injuriesStatus"])
+        row["injuriesCoverage"]=True;availability_status(row,NOW)
+        self.assertEqual("available",row["injuriesStatus"])
+        row["injuriesQueriedAt"]="2026-12-16T14:00:00Z";availability_status(row,NOW)
+        self.assertEqual("unavailable",row["injuriesStatus"])
+
+    def test_one_country_query_covers_both_greek_divisions_and_is_cached(self):
+        a=self.row();b={**a,"fixtureId":43,"leagueCode":"G2","providerLeagueId":494}
+        def result(path,params):
+            self.assertEqual("/leagues",path)
+            self.assertEqual({"country":"Greece","season":2026},params)
+            return [{"league":{"id":197},"seasons":[{"year":2026,"coverage":{"injuries":True}}]},
+                    {"league":{"id":494},"seasons":[{"year":2026,"coverage":{"injuries":False}}]}]
+        api=FakeApi(1,result);coverage={};report={}
+        refresh_coverage([a,b],api,NOW,coverage,report)
+        self.assertIs(True,a["injuriesCoverage"]);self.assertIs(False,b["injuriesCoverage"])
+        refresh_coverage([a,b],api,NOW+dt.timedelta(minutes=1),coverage,report)
+        self.assertEqual(1,len(api.calls))
+        self.assertEqual({"197:2026","494:2026"},set(coverage))
+
+    def test_wrong_season_and_failed_coverage_never_claim_empty_is_verified(self):
+        row=self.row();coverage={};report={}
+        api=FakeApi(1,lambda *_:[{"league":{"id":197},"seasons":[{"year":2025,"coverage":{"injuries":True}}]}])
+        refresh_coverage([row],api,NOW,coverage,report)
+        self.assertNotIn("injuriesCoverage",row)
+        availability_status(row,NOW);self.assertEqual("unavailable",row["injuriesStatus"])
+        refresh_coverage([row],api,NOW,coverage,report)
+        self.assertEqual(1,len(api.calls))
+
+    def test_known_unsupported_league_does_not_spend_on_injury_retries(self):
+        row=self.row();coverage={"197:2026":{"supported":False,"checkedAt":"2026-12-18T14:00:00Z"}}
+        api=FakeApi(1,lambda *_:self.fail("Unnecessary provider request"))
+        refresh([row],api,NOW,lambda _: {},dict(scheduleInjuryFixturesRefreshed=0,scheduleConfirmedLineups=0),coverage)
+        self.assertEqual([],api.calls)
+        availability_status(row,NOW);self.assertEqual("unavailable",row["injuriesStatus"])
+
+    def test_odds_only_greek_fixture_uses_registry_metadata_for_coverage_query(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);directory=root/"priority_refresh";directory.mkdir()
+            (root/"domestic_live_july_registry.json").write_text(json.dumps({"leagues":[{"leagueCode":"G1","apiFootballLeagueId":197,"targetApiSeason":"2026","country":"Greece"}]}))
+            row=self.row()
+            for k in ("providerLeagueId","providerSeason","providerCountry"):row.pop(k)
+            api=FakeApi(1,lambda *_:[{"league":{"id":197},"seasons":[{"year":2026,"coverage":{"injuries":False}}]}])
+            output=root/"schedule_match_availability.json"
+            publish(directory,output,{"matchMappings":{"42":row}},api,NOW,lambda _: {},{})
+            snapshot=json.loads(output.read_text());value=snapshot["fixtures"][0]
+            self.assertEqual(197,value["providerLeagueId"])
+            self.assertEqual(2026,value["providerSeason"])
+            self.assertEqual("unavailable",value["injuriesStatus"])
+            self.assertEqual(1,len(api.calls))
+
 if __name__=="__main__":
     unittest.main()
+
