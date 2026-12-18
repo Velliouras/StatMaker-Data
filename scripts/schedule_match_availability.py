@@ -186,7 +186,12 @@ def retry_greek_injuries(rows, api, now, report):
         groups.setdefault((league, season, day), []).append(row)
     report["greekInjuryRetryRequests"] = 0
     report["greekInjuryRetryFixturesWithData"] = 0
-    ordered = sorted(groups.items(), key=lambda entry: (entry[0][2], entry[1][0]["leagueCode"]))
+    # Untried dates first; prefer the top Greek division on equal retry history.
+    def retry_priority(entry):
+        last = min((parse_time(row.get("leagueInjuriesQueriedAt")) or
+                    dt.datetime.min.replace(tzinfo=dt.timezone.utc)) for row in entry[1])
+        return (last, entry[1][0]["leagueCode"] != "G1", entry[0][2])
+    ordered = sorted(groups.items(), key=retry_priority)
     for (league, season, day), batch in ordered[:2]:
         if api.remaining <= 0:
             break
