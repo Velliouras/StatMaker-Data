@@ -78,6 +78,8 @@ def schedule_rows(directory: Path, now):
                 "homeTeam": match.get("home_team"),
                 "awayTeam": match.get("away_team"),
                 "leagueCode": code,
+                "providerLeagueId": number(document.get("apiFootballLeagueId")),
+                "providerSeason": number(document.get("season")),
             }
             if fixture_valid(row) and in_window(row, now):
                 rows.append(row)
@@ -99,6 +101,11 @@ def copy_context(row, old, now):
             and (existing is None or queried > existing)):
         row["injuriesQueriedAt"] = old["injuriesQueriedAt"]
         row["injuries"] = old["injuries"]
+    retry = parse_time(old.get("leagueInjuriesQueriedAt"))
+    if retry is not None and retry <= now:
+        current_retry = parse_time(row.get("leagueInjuriesQueriedAt"))
+        if current_retry is None or retry > current_retry:
+            row["leagueInjuriesQueriedAt"] = old["leagueInjuriesQueriedAt"]
     if old.get("lineupConfirmed") and all(isinstance(old.get(p), list) and len(old[p]) == 11
                                            for p in ("homeStarters", "awayStarters")):
         row["lineupConfirmed"] = True
@@ -145,7 +152,60 @@ def batches(rows):
         yield rows[start:start+BATCH_SIZE]
 
 
+def injury_records(items, by_id):
+    grouped = {fid: [] for fid in by_id}
+    for item in items:
+        fid = number((item.get("fixture") or {}).get("id"))
+        row = by_id.get(fid)
+        if not row:
+            continue
+        team = number((item.get("team") or {}).get("id"))
+        player = item.get("player") or {}
+        name = str(player.get("name") or "").strip()
+        if team not in (row["homeTeamId"], row["awayTeamId"]) or not name:
+            continue
+        grouped[fid].append({"teamId": team, "playerId": number(player.get("id")) or None,
+            "playerName": name, "type": str(player.get("type") or "Missing Fixture"),
+            "reason": str(player.get("reason") or "")})
+    return grouped
+
+
+def retry_greek_injuries(rows, api, now, report):
+    # An empty batch result is not proof of no absences. Retry Greek fixtures by
+    # documented league/season/date parameters, retaining only exact fixture/team IDs.
+    # Limit to two requests per run, using the same existing shared request cap.
+    groups = {}
+    for row in rows:
+        if row.get("leagueCode") not in {"G1", "G2"} or row.get("injuries"):
+            continue
+        league, season = number(row.get("providerLeagueId")), number(row.get("providerSeason"))
+        last = parse_time(row.get("leagueInjuriesQueriedAt"))
+        if not league or not season or (last and now - last < dt.timedelta(hours=4)):
+            continue
+        day = parse_time(row["kickoff"]).date().isoformat()
+        groups.setdefault((league, season, day), []).append(row)
+    report["greekInjuryRetryRequests"] = 0
+    report["greekInjuryRetryFixturesWithData"] = 0
+    ordered = sorted(groups.items(), key=lambda entry: (entry[0][2], entry[1][0]["leagueCode"]))
+    for (league, season, day), batch in ordered[:2]:
+        if api.remaining <= 0:
+            break
+        report["greekInjuryRetryRequests"] += 1
+        items = api.get("/injuries", {"league": league, "season": season, "date": day, "timezone": "UTC"})
+        if items is None:
+            continue
+        by_id = {r["fixtureId"]: r for r in batch}
+        grouped = injury_records(items, by_id)
+        for fid, row in by_id.items():
+            row["leagueInjuriesQueriedAt"] = stamp(now)
+            row.update(injuriesQueriedAt=stamp(now), injuries=grouped[fid])
+            report["scheduleInjuryFixturesRefreshed"] += 1
+            if grouped[fid]:
+                report["greekInjuryRetryFixturesWithData"] += 1
+
+
 def refresh(rows, api, now, extract_lineups, report):
+    retry_greek_injuries(rows, api, now, report)
     # Keep one existing-budget call for imminent confirmed lineups when necessary.
     lineups = [r for r in rows if not r.get("lineupConfirmed") and
                now - dt.timedelta(minutes=20) <= parse_time(r["kickoff"]) <= now + dt.timedelta(minutes=150)]
@@ -173,20 +233,7 @@ def refresh(rows, api, now, extract_lineups, report):
         items = api.get("/injuries", {"ids": "-".join(map(str, by_id)), "timezone": "UTC"})
         if items is None:
             continue
-        grouped = {fid: [] for fid in by_id}
-        for item in items:
-            fid = number((item.get("fixture") or {}).get("id"))
-            row = by_id.get(fid)
-            if not row:
-                continue
-            team = number((item.get("team") or {}).get("id"))
-            player = item.get("player") or {}
-            name = str(player.get("name") or "").strip()
-            if team not in (row["homeTeamId"], row["awayTeamId"]) or not name:
-                continue
-            grouped[fid].append({"teamId": team, "playerId": number(player.get("id")) or None,
-                "playerName": name, "type": str(player.get("type") or "Missing Fixture"),
-                "reason": str(player.get("reason") or "")})
+        grouped = injury_records(items, by_id)
         for fid, row in by_id.items():
             row.update(injuriesQueriedAt=stamp(now), injuries=grouped[fid])
             report["scheduleInjuryFixturesRefreshed"] += 1

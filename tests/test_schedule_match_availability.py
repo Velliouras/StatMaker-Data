@@ -51,6 +51,29 @@ class ScheduleAvailabilityTest(unittest.TestCase):
         refresh(rows,api,NOW,lambda _: {},report)
         self.assertEqual(len(api.calls),1)
         self.assertTrue(all("injuries" not in r for r in rows))
+    def test_greek_empty_batch_retried_by_league_date_and_keeps_exact_fixture(self):
+        row=self.row(1593392,"G1","Panathinaikos","Iraklis","2026-12-20T15:30:00Z",617,17991)
+        row.update(providerLeagueId=197,providerSeason=2026,injuries=[],injuriesQueriedAt="2026-12-18T14:00:00Z")
+        api=FakeApi(1,lambda path,params:[
+            {"fixture":{"id":1593392},"team":{"id":617},"player":{"id":10,"name":"Verified","type":"Missing Fixture"}},
+            {"fixture":{"id":99},"team":{"id":617},"player":{"id":11,"name":"Wrong fixture"}},
+            {"fixture":{"id":1593392},"team":{"id":999},"player":{"id":12,"name":"Wrong team"}}])
+        report=dict(scheduleInjuryFixturesRefreshed=0,scheduleConfirmedLineups=0)
+        refresh([row],api,NOW,lambda _: {},report)
+        self.assertEqual(api.calls[0],("/injuries",{"league":197,"season":2026,"date":"2026-12-20","timezone":"UTC"}))
+        self.assertEqual([p["playerId"] for p in row["injuries"]],[10])
+        self.assertEqual(report["greekInjuryRetryFixturesWithData"],1)
+        self.assertEqual(len(api.calls),1)
+    def test_greek_retry_empty_is_throttled_and_no_invented_players(self):
+        row=self.row(1593392,"G1","Panathinaikos","Iraklis","2026-12-20T15:30:00Z",617,17991)
+        row.update(providerLeagueId=197,providerSeason=2026,injuries=[],injuriesQueriedAt="2026-12-18T14:00:00Z")
+        api=FakeApi(2,lambda *_:[])
+        report=dict(scheduleInjuryFixturesRefreshed=0,scheduleConfirmedLineups=0)
+        refresh([row],api,NOW,lambda _: {},report)
+        refresh([row],api,NOW+dt.timedelta(minutes=1),lambda _: {},report)
+        self.assertEqual(len(api.calls),1)
+        self.assertEqual(row["injuries"],[])
+        self.assertEqual(report["greekInjuryRetryFixturesWithData"],0)
     def test_unchanged_fixture_reuses_betting_cache_and_rejects_rescheduled(self):
         row=self.row(42,"D1","A","B","2026-12-19T13:00:00Z",1,2)
         old={**row,"injuriesQueriedAt":"2026-12-18T13:00:00Z","injuries":[]}
