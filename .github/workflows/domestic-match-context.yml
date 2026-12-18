@@ -17,6 +17,7 @@ on:
     paths:
       - ".github/workflows/domestic-match-context.yml"
       - "scripts/enrich_domestic_match_context.py"
+      - "scripts/schedule_match_availability.py"
       - "scripts/refresh_domestic_lineups.py"
       - "scripts/refresh_domestic_squads.py"
 
@@ -62,6 +63,7 @@ jobs:
         run: |
           python -m py_compile \
             scripts/enrich_domestic_match_context.py \
+            scripts/schedule_match_availability.py \
             scripts/refresh_domestic_lineups.py \
             scripts/refresh_domestic_squads.py
 
@@ -95,6 +97,7 @@ jobs:
           git add \
             odds/odds_api_io/domestic_odds.json \
             data/statmaker/domestic_match_context_cache.json \
+            data/statmaker/schedule_match_availability.json \
             data/statmaker/update_manifest.json \
             reports/domestic_match_context_enrichment.json \
             reports/domestic_lineup_watch.json \
@@ -108,6 +111,7 @@ jobs:
             python .github/scripts/publish_generated_paths.py --rebuild-main-manifest \
               --path-prefix odds/odds_api_io/domestic_odds.json \
               --path-prefix data/statmaker/domestic_match_context_cache.json \
+              --path-prefix data/statmaker/schedule_match_availability.json \
               --path-prefix data/statmaker/update_manifest.json \
               --path-prefix reports/domestic_match_context_enrichment.json \
               --path-prefix reports/domestic_lineup_watch.json \

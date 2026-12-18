@@ -139,8 +139,11 @@ class ApiBudget:
             if receipt_directory and isinstance(items, list) and path in ("/injuries", "/fixtures"):
                 from betting_v2.production_context import capture_context_response
                 capture_context_response(Path(receipt_directory), path, safe_params, items)
-            record["results"] = len(items or []) if isinstance(items, list) else 0
-            return [item for item in (items or []) if isinstance(item, dict)]
+            if not isinstance(items, list):
+                record["error"] = "Invalid provider response"
+                return None
+            record["results"] = len(items)
+            return [item for item in items if isinstance(item, dict)]
         except Exception as exc:
             record["error"] = str(exc)[:300]
             return None
@@ -621,6 +624,19 @@ def main() -> int:
     refresh_injuries(candidates, cache, api, now, report)
     refresh_lineups(candidates, cache, api, now, report)
     attach_context(candidates, cache, now, report)
+    # Read-only Schedule availability uses the same already-capped ApiBudget,
+    # after normal odds context has completed. No betting inputs are changed.
+    try:
+        from schedule_match_availability import publish
+        publish(ROOT / "data/statmaker/priority_refresh",
+                ROOT / "data/statmaker/schedule_match_availability.json",
+                cache, api, now, extract_lineups, report)
+        report["scheduleAvailabilityStatus"] = "ok"
+    except Exception as exc:
+        # Keep the existing odds-context workflow independent of this sidecar.
+        # An atomic snapshot from the previous successful run remains available.
+        report["scheduleAvailabilityStatus"] = "failed"
+        report["scheduleAvailabilityError"] = str(exc)[:300]
     prune_cache(cache, now)
 
     cache["schemaVersion"] = 1
