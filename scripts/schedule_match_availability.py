@@ -164,6 +164,8 @@ def refresh(rows, api, now, extract_lineups, report):
                 if len({p["id"] for p in home}) == len({p["id"] for p in away}) == 11:
                     row.update(lineupConfirmed=True, homeStarters=home, awayStarters=away)
                     report["scheduleConfirmedLineups"] += 1
+    # An unqueried fixture has no injury report; an empty injury list is recorded
+    # only after the provider returns a successful response for the batch.
     for batch in batches(sorted((r for r in rows if due(r, now)), key=lambda r: priority(r, now))):
         if api.remaining <= 0:
             break
