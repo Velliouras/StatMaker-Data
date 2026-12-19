@@ -76,6 +76,35 @@ class LeagueSimulationPhasesTest(unittest.TestCase):
         tie = self.fixture("Club A", "Club B", "Relegation")
         self.assertEqual([tie], simulation.current_season_fixtures(self.entry("OTHER"), {"fixtures": [tie]}))
 
+    def test_mls_cup_final_is_observed_not_counted_in_regular_standings(self):
+        from materialize_prepared_league_specials import MLS_EAST, MLS_WEST
+
+        east, west = [a[0] for a in MLS_EAST], [a[0] for a in MLS_WEST]
+        def match(home, away, phase, score=(1, 1)):
+            return {
+                "home_team": home, "away_team": away, "status": "FT",
+                "home_goals": score[0], "away_goals": score[1],
+                "source_league": {"round": phase},
+            }
+        regular = [
+            match(home, away, "Regular Season - 1")
+            for conference in (east, west)
+            for home in conference for away in conference if home != away
+        ] + [
+            match(home, west[(i+j) % 15], "Regular Season - 29")
+            for i, home in enumerate(east) for j in range(6)
+        ]
+        final = match(west[7], east[0], "Final", (1, 0))
+        elo_scope = simulation.EloScope(
+            "test", 400, 50, {k: simulation.EloTeam(1500, 34) for k in simulation.build_table(regular)}
+        )
+        meta, rows = simulation.simulate_league(self.entry("USA"), [*regular, final], 100, elo_scope)
+        self.assertEqual((511, 0, 30), (meta["current_completed_matches"], meta["remaining_matches"], len(rows)))
+        self.assertTrue(all(r["current_played"] == r["current_points"] == 34 for r in rows))
+        self.assertEqual([west[7]], [r["team_name"] for r in rows if r["title_probability"] == 1])
+        self.assertEqual({east[0], west[7]}, {r["team_name"] for r in rows if r["top2_probability"] == 1})
+        self.assertIsNone(simulation.simulate_league(self.entry("USA"), [*regular, dict(final, home_goals=0)], 100, elo_scope))
+
     def test_full_finnish_league_keeps_twelve_teams_and_normalized_probabilities(self):
         teams = [f"Club {i}" for i in range(12)]
         fixtures = [self.fixture(home, away, "Regular Season - 1", i * 12 + j)

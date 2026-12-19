@@ -766,7 +766,11 @@ def _cross_schedule_mls(
 
 
 def _usa(entry: dict[str, Any], fixtures: list[dict[str, Any]], runs: int, elo_scope: Any, ctx: dict[str, Any]):
-    table = ctx["build_table"](fixtures)
+    def phase(fixture: dict[str, Any]) -> str:
+        return str((fixture.get("source_league") or {}).get("round") or fixture.get("round") or "").strip().casefold()
+
+    regular = [f for f in fixtures if phase(f).startswith("regular season")]
+    table = ctx["build_table"](regular)
     if len(table) != 30:
         return None
     keys = sorted(table)
@@ -777,17 +781,49 @@ def _usa(entry: dict[str, Any], fixtures: list[dict[str, Any]], runs: int, elo_s
     west = _resolve_group(ctx, MLS_WEST, keys, names)
     if east is None or west is None or set(east) | set(west) != set(keys):
         return None
-    east_done = [f for f in fixtures if _norm(ctx, f.get("home_team")) in east and _norm(ctx, f.get("away_team")) in east]
-    west_done = [f for f in fixtures if _norm(ctx, f.get("home_team")) in west and _norm(ctx, f.get("away_team")) in west]
+    finals = [f for f in fixtures if phase(f) == "final"]
+    if finals:
+        # A recorded MLS Cup final is an outcome, not a regular-season pairing or prediction.
+        if len(finals) != 1 or len(regular) != 510 or any(t.played != 34 for t in table.values()):
+            return None
+        final = finals[0]
+        score = ctx["fixture_goals"](final)
+        home, away = (_norm(ctx, final.get(f"{side}_team")) for side in ("home", "away"))
+        if score is None or score[0] == score[1] or home == away or not (
+            (home in east and away in west) or (home in west and away in east)
+        ):
+            return None
+        champion, runner = (home, away) if score[0] > score[1] else (away, home)
+        stages = {"round of 32": 1, "round of 16": 2, "quarter-finals": 3, "semi-finals": 4}
+        reached = {k: 0 for k in keys}
+        for fixture in fixtures:
+            stage = stages.get(phase(fixture), 0)
+            for side in ("home", "away"):
+                key = _norm(ctx, fixture.get(f"{side}_team"))
+                if key in reached:
+                    reached[key] = max(reached[key], stage)
+        rank = ctx["current_ranking"](table)
+        order = _unique_order([champion, runner], sorted(rank, key=reached.__getitem__, reverse=True))
+        counts, totals = _init_counts(keys)
+        for pos, key in enumerate(order):
+            counts[key][pos] = runs
+            totals[key] = table[key].points * runs
+        return _rows_and_meta(
+            ctx, entry, fixtures, runs, elo_scope, table, keys, names, counts, totals, [], 0,
+            "34-match East/West regular season + completed MLS Cup Playoffs", 510, 0,
+        )
+
+    east_done = [f for f in regular if _norm(ctx, f.get("home_team")) in east and _norm(ctx, f.get("away_team")) in east]
+    west_done = [f for f in regular if _norm(ctx, f.get("home_team")) in west and _norm(ctx, f.get("away_team")) in west]
     intra = [
         *ctx["remaining_stage_schedule"](east, ctx["ORDERED"], 1, east_done),
         *ctx["remaining_stage_schedule"](west, ctx["ORDERED"], 1, west_done),
     ]
-    cross = _cross_schedule_mls(ctx, fixtures, east, west)
+    cross = _cross_schedule_mls(ctx, regular, east, west)
     if cross is None:
         return None
     schedule = [*intra, *cross]
-    history = ctx["LeagueHistory"](fixtures)
+    history = ctx["LeagueHistory"](regular)
     model = ctx["MatchModel"](history, elo_scope, "USA", "2026")
     packed = _prepare_schedule(ctx, schedule, model, runs, "USA|2026|regular")
     if packed is None:
@@ -841,6 +877,7 @@ def _usa(entry: dict[str, Any], fixtures: list[dict[str, Any]], runs: int, elo_s
         "34-match East/West regular season + 18-team MLS Cup Playoffs",
         510, len(schedule) + 33,
     )
+
 
 
 def _uruguay(entry: dict[str, Any], fixtures: list[dict[str, Any]], runs: int, elo_scope: Any, ctx: dict[str, Any]):

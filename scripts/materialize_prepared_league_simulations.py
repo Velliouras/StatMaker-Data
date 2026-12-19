@@ -817,6 +817,7 @@ def simulate_league(
             {
                 "norm": norm,
                 "fixture_date": fixture_date,
+                "fixture_goals": fixture_goals,
                 "build_table": build_table,
                 "current_ranking": current_ranking,
                 "ranking_for_values": ranking_for_values,
