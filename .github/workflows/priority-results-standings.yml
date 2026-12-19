@@ -46,11 +46,13 @@ jobs:
             /.github/scripts/publish_generated_paths.py
             /scripts/
             /tests/test_priority_standings_reconciliation.py
+            /tests/test_schedule_live_uat.py
             /config/api_football_refresh_policy.json
             /data/statmaker/league_tables/
             /data/statmaker/domestic_enriched/index.json
             /data/statmaker/uefa_current_stats.json
             /data/statmaker/priority_refresh/
+            /data/statmaker/live_scores_uat.json
       - name: Verify shared API budget guard before provider work
         run: |
           python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
@@ -59,10 +61,13 @@ jobs:
           python-version: '3.11'
       - name: Verify delayed standings reconciliation without provider calls
         run: python -m unittest discover -s tests -p 'test_priority_standings_reconciliation.py' -v
+      - name: Verify bounded UAT live cadence without provider calls
+        run: python -m unittest discover -s tests -p 'test_schedule_live_uat.py' -v
       - name: Refresh current-season scores and official tables in priority order
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: python -m scripts.refresh_priority_matches --max-requests 180
+        # Four existing per-run slots are reserved for lightweight UAT score ticks.
+        run: python -m scripts.refresh_priority_matches --max-requests 176
       - name: Publish verified read model without artifacts
         run: |
           set -euo pipefail
@@ -72,3 +77,8 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh priority results and official standings [skip ci]'
           python .github/scripts/publish_generated_paths.py --path-prefix data/statmaker/priority_refresh/ --path-prefix config/api_football_refresh_policy.json
+      - name: Publish UAT minute scores within the shared provider budget
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python -m scripts.refresh_schedule_live_uat --max-requests 4 --publish
+
