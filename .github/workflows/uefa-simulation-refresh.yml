@@ -12,6 +12,7 @@ on:
       - 'tests/test_cached_uefa_simulations.py'
       - 'tests/test_uefa_strength_refresh_resilience.py'
       - 'tests/test_uefa_simulation_model_v2.py'
+      - 'tests/test_uefa_simulation_publication.py'
       - 'scripts/uefa_club_strengths.py'
       - 'config/uefa_clubelo_aliases.json'
   workflow_run:
@@ -42,6 +43,8 @@ jobs:
           fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/scripts/publish_generated_paths.py
+            /.github/workflows/uefa-simulation-refresh.yml
             /scripts/*
             /tests/*
             /config/uefa_simulation_2026_27.json
@@ -61,6 +64,7 @@ jobs:
       - name: Validate cached inputs and stale-current-position regression without provider access
         run: |
           python -m unittest tests/test_cached_uefa_simulations.py tests/test_prepared_uefa_match_simulations.py tests/test_uefa_simulation_model_v2.py tests/test_uefa_strength_refresh_resilience.py
+          python -m unittest tests/test_uefa_simulation_publication.py
 
       - name: Refresh UEFA and verify every current table plus protected data
         run: python -m scripts.refresh_uefa_simulations
@@ -82,24 +86,23 @@ jobs:
               echo "UEFA simulations already current"
               exit 0
             fi
-            git commit -m "Record verified UEFA simulation refresh outcome"
-            if push_output=$(LC_ALL=C git push origin HEAD:main 2>&1); then
-              printf '%s\n' "$push_output"
+            git commit -m "Record verified UEFA simulation refresh outcome [skip ci]"
+            # Rebase only this generated commit over unrelated live/result updates.
+            # Retrying publication must not rerun the 50,000 simulations.
+            if publish_output=$(python .github/scripts/publish_generated_paths.py \
+              --attempts 8 \
+              --path-prefix data/statmaker/app_ready/ \
+              --path-prefix data/statmaker/uefa_clubelo_strengths.json \
+              --path-prefix reports/uefa_simulation_refresh.json \
+              --path-prefix reports/uefa_club_strength_refresh.json 2>&1); then
+              printf '%s\n' "$publish_output"
               echo "UEFA_SIMULATION_PUBLISH_OK attempt=$attempt"
               exit 0
             fi
-            printf '%s\n' "$push_output" >&2
-            # Retry a server-side compare-and-swap rejection only for a moved main.
-            main_ref_race=false
-            race_pattern="^[[:space:]]*![[:space:]]+\[remote rejected\][[:space:]]+HEAD[[:space:]]+->[[:space:]]+main[[:space:]]+\(cannot lock ref 'refs/heads/main': is at ([[:xdigit:]]{40}) but expected ([[:xdigit:]]{40})\)$"
-            while IFS= read -r push_line; do
-              if [[ $push_line =~ $race_pattern ]] && [[ ${BASH_REMATCH[1],,} != ${BASH_REMATCH[2],,} ]]; then
-                main_ref_race=true
-                break
-              fi
-            done <<< "$push_output"
-            # Never overwrite concurrent changes or retry policy failures.
-            if [[ $main_ref_race == false ]] && ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' <<< "$push_output"; then
+            printf '%s\n' "$publish_output" >&2
+            # Only a genuine overlap with another generated output needs a
+            # fresh calculation. Permission/network/policy failures stay visible.
+            if [[ "$publish_output" != *"Generated output conflicts with newer canonical output"* ]]; then
               exit 1
             fi
             if (( attempt == max_attempts )); then
