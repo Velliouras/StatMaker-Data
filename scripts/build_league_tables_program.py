@@ -169,6 +169,9 @@ def goal_events(raw_events, match):
         goals.append({"fixtureId": str(match["fixture_id"]), "team": team_name, "player": player,
                       "minute": elapsed, "extraMinute": (row.get("time") or {}).get("extra") or 0,
                       "ownGoal": row["detail"] == "Own Goal", "penalty": row["detail"] == "Penalty"})
+        player_id = (row.get("player") or {}).get("id")
+        if type(player_id) is int and player_id > 0:
+            goals[-1]["playerId"] = player_id
     total = match.get("home_goals"), match.get("away_goals")
     if any(not isinstance(x, int) or x < 0 for x in total) or len(goals) != sum(total):
         return None
@@ -416,3 +419,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

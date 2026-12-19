@@ -49,6 +49,7 @@ jobs:
             /tests/test_priority_standings_reconciliation.py
             /tests/test_schedule_live_uat.py
             /tests/test_schedule_match_details.py
+            /tests/test_goal_portrait_ids.py
             /config/api_football_refresh_policy.json
             /data/statmaker/league_tables/
             /data/statmaker/domestic_enriched/index.json
@@ -68,7 +69,9 @@ jobs:
       - name: Verify bounded shared live cadence without provider calls
         run: python -m unittest discover -s tests -p 'test_schedule_live_uat.py' -v
       - name: Verify shared match details and historical retention without provider calls
-        run: python -m unittest discover -s tests -p 'test_schedule_match_details.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_schedule_match_details.py' -v
+          python -m unittest discover -s tests -p 'test_goal_portrait_ids.py' -v
       - name: Refresh current-season scores and official tables in priority order
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
