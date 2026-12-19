@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Bounded minute score updates for UAT, sharing the existing five-minute wakeup.
+"""Shared, bounded minute score updates, using the existing five-minute wakeup.
 
 No standings/events/statistics calls. Four extra date requests maximum; the
-normal Priority refresh supplies the first snapshot. Only the UAT feed is owned
-here. External workflow_dispatch wakeups keep working without scheduler changes.
+normal Priority refresh supplies the first snapshot. Production and existing UAT
+clients receive identical snapshots from the same provider requests.
 """
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -14,7 +14,9 @@ import sys
 import time
 
 CONTRACT = 'statmaker-schedule-live-v1'
-FEED = 'data/statmaker/live_scores_uat.json'
+FEED = 'data/statmaker/live_scores.json'
+UAT_FEED = 'data/statmaker/live_scores_uat.json'
+OUTPUTS = (FEED, UAT_FEED)
 MINUTE_LEAGUES = frozenset(('E0', 'SP1', 'D1', 'I1', 'F1', 'G1', 'G2', 'P1', 'SWZ', 'T1', 'N1', 'SC0', 'CL', 'EL', 'UECL'))
 LIVE = frozenset(('1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE'))
 FINISHED = frozenset(('FT', 'AET', 'PEN'))
@@ -55,14 +57,22 @@ def compact(f, code, league_id, season, checked, now):
 def seed(root, now):
     specs = read(root/'config/api_football_refresh_policy.json').get('leagueIds', {})
     result = {}
-    previous = read(root/FEED)
-    if previous.get('contract') == CONTRACT:
+    # During rollout an older running job may still update only the UAT alias.
+    # Retain the freshest verified fixture from either path before the next tick.
+    for output in OUTPUTS:
+        previous = read(root/output)
+        if previous.get('contract') != CONTRACT:
+            continue
         for f in previous.get('fixtures', []):
             spec = specs.get(str(f.get('league_id')), {})
             if spec.get('code') != f.get('league_code') or spec.get('season') != f.get('season'):
                 continue
             row = compact(f, spec['code'], f['league_id'], spec['season'], f.get('checkedAtUTC'), now)
             if row:
+                old = result.get(row['fixture_id'])
+                if old and (old['checkedAtUTC'] > row['checkedAtUTC'] or
+                            old['status'] in FINISHED and row['status'] not in FINISHED):
+                    continue
                 result[row['fixture_id']] = row
     for league_id, spec in specs.items():
         doc = read(root/'data/statmaker/priority_refresh'/(spec['code']+'.json'))
@@ -122,25 +132,28 @@ def merge(rows, raw, specs, date, now):
 
 
 def save(root, rows, now):
-    path = root/FEED
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(dict(contract=CONTRACT, generatedAtUTC=now.isoformat(),
+    payload = json.dumps(dict(contract=CONTRACT, generatedAtUTC=now.isoformat(),
         minuteLeagues=sorted(MINUTE_LEAGUES), fixtures=sorted(rows.values(), key=lambda f: f['fixture_id'])),
-        ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+        ensure_ascii=False, separators=(',', ':'))+'\n'
+    for output in OUTPUTS:
+        path = root/output
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(payload, encoding='utf-8')
 
 
 def publish(root):
     def command(*args):
         return subprocess.run(args, cwd=root, check=True, capture_output=True, text=True)
-    command('git', 'add', '--', FEED)
-    diff = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', FEED], cwd=root)
+    command('git', 'add', '--', *OUTPUTS)
+    diff = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *OUTPUTS], cwd=root)
     if diff.returncode == 0:
         return
     if diff.returncode != 1:
         raise RuntimeError('Cannot inspect UAT live changes')
-    command('git', 'commit', '-m', 'Refresh UAT schedule live scores [skip ci]')
+    command('git', 'commit', '-m', 'Refresh shared schedule live scores [skip ci]')
     # Rebase exactly this owned-path commit, preserving other Data producers.
-    command(sys.executable, '.github/scripts/publish_generated_paths.py', '--path-prefix', FEED)
+    command(sys.executable, '.github/scripts/publish_generated_paths.py',
+            '--path-prefix', FEED, '--path-prefix', UAT_FEED)
 
 
 def run(root, provider, clock, sleep, publisher=lambda root: None, max_requests=4):

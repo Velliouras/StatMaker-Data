@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.refresh_schedule_live_uat import (CONTRACT, FEED, MINUTE_LEAGUES, active, merge, run, seed)
+from scripts.refresh_schedule_live_uat import (CONTRACT, FEED, UAT_FEED, MINUTE_LEAGUES, active, merge, run, seed)
 
 
 class ScheduleLiveUatTest(unittest.TestCase):
@@ -137,6 +137,38 @@ class ScheduleLiveUatTest(unittest.TestCase):
     def test_invalid_quota_cap_refused(self):
         with self.assertRaises(ValueError):
             run(self.root, self.provider([]), lambda: self.now, self.sleep, max_requests=5)
+
+    def test_production_and_uat_share_every_snapshot_and_provider_call(self):
+        self.doc()
+        provider = self.provider([self.raw('FT')])
+        publications = []
+        def verify(root):
+            prod, uat = (root/FEED).read_bytes(), (root/UAT_FEED).read_bytes()
+            self.assertEqual(prod, uat)
+            publications.append(json.loads(prod))
+        calls = run(self.root, provider, lambda: self.clock, self.sleep, verify)
+        self.assertEqual(calls, 1)
+        self.assertEqual(len(provider.calls), 1)
+        self.assertEqual(len(publications), 2)
+        self.assertEqual(publications[-1]['fixtures'][0]['status'], 'FT')
+
+    def test_initial_production_rollout_keeps_fresher_existing_uat_scores(self):
+        self.doc()
+        _, rows = seed(self.root, self.now)
+        row = rows[10]
+        row['away_goals'] = 3
+        row['checkedAtUTC'] = (self.now+timedelta(seconds=30)).isoformat()
+        self.put(UAT_FEED, dict(contract=CONTRACT, fixtures=[row]))
+        self.assertFalse((self.root/FEED).exists())
+        self.assertEqual(seed(self.root, self.now+timedelta(minutes=1))[1][10]['away_goals'], 3)
+
+    def test_running_legacy_job_can_advance_a_fixture_during_production_rollout(self):
+        self.doc()
+        _, rows = seed(self.root, self.now)
+        self.put(FEED, dict(contract=CONTRACT, fixtures=list(rows.values())))
+        legacy = dict(rows[10], away_goals=3, checkedAtUTC=(self.now+timedelta(seconds=30)).isoformat())
+        self.put(UAT_FEED, dict(contract=CONTRACT, fixtures=[legacy]))
+        self.assertEqual(seed(self.root, self.now+timedelta(minutes=1))[1][10]['away_goals'], 3)
 
     def test_existing_wakeup_and_shared_budget_are_preserved(self):
         # This smoke test runs in the existing stdlib-only Python job. Do not

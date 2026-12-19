@@ -54,6 +54,7 @@ jobs:
             /data/statmaker/uefa_current_stats.json
             /data/statmaker/priority_refresh/
             /data/statmaker/live_scores_uat.json
+            /data/statmaker/live_scores.json
       - name: Verify shared API budget guard before provider work
         run: |
           python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
@@ -62,12 +63,12 @@ jobs:
           python-version: '3.11'
       - name: Verify delayed standings reconciliation without provider calls
         run: python -m unittest discover -s tests -p 'test_priority_standings_reconciliation.py' -v
-      - name: Verify bounded UAT live cadence without provider calls
+      - name: Verify bounded shared live cadence without provider calls
         run: python -m unittest discover -s tests -p 'test_schedule_live_uat.py' -v
       - name: Refresh current-season scores and official tables in priority order
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        # Four existing per-run slots are reserved for lightweight UAT score ticks.
+        # Four existing per-run slots serve production and UAT together.
         run: python -m scripts.refresh_priority_matches --max-requests 176
       - name: Publish verified read model without artifacts
         run: |
@@ -78,7 +79,7 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh priority results and official standings [skip ci]'
           python .github/scripts/publish_generated_paths.py --path-prefix data/statmaker/priority_refresh/ --path-prefix config/api_football_refresh_policy.json
-      - name: Publish UAT minute scores within the shared provider budget
+      - name: Publish shared minute scores within the existing provider budget
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python -m scripts.refresh_schedule_live_uat --max-requests 4 --publish
