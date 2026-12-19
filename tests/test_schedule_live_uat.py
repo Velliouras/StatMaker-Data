@@ -139,16 +139,14 @@ class ScheduleLiveUatTest(unittest.TestCase):
             run(self.root, self.provider([]), lambda: self.now, self.sleep, max_requests=5)
 
     def test_existing_wakeup_and_shared_budget_are_preserved(self):
-        import yaml
-        flow = yaml.safe_load((Path(__file__).resolve().parents[1]/'.github/workflows/priority-results-standings.yml').read_text())
-        triggers = flow.get('on', flow.get(True))
-        self.assertIn('workflow_dispatch', triggers)
-        self.assertEqual(triggers['schedule'], [{'cron': '2-59/5 * * * *'}])
-        self.assertEqual(flow['concurrency']['group'], 'statmaker-priority-results-standings')
-        self.assertEqual(str(flow['env']['STATMAKER_API_BUDGET_ENFORCE']).lower(), 'true')
-        steps = flow['jobs']['refresh']['steps']
-        self.assertIn('--max-requests 176', next(s['run'] for s in steps if 'python -m scripts.refresh_priority_matches' in s.get('run', '')))
-        self.assertIn('--max-requests 4', next(s['run'] for s in steps if 'python -m scripts.refresh_schedule_live_uat' in s.get('run', '')))
+        # This smoke test runs in the existing stdlib-only Python job. Do not
+        # introduce a new package install before any current score publication.
+        flow = (Path(__file__).resolve().parents[1]/'.github/workflows/priority-results-standings.yml').read_text()
+        for required in ('  workflow_dispatch:', "- cron: '2-59/5 * * * *'",
+                'group: statmaker-priority-results-standings', "STATMAKER_API_BUDGET_ENFORCE: 'true'",
+                'python -m scripts.refresh_priority_matches --max-requests 176',
+                'python -m scripts.refresh_schedule_live_uat --max-requests 4 --publish'):
+            self.assertIn(required, flow)
 
 
 if __name__ == '__main__':
