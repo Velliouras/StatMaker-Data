@@ -51,7 +51,8 @@ def compact(f, code, league_id, season, checked, now):
                 home_team_id=integer(f.get('home_team_id'), 1, 2**53),
                 away_team_id=integer(f.get('away_team_id'), 1, 2**53),
                 status=f.get('status') or 'TBD', home_goals=integer(f.get('home_goals')),
-                away_goals=integer(f.get('away_goals')), checkedAtUTC=stamp.isoformat())
+                away_goals=integer(f.get('away_goals')), checkedAtUTC=stamp.isoformat(),
+                elapsed=integer(f.get('elapsed'),0,130), extra_time=integer(f.get('extra_time'),0,60))
 
 
 def seed(root, now):
@@ -120,7 +121,8 @@ def merge(rows, raw, specs, date, now):
         row = compact(dict(fixture_id=fixture.get('id'), date_utc=fixture.get('date'),
             home_team=old['home_team'] if old else home.get('name'), away_team=old['away_team'] if old else away.get('name'),
             home_team_id=home.get('id'), away_team_id=away.get('id'),
-            status=(fixture.get('status') or {}).get('short'), home_goals=goals.get('home'), away_goals=goals.get('away')),
+            status=(fixture.get('status') or {}).get('short'), home_goals=goals.get('home'), away_goals=goals.get('away'),
+            elapsed=(fixture.get('status') or {}).get('elapsed'), extra_time=(fixture.get('status') or {}).get('extra')),
             code, league['id'], league['season'], now.isoformat(), now)
         if not row or old and old['status'] in FINISHED and row['status'] not in FINISHED:
             continue

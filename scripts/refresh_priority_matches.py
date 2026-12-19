@@ -18,6 +18,7 @@ from scripts.build_league_tables_program import CONTRACT, COMPLETED, current_lea
 from api_football_budget import BudgetStop, priority
 from scripts.maintain_live_results_cadence import active as live_window
 from scripts.reconcile_priority_standings import reconcile as reconcile_standings
+from scripts.schedule_match_details import refresh as refresh_match_details
 
 FOLDER = 'data/statmaker/priority_refresh'
 TIERS = ('primary', 'europe', 'background')
@@ -243,6 +244,8 @@ def refresh(root, provider, now):
                 break
             except (OSError, ValueError, RuntimeError) as exc:
                 errors.append(code+': '+type(exc).__name__)
+    details_changed = (refresh_match_details(root, docs, provider, now)
+                       if policy.get('matchDetails', {}).get('enabled') else False)
     event_allowance = 12
     for tier in TIERS:
         for row in specs.values():
@@ -261,7 +264,7 @@ def refresh(root, provider, now):
     reconciled_changes = False
     for doc in docs.values():
         reconciled_changes = reconcile_standings(doc, now) or reconciled_changes
-    if provider.calls == 0 and not stopped and not errors and not reconciled_changes and (folder/'index.json').is_file():
+    if provider.calls == 0 and not stopped and not errors and not reconciled_changes and not details_changed and (folder/'index.json').is_file():
         print('PRIORITY_REFRESH_ALREADY_FRESH apiCalls=0')
         return read(folder/'index.json')
     catalogue = []

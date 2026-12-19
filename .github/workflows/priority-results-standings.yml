@@ -48,6 +48,7 @@ jobs:
             /scripts/
             /tests/test_priority_standings_reconciliation.py
             /tests/test_schedule_live_uat.py
+            /tests/test_schedule_match_details.py
             /config/api_football_refresh_policy.json
             /data/statmaker/league_tables/
             /data/statmaker/domestic_enriched/index.json
@@ -55,6 +56,7 @@ jobs:
             /data/statmaker/priority_refresh/
             /data/statmaker/live_scores_uat.json
             /data/statmaker/live_scores.json
+            /data/statmaker/match_details/
       - name: Verify shared API budget guard before provider work
         run: |
           python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
@@ -65,6 +67,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_priority_standings_reconciliation.py' -v
       - name: Verify bounded shared live cadence without provider calls
         run: python -m unittest discover -s tests -p 'test_schedule_live_uat.py' -v
+      - name: Verify shared match details and historical retention without provider calls
+        run: python -m unittest discover -s tests -p 'test_schedule_match_details.py' -v
       - name: Refresh current-season scores and official tables in priority order
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -75,10 +79,10 @@ jobs:
           set -euo pipefail
           git config user.name 'statmaker-data-bot'
           git config user.email 'statmaker-data-bot@users.noreply.github.com'
-          git add data/statmaker/priority_refresh config/api_football_refresh_policy.json
+          git add data/statmaker/priority_refresh data/statmaker/match_details config/api_football_refresh_policy.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh priority results and official standings [skip ci]'
-          python .github/scripts/publish_generated_paths.py --path-prefix data/statmaker/priority_refresh/ --path-prefix config/api_football_refresh_policy.json
+          python .github/scripts/publish_generated_paths.py --path-prefix data/statmaker/priority_refresh/ --path-prefix data/statmaker/match_details/ --path-prefix config/api_football_refresh_policy.json
       - name: Publish shared minute scores within the existing provider budget
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
