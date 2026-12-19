@@ -3,8 +3,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
+import subprocess
+import sys
+from unittest.mock import patch
 
-from scripts.refresh_schedule_live_uat import (CONTRACT, FEED, UAT_FEED, MINUTE_LEAGUES, active, merge, run, seed)
+from scripts.refresh_schedule_live_uat import (CONTRACT, FEED, UAT_FEED, MINUTE_LEAGUES, active, merge, run, seed, save, publish)
 
 
 class ScheduleLiveUatTest(unittest.TestCase):
@@ -169,6 +172,33 @@ class ScheduleLiveUatTest(unittest.TestCase):
         legacy = dict(rows[10], away_goals=3, checkedAtUTC=(self.now+timedelta(seconds=30)).isoformat())
         self.put(UAT_FEED, dict(contract=CONTRACT, fixtures=[legacy]))
         self.assertEqual(seed(self.root, self.now+timedelta(minutes=1))[1][10]['away_goals'], 3)
+
+    def test_publisher_handles_a_queued_job_using_legacy_sparse_checkout(self):
+        self.doc()
+        _, rows = seed(self.root, self.now)
+        real_run = subprocess.run
+        def git(*args):
+            return real_run(['git', *args], cwd=self.root, check=True, capture_output=True, text=True)
+        git('init', '-b', 'main')
+        git('config', 'user.name', 'test')
+        git('config', 'user.email', 'test@example.invalid')
+        save(self.root, rows, self.now)
+        git('add', '.')
+        git('commit', '-m', 'Initial verified scores')
+        git('sparse-checkout', 'set', '--no-cone', '/'+UAT_FEED)
+        self.assertFalse((self.root/FEED).exists())
+        save(self.root, rows, self.now+timedelta(minutes=1))
+        helper_calls = []
+        def offline_run(args, **kwargs):
+            if args[:2] == (sys.executable, '.github/scripts/publish_generated_paths.py'):
+                helper_calls.append(args)
+                return subprocess.CompletedProcess(args, 0, '', '')
+            return real_run(args, **kwargs)
+        with patch('subprocess.run', side_effect=offline_run):
+            publish(self.root)
+        self.assertEqual(len(helper_calls), 1)
+        self.assertEqual(set(git('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD').stdout.splitlines()), {FEED, UAT_FEED})
+        self.assertEqual(git('show', 'HEAD:'+FEED).stdout, git('show', 'HEAD:'+UAT_FEED).stdout)
 
     def test_existing_wakeup_and_shared_budget_are_preserved(self):
         # This smoke test runs in the existing stdlib-only Python job. Do not

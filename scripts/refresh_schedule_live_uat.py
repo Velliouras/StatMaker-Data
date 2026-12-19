@@ -144,7 +144,8 @@ def save(root, rows, now):
 def publish(root):
     def command(*args):
         return subprocess.run(args, cwd=root, check=True, capture_output=True, text=True)
-    command('git', 'add', '--', *OUTPUTS)
+    # A queued job may still use the previous sparse-checkout definition.
+    command('git', 'add', '--sparse', '--', *OUTPUTS)
     diff = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *OUTPUTS], cwd=root)
     if diff.returncode == 0:
         return
