@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-19T14:20:45+00:00",
+  "generatedAtUTC": "2026-12-19T14:25:45+00:00",
   "leagueCode": "HUN",
   "country": "Hungary",
   "competition": "NB I",
@@ -1876,7 +1876,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-19T14:20:45+00:00"
+      "goal_events_checked_at": "2026-12-19T14:25:45+00:00"
     },
     {
       "fixture_id": 1560279,
@@ -1967,7 +1967,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-19T14:20:45+00:00"
+      "goal_events_checked_at": "2026-12-19T14:25:45+00:00"
     },
     {
       "fixture_id": 1560281,
@@ -3242,17 +3242,17 @@
       "away_team_id": 675,
       "home_logo": "https://media.api-sports.io/football/teams/2403.png",
       "away_logo": "https://media.api-sports.io/football/teams/675.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 0,
-      "away_goals": 1,
+      "away_goals": 2,
       "venue": "Városi Stadion",
       "league_code": "HUN",
       "normalized_stats": {},
       "elapsed": 90,
-      "extra_time": 2,
+      "extra_time": null,
       "live_goal_tracking": true,
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-19T14:20:45+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-19T14:25:45+00:00",
       "goal_events": [
         {
           "fixtureId": "1560306",
@@ -3262,11 +3262,20 @@
           "extraMinute": 0,
           "ownGoal": false,
           "penalty": false
+        },
+        {
+          "fixtureId": "1560306",
+          "team": "Vasas",
+          "player": "C. Molnár",
+          "minute": 90,
+          "extraMinute": 2,
+          "ownGoal": false,
+          "penalty": false
         }
       ],
       "goal_events_score": [
         0,
-        1
+        2
       ]
     },
     {
@@ -5077,7 +5086,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/hungary/nb-i/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-19T00:01:04+00:00",
-  "resultsCheckedAtUTC": "2026-12-19T14:20:45+00:00",
+  "resultsCheckedAtUTC": "2026-12-19T14:25:45+00:00",
   "standingsCheckedAtUTC": "2026-12-19T14:00:45+00:00",
   "standings": [
     {
@@ -5124,6 +5133,20 @@
     },
     {
       "rank": 4,
+      "played": 18,
+      "wins": 7,
+      "draws": 6,
+      "losses": 5,
+      "goalsFor": 31,
+      "goalsAgainst": 25,
+      "points": 27,
+      "team": "Vasas",
+      "teamId": 675,
+      "teamLogo": "https://media.api-sports.io/football/teams/675.png",
+      "group": "NB I"
+    },
+    {
+      "rank": 5,
       "played": 17,
       "wins": 7,
       "draws": 5,
@@ -5137,7 +5160,7 @@
       "group": "NB I"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "played": 17,
       "wins": 8,
       "draws": 1,
@@ -5148,20 +5171,6 @@
       "team": "Puskas Academy",
       "teamId": 2391,
       "teamLogo": "https://media.api-sports.io/football/teams/2391.png",
-      "group": "NB I"
-    },
-    {
-      "rank": 6,
-      "played": 17,
-      "wins": 6,
-      "draws": 6,
-      "losses": 5,
-      "goalsFor": 29,
-      "goalsAgainst": 25,
-      "points": 24,
-      "team": "Vasas",
-      "teamId": 675,
-      "teamLogo": "https://media.api-sports.io/football/teams/675.png",
       "group": "NB I"
     },
     {
@@ -5236,12 +5245,12 @@
     },
     {
       "rank": 12,
-      "played": 17,
+      "played": 18,
       "wins": 4,
       "draws": 3,
-      "losses": 10,
+      "losses": 11,
       "goalsFor": 23,
-      "goalsAgainst": 35,
+      "goalsAgainst": 37,
       "points": 15,
       "team": "Nyiregyhaza",
       "teamId": 2403,
@@ -5422,10 +5431,13 @@
     }
   ],
   "officialSingleStandingsGroup": true,
-  "standingsSource": "official",
+  "standingsSource": "official_plus_verified_finals",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2026-12-19T14:20:45+00:00",
-    "appliedFixtureIds": []
-  }
+    "status": "reconciled",
+    "checkedAtUTC": "2026-12-19T14:25:45+00:00",
+    "appliedFixtureIds": [
+      1560306
+    ]
+  },
+  "standingsReconciledAtUTC": "2026-12-19T14:25:45+00:00"
 }
