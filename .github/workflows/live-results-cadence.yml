@@ -2,6 +2,9 @@ name: Live Results Five Minute Cadence
 
 on:
   workflow_dispatch:
+  schedule:
+    # Independent safety wakeup; do not wait for a long watchdog to finish.
+    - cron: '*/5 * * * *'
   push:
     branches: [main]
     paths:
@@ -11,7 +14,7 @@ on:
       - 'scripts/refresh_priority_matches.py'
   workflow_run:
     workflows: ['Stats Freshness and API Quota Watchdog']
-    types: [completed]
+    types: [in_progress]
     branches: [main]
 
 permissions:

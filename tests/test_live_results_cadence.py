@@ -101,5 +101,58 @@ class LiveResultsCadenceTest(unittest.TestCase):
         self.assertEqual('statmaker-live-results-cadence',doc['concurrency']['group'])
         self.assertNotIn('API_FOOTBALL_KEY',path.read_text())
 
+    def test_slow_tables_job_does_not_block_the_next_live_refresh(self):
+        client = GitHub.__new__(GitHub)
+        run = {'id': 42, 'status': 'in_progress'}
+        jobs = [{'name': 'refresh', 'status': 'in_progress'},
+                {'name': 'live-scores', 'status': 'completed', 'conclusion': 'success'}]
+        with patch.object(client, 'request', side_effect=[{'workflow_runs': [run]}, {'jobs': jobs}]):
+            self.assertFalse(client.busy())
+        # A previous failed fast job is also eligible for the next normal cycle.
+        jobs[1]['conclusion'] = 'failure'
+        with patch.object(client, 'request', side_effect=[{'workflow_runs': [run]}, {'jobs': jobs}]):
+            self.assertFalse(client.busy())
+
+    def test_queued_or_running_live_writer_is_not_duplicated(self):
+        client = GitHub.__new__(GitHub)
+        run = {'id': 42, 'status': 'in_progress'}
+        for status in ('queued', 'pending', 'in_progress'):
+            jobs = [{'name': 'refresh-priority-results-and-standings / live-scores', 'status': status}]
+            with patch.object(client, 'request', side_effect=[{'workflow_runs': [run]}, {'jobs': jobs}]):
+                self.assertTrue(client.busy())
+        with patch.object(client, 'request', side_effect=[{'workflow_runs': [run]},
+                {'jobs': [{'name': 'refresh', 'status': 'in_progress'}]}]):
+            self.assertTrue(client.busy())
+
+    def test_old_slow_run_does_not_hide_an_unaccepted_dispatch_retry(self):
+        client = GitHub.__new__(GitHub)
+        start = datetime.now(timezone.utc).replace(microsecond=0)
+        run = {'id': 42, 'status': 'in_progress', 'created_at': (start-timedelta(minutes=10)).isoformat()}
+        jobs = [{'name': 'refresh', 'status': 'in_progress'}, {'name': 'live-scores', 'status': 'completed'}]
+        with patch.object(client, 'request', side_effect=[{'workflow_runs': [run]}, {'jobs': jobs}]):
+            self.assertFalse(client.busy(started_since=start))
+        run['created_at'] = start.isoformat()
+        with patch.object(client, 'request', return_value={'workflow_runs': [run]}) as request:
+            self.assertTrue(client.busy(started_since=start))
+            self.assertEqual(1, request.call_count)
+
+    def test_watchdog_wakes_live_at_start_and_has_an_independent_timer(self):
+        root = Path(__file__).resolve().parents[1]
+        doc = yaml.safe_load((root/'.github/workflows/live-results-cadence.yml').read_text())
+        triggers = doc.get('on', doc.get(True))
+        self.assertEqual(['in_progress'], triggers['workflow_run']['types'])
+        self.assertEqual([{'cron': '*/5 * * * *'}], triggers['schedule'])
+        # Fast and slow writers have separate locks and no dependency. An old
+        # general refresh must not queue the next cycle's Live publication.
+        producer = yaml.safe_load((root/'.github/workflows/priority-results-standings.yml').read_text())
+        self.assertNotIn('concurrency', producer)
+        slow, fast = producer['jobs']['refresh'], producer['jobs']['live-scores']
+        self.assertNotIn('needs', fast)
+        self.assertNotEqual(slow['concurrency']['group'], fast['concurrency']['group'])
+        self.assertFalse(fast['concurrency']['cancel-in-progress'])
+        self.assertNotIn('refresh_priority_matches', str(fast))
+        self.assertIn('--max-requests 4 --publish', str(fast))
+        self.assertNotIn('refresh_schedule_live_uat', str(slow))
+
 
 if __name__ == '__main__': unittest.main()

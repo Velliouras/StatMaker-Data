@@ -64,11 +64,23 @@ class GitHub:
         if not isinstance(rows, list):
             raise ValueError('Invalid GitHub workflow runs response')
         for run in rows:
-            if run.get('status') in {'queued', 'in_progress', 'waiting', 'pending', 'requested'}:
-                return True
             created = instant(run.get('created_at'))
             if started_since is not None and created is not None and created >= started_since:
                 return True
+            if run.get('status') in {'queued', 'in_progress', 'waiting', 'pending', 'requested'}:
+                # A retry after an ambiguous POST must never duplicate a run.
+                # Normal cadence probes, however, must not wait for a finished
+                # Live job's slower tables/details sibling to complete.
+                if started_since is not None and created is None:
+                    return True
+                jobs = self.request('actions/runs/' + str(run['id']) + '/jobs?per_page=100').get('jobs')
+                if not isinstance(jobs, list):
+                    raise ValueError('Invalid GitHub Live jobs response')
+                live = [job for job in jobs if job.get('name', '').split(' / ')[-1] == 'live-scores']
+                if not live:  # Running pre-upgrade workflows still publish Live in refresh.
+                    return True
+                if any(job.get('status') != 'completed' for job in live):
+                    return True
         return False
 
     def dispatch(self):

@@ -152,8 +152,8 @@ class PriorityRefreshTest(unittest.TestCase):
         self.assertNotIn(doc['name'],fallback['workflows'])
         self.assertNotIn('Live Settlement Watchdog',fallback['workflows'])
         self.assertIn('workflow_run.head_repository.full_name == github.repository',doc['jobs']['refresh']['if'])
-        self.assertEqual(doc['concurrency']['group'],'statmaker-priority-results-standings')
-        self.assertFalse(doc['concurrency']['cancel-in-progress'])
+        self.assertEqual(doc['jobs']['refresh']['concurrency']['group'],'statmaker-priority-results-standings')
+        self.assertFalse(doc['jobs']['refresh']['concurrency']['cancel-in-progress'])
 
     def test_background_quota_stop_keeps_verified_priority_publication(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -217,3 +217,4 @@ class PriorityRefreshTest(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+

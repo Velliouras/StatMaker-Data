@@ -21,10 +21,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: statmaker-priority-results-standings
-  cancel-in-progress: false
-
 env:
   STATMAKER_API_BUDGET_ENFORCE: 'true'
   STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
@@ -34,6 +30,9 @@ env:
 
 jobs:
   refresh:
+    concurrency:
+      group: statmaker-priority-results-standings
+      cancel-in-progress: false
     if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -86,6 +85,43 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh priority results and official standings [skip ci]'
           python .github/scripts/publish_generated_paths.py --path-prefix data/statmaker/priority_refresh/ --path-prefix data/statmaker/match_details/ --path-prefix config/api_football_refresh_policy.json
+
+  live-scores:
+    concurrency:
+      group: statmaker-schedule-live-scores
+      cancel-in-progress: false
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    # Independent job: a slow tables/details refresh must never hold back Live.
+    # Separate writer locks retain the combined 176 + 4 provider cap.
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/publish_generated_paths.py
+            /.github/workflows/priority-results-standings.yml
+            /scripts/
+            /tests/test_schedule_live_uat.py
+            /config/api_football_refresh_policy.json
+            /data/statmaker/priority_refresh/
+            /data/statmaker/live_scores.json
+            /data/statmaker/live_scores_uat.json
+      - name: Verify shared API budget guard before provider work
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify shared Live provider cap without provider calls
+        run: python -m unittest discover -s tests -p 'test_schedule_live_uat.py' -v
+      - name: Configure shared snapshot publisher
+        run: |
+          git config user.name 'statmaker-data-bot'
+          git config user.email 'statmaker-data-bot@users.noreply.github.com'
       - name: Publish shared minute scores within the existing provider budget
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
