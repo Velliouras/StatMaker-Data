@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-20T14:45:56+00:00",
+  "generatedAtUTC": "2026-12-20T14:51:15+00:00",
   "leagueCode": "CYP",
   "country": "Cyprus",
   "competition": "1. Division",
@@ -2619,7 +2619,7 @@
         0
       ],
       "goal_events_status": "FT",
-      "goal_events_checked_at": "2026-12-20T14:45:56+00:00"
+      "goal_events_checked_at": "2026-12-20T14:51:15+00:00"
     },
     {
       "fixture_id": 1603629,
@@ -3561,16 +3561,16 @@
       "away_team_id": 3401,
       "home_logo": "https://media.api-sports.io/football/teams/614.png",
       "away_logo": "https://media.api-sports.io/football/teams/3401.png",
-      "status": "2H",
-      "home_goals": 4,
+      "status": "FT",
+      "home_goals": 5,
       "away_goals": 0,
       "venue": "AEK Arena",
       "league_code": "CYP",
       "normalized_stats": {},
-      "elapsed": 88,
+      "elapsed": 90,
       "extra_time": null,
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-20T14:45:56+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-20T14:51:15+00:00",
       "live_goal_tracking": true,
       "card_events": [
         {
@@ -3594,6 +3594,14 @@
           "player": "E. Saborit",
           "playerId": 104808,
           "minute": 70,
+          "extraMinute": 0,
+          "kind": "yellow"
+        },
+        {
+          "team": "AEK Larnaca",
+          "player": "S. Kohler",
+          "playerId": 113584,
+          "minute": 90,
           "extraMinute": 0,
           "kind": "yellow"
         }
@@ -3638,10 +3646,20 @@
           "ownGoal": false,
           "penalty": false,
           "playerId": 146740
+        },
+        {
+          "fixtureId": "1603641",
+          "team": "AEK Larnaca",
+          "player": "A. Trica",
+          "minute": 89,
+          "extraMinute": 0,
+          "ownGoal": false,
+          "penalty": false,
+          "playerId": 315738
         }
       ],
       "goal_events_score": [
-        4,
+        5,
         0
       ]
     },
@@ -5187,11 +5205,25 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/cyprus/1-division/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-20T00:01:00+00:00",
-  "resultsCheckedAtUTC": "2026-12-20T14:45:56+00:00",
+  "resultsCheckedAtUTC": "2026-12-20T14:51:15+00:00",
   "standingsCheckedAtUTC": "2026-12-20T14:00:52+00:00",
   "standings": [
     {
       "rank": 1,
+      "played": 15,
+      "wins": 10,
+      "draws": 3,
+      "losses": 2,
+      "goalsFor": 31,
+      "goalsAgainst": 12,
+      "points": 33,
+      "team": "AEK Larnaca",
+      "teamId": 614,
+      "teamLogo": "https://media.api-sports.io/football/teams/614.png",
+      "group": "1-division"
+    },
+    {
+      "rank": 2,
       "played": 14,
       "wins": 9,
       "draws": 3,
@@ -5202,20 +5234,6 @@
       "team": "Apoel Nicosia",
       "teamId": 2247,
       "teamLogo": "https://media.api-sports.io/football/teams/2247.png",
-      "group": "1-division"
-    },
-    {
-      "rank": 2,
-      "played": 14,
-      "wins": 9,
-      "draws": 3,
-      "losses": 2,
-      "goalsFor": 26,
-      "goalsAgainst": 12,
-      "points": 30,
-      "team": "AEK Larnaca",
-      "teamId": 614,
-      "teamLogo": "https://media.api-sports.io/football/teams/614.png",
       "group": "1-division"
     },
     {
@@ -5304,12 +5322,12 @@
     },
     {
       "rank": 9,
-      "played": 14,
+      "played": 15,
       "wins": 5,
       "draws": 2,
-      "losses": 7,
+      "losses": 8,
       "goalsFor": 23,
-      "goalsAgainst": 24,
+      "goalsAgainst": 29,
       "points": 17,
       "team": "Nea Salamis",
       "teamId": 3401,
@@ -5588,10 +5606,13 @@
     }
   ],
   "officialSingleStandingsGroup": true,
-  "standingsSource": "official",
+  "standingsSource": "official_plus_verified_finals",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2026-12-20T14:45:56+00:00",
-    "appliedFixtureIds": []
-  }
+    "status": "reconciled",
+    "checkedAtUTC": "2026-12-20T14:51:15+00:00",
+    "appliedFixtureIds": [
+      1603641
+    ]
+  },
+  "standingsReconciledAtUTC": "2026-12-20T14:51:15+00:00"
 }
