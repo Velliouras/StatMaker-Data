@@ -5,7 +5,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 import yaml
 
-from scripts.maintain_live_results_cadence import GitHub, active, probe, next_slot
+from scripts.maintain_live_results_cadence import GitHub, active, probe, run_once
 
 NOW = datetime(2026,10,31,20,12,tzinfo=timezone.utc)
 
@@ -65,6 +65,22 @@ class LiveResultsCadenceTest(unittest.TestCase):
             self.assertEqual('github-dispatch-unavailable', client.dispatch())
         self.assertEqual([2, 1, 2, 1], [len(call.args) for call in request.call_args_list])
 
+    def test_ambiguous_network_post_checks_for_an_accepted_run_before_retry(self):
+        from urllib.error import URLError
+        client=GitHub.__new__(GitHub)
+        run={'status':'completed','created_at':(datetime.now(timezone.utc)+timedelta(seconds=2)).isoformat()}
+        with patch.object(client,'request',side_effect=[URLError('connection reset'),{'workflow_runs':[run]}])as request, \
+             patch('scripts.maintain_live_results_cadence.time.sleep'):
+            self.assertEqual('already-running',client.dispatch())
+        self.assertEqual(2,request.call_count)
+
+    def test_transient_network_get_is_deferred_without_dispatching(self):
+        from urllib.error import URLError
+        client=Client(document())
+        with patch.object(client,'document',side_effect=URLError('timeout')):
+            self.assertEqual('github-network-unavailable',run_once({'I1':document()},self.specs,client,NOW))
+        self.assertEqual(0,client.dispatched)
+
     def test_current_five_minute_bucket_does_not_spend_another_provider_refresh(self):
         client = Client(document(NOW-timedelta(seconds=30)))
         self.assertEqual('fresh',probe({'I1':document()},self.specs,client,NOW))
@@ -91,8 +107,22 @@ class LiveResultsCadenceTest(unittest.TestCase):
         old = document(); old['fixtures'][0]['date_utc']=(NOW-timedelta(days=1)).isoformat()
         self.assertFalse(active(old,NOW))
 
-    def test_slots_are_aligned_to_the_existing_five_minute_buckets(self):
-        self.assertEqual(datetime(2026,10,31,20,15,20,tzinfo=timezone.utc).timestamp(),next_slot(NOW))
+    def test_one_wakeup_checks_once_and_never_sleeps_for_future_slots(self):
+        client = Client(document())
+        with patch('scripts.maintain_live_results_cadence.time.sleep') as sleep:
+            self.assertEqual('dispatched:I1', run_once({'I1':document()},self.specs,client,NOW))
+        self.assertEqual(1, client.dispatched)
+        sleep.assert_not_called()
+
+    def test_transient_get_is_deferred_to_the_next_wakeup_but_permission_failure_is_not_hidden(self):
+        client = Client(document())
+        error = HTTPError('https://api.github.com',503,'temporary',None,None)
+        with patch.object(client,'document',side_effect=error):
+            self.assertEqual('github-http-503',run_once({'I1':document()},self.specs,client,NOW))
+        error = HTTPError('https://api.github.com',403,'forbidden',None,None)
+        with patch.object(client,'document',side_effect=error):
+            with self.assertRaises(HTTPError): run_once({'I1':document()},self.specs,client,NOW)
+        self.assertEqual(0,client.dispatched)
 
     def test_postmatch_watchdog_completion_cannot_create_a_timer_loop(self):
         path=Path(__file__).resolve().parents[1]/'.github/workflows/live-results-cadence.yml'

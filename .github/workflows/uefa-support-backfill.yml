@@ -88,13 +88,16 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_uefa_verified_team_ids.py' -v
 
       - name: Repair participant feed from canonical App-Ready data
+        id: participant_feed
         run: |
           python3 scripts/betting_v2/phase1_uefa_backfill_feed.py \
             --root . \
             --feed-dir "$RUNNER_TEMP/uefa_feeds" \
-            --report "$RUNNER_TEMP/phase1_uefa_feed_source.json"
+            --report "$RUNNER_TEMP/phase1_uefa_feed_source.json" \
+            --allow-inactive --github-output "$GITHUB_OUTPUT"
 
       - name: Backfill only missing UEFA participant history and logos
+        if: steps.participant_feed.outputs.active == 'true'
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           INPUT_MAX_REQUESTS: ${{ github.event_name == 'push' && '80' || (github.event_name == 'workflow_dispatch' && inputs.max_requests || '200') }}
@@ -108,6 +111,7 @@ jobs:
             --max-requests "$max_requests"
 
       - name: Validate published support contracts
+        if: steps.participant_feed.outputs.active == 'true'
         run: |
           python - <<'PY'
           import json
@@ -141,6 +145,7 @@ jobs:
 
       # Persistent Actions artifact uploads are disabled by repository policy.
       - name: Rebuild main update manifest
+        if: steps.participant_feed.outputs.active == 'true'
         run: |
           python scripts/build_statmaker_update_manifest.py \
             --profile main \
@@ -148,6 +153,7 @@ jobs:
             --output data/statmaker/update_manifest.json
 
       - name: Commit UEFA support artifacts
+        if: steps.participant_feed.outputs.active == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

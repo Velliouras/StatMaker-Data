@@ -1,11 +1,11 @@
-"""Fill the 5/10-minute gaps between external watchdog wakeups; never call the provider."""
+"""One bounded Live check per five-minute/watchdog wakeup; never call the provider."""
 from datetime import datetime, timedelta, timezone
 import base64
 import json
 import os
 from pathlib import Path
 import time
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 LIVE = {'1H', 'HT', '2H', 'ET', 'BT', 'P'}
@@ -101,6 +101,8 @@ class GitHub:
                 if exc.code not in RETRYABLE_HTTP:
                     raise
                 retry = True
+            except (URLError, TimeoutError, ConnectionError):
+                retry = True
         return 'github-dispatch-unavailable'
 
 
@@ -129,8 +131,19 @@ def probe(models, specs, github, now):
     return 'dispatched:' + ','.join(sorted(overdue)) if result == 'dispatched' else result
 
 
-def next_slot(now):
-    return (int(now.timestamp())//300+1)*300 + 20
+def run_once(models, specs, github, now):
+    try:
+        result = probe(models, specs, github, now)
+    except HTTPError as exc:
+        if exc.code not in RETRYABLE_HTTP:
+            raise
+        result = f'github-http-{exc.code}'
+    except (URLError, TimeoutError, ConnectionError):
+        result = 'github-network-unavailable'
+    if result.startswith('github-'):
+        print(f'::warning::Live refresh deferred ({result}); next timer or Watchdog will retry.', flush=True)
+    print('LIVE_CADENCE', now.isoformat(), result, flush=True)
+    return result
 
 
 def main():
@@ -140,24 +153,9 @@ def main():
     models = {p.stem: json.loads(p.read_text()) for p in
               (root/'data/statmaker/priority_refresh').glob('*.json') if p.stem != 'index'}
     github = GitHub()
-    for slot in range(3):
-        now = datetime.now(timezone.utc)
-        try:
-            result = probe(models, specs, github, now)
-        except HTTPError as exc:
-            if exc.code not in RETRYABLE_HTTP:
-                raise
-            result = f'github-http-{exc.code}'
-        if result.startswith('github-'):
-            print(f'::warning::Live refresh slot deferred ({result}); next slot or Watchdog will retry.',
-                  flush=True)
-        print('LIVE_CADENCE', now.isoformat(), result, flush=True)
-        if result == 'inactive' or slot == 2:
-            break
-        target = next_slot(now)
-        while time.time() < target:
-            # Bounded, interruptible waits on the public runner; no provider requests.
-            time.sleep(max(0, min(30, target-time.time())))
+    # schedule*/5 and the external watchdog already provide the next wakeup.
+    # Sleeping on a runner kept this lock for ten minutes and delayed newer probes.
+    run_once(models, specs, github, datetime.now(timezone.utc))
 
 
 if __name__ == '__main__':

@@ -45,12 +45,13 @@ def load_bundle(root):
     return path,actual
 
 
-def create_feeds(root:Path,feed_dir:Path,now:datetime)->dict:
+def create_feeds(root:Path,feed_dir:Path,now:datetime,*,allow_inactive:bool=False)->dict:
     root=root.resolve()
     archive,checksum=load_bundle(root)
     feed_dir.mkdir(parents=True,exist_ok=True)
     records={code:{} for code in FILES}
     counters=Counter()
+    covered=set()
     with ZipFile(archive) as z:
         for name in z.namelist():
             if not name.startswith("files/app_ready_odds/") or not name.endswith(".json"):
@@ -61,12 +62,18 @@ def create_feeds(root:Path,feed_dir:Path,now:datetime)->dict:
                                  str(scope.get("leagueCode") or "").upper())
                 if code not in FILES:
                     continue
+                covered.add(code)
+                if not isinstance(scope.get("matches", []), list):
+                    raise ValueError("Invalid canonical UEFA matches: " + code)
                 for match in scope.get("matches") or []:
                     if not isinstance(match,dict):
-                        continue
+                        raise ValueError("Invalid canonical UEFA fixture")
                     date=_date(match.get("kickoff") or match.get("date"))
-                    if not date or date<=now:
-                        counters["EXPIRED_OR_INVALID_FIXTURE"]+=1
+                    if not date:
+                        counters["INVALID_KICKOFF"]+=1
+                        continue
+                    if date<=now:
+                        counters["EXPIRED_FIXTURE"]+=1
                         continue
                     home=str(match.get("canonicalHomeTeam") or
                              match.get("homeTeam") or match.get("providerHomeTeam") or "").strip()
@@ -85,7 +92,9 @@ def create_feeds(root:Path,feed_dir:Path,now:datetime)->dict:
     for code,file in FILES.items():
         path=feed_dir/file
         original=json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        live=original.get("matches") or []
+        live=original.get("matches", [])
+        if not isinstance(live,list):
+            raise ValueError("Invalid live UEFA matches: " + code)
         unique={}
         for m in live:
             key=(_date(m.get("kickoff") or m.get("date")),
@@ -107,9 +116,14 @@ def create_feeds(root:Path,feed_dir:Path,now:datetime)->dict:
                       "uniqueTeamNames":len({n for m in unique.values() for n in (
                            m.get("canonicalHomeTeam") or m.get("homeTeam"),
                            m.get("canonicalAwayTeam") or m.get("awayTeam")) if n})}
-    if not any(v["finalFixtures"] for v in result.values()):
-        raise ValueError("UEFA live and canonical App-Ready feeds are both empty; refusing a no-op backfill")
-    return {"source":"SHA256_VERIFIED_CANONICAL_APP_READY_PLUS_LIVE",
+    active=any(v["finalFixtures"] for v in result.values())
+    if not active:
+        if not allow_inactive:
+            raise ValueError("UEFA live and canonical App-Ready feeds are both empty; refusing a no-op backfill")
+        if covered != set(FILES) or counters["INVALID_KICKOFF"] or counters["INVALID_TEAM_PAIR"]:
+            raise ValueError("Cannot confirm inactive UEFA scope: incomplete or invalid canonical feeds")
+    return {"status":"ready" if active else "inactive",
+            "source":"SHA256_VERIFIED_CANONICAL_APP_READY_PLUS_LIVE",
             "bundleSha256":checksum,"byLeague":result,"excluded":dict(counters),
             "apiCalls":0,"noOddsPricesExported":True}
 
@@ -119,11 +133,17 @@ def main():
     ap.add_argument("--root",type=Path,default=Path("."))
     ap.add_argument("--feed-dir",type=Path,required=True)
     ap.add_argument("--report",type=Path,required=True)
+    ap.add_argument("--allow-inactive",action="store_true",
+                    help="Skip support refresh only after verifying all three empty canonical UEFA scopes")
+    ap.add_argument("--github-output",type=Path)
     args=ap.parse_args()
-    result=create_feeds(args.root,args.feed_dir,datetime.now(timezone.utc))
+    result=create_feeds(args.root,args.feed_dir,datetime.now(timezone.utc),allow_inactive=args.allow_inactive)
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("UEFA_CANONICAL_FEED_REPAIRED",json.dumps(result["byLeague"],ensure_ascii=False))
+    if args.github_output:
+        with args.github_output.open("a",encoding="utf-8") as output:
+            output.write("active=" + ("true" if result["status"] == "ready" else "false") + "\n")
+    print("UEFA_CANONICAL_FEED_" + result["status"].upper(),json.dumps(result["byLeague"],ensure_ascii=False))
 
 
 if __name__=="__main__":
