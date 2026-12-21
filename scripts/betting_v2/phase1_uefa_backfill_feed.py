@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build a verified UEFA participant feed from the canonical App-Ready ZIP.
+"""Build a verified UEFA participant feed with a published schedule fallback.
 
 Repairs the no-op UEFA backfill when live odds feeds have zero matches.
-Reads a SHA256-verified existing PROD App-Ready artifact ONLY; it never
+Reads a SHA256-verified PROD App-Ready artifact and published fixtures; it never
 fabricates match statistics or calls external providers. Exports team/date
 metadata, not odds prices. Feed entries remain league-scoped.
 """
@@ -43,6 +43,50 @@ def load_bundle(root):
     if actual!=item["sha256"]:
         raise ValueError("Canonical App-Ready checksum mismatch")
     return path,actual
+
+
+PRIORITY_LEAGUE_IDS = {"CL": 2, "EL": 3, "UECL": 848}
+
+
+def priority_fixtures(root, code, now):
+    """Read participant metadata from the repository's published schedule."""
+    path = root / "data/statmaker/priority_refresh" / f"{code}.json"
+    if not path.is_file():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    season = payload.get("season")
+    fixtures = payload.get("fixtures")
+    if (payload.get("contract") != "statmaker-league-tables-v1"
+            or payload.get("leagueCode") != code
+            or payload.get("apiFootballLeagueId") != PRIORITY_LEAGUE_IDS[code]
+            or type(season) is not int or season not in {now.year - 1, now.year}
+            or not isinstance(fixtures, list)):
+        raise ValueError(f"Invalid published UEFA schedule scope: {code}")
+    result = []
+    seen = set()
+    for row in fixtures:
+        if not isinstance(row, dict):
+            raise ValueError(f"Invalid published UEFA fixture: {code}")
+        if row.get("status") != "NS":
+            continue
+        kickoff = _date(row.get("date_utc"))
+        if kickoff is None:
+            raise ValueError(f"Invalid published UEFA kickoff: {code}")
+        if kickoff <= now:
+            continue
+        fixture, home_id, away_id = (row.get(k) for k in
+            ("fixture_id", "home_team_id", "away_team_id"))
+        home, away = (str(row.get(k) or "").strip() for k in ("home_team", "away_team"))
+        if (row.get("league_code") != code or kickoff.year not in {season, season + 1}
+                or any(type(n) is not int or n <= 0 for n in (fixture, home_id, away_id))
+                or home_id == away_id or not home or not away
+                or home.casefold() == away.casefold() or fixture in seen):
+            raise ValueError(f"Invalid published UEFA participant identity: {code}")
+        seen.add(fixture)
+        result.append({"canonicalHomeTeam": home, "canonicalAwayTeam": away,
+                       "kickoff": kickoff.isoformat(), "fixtureId": fixture,
+                       "source": "PUBLISHED_PRIORITY_SCHEDULE"})
+    return result
 
 
 def create_feeds(root:Path,feed_dir:Path,now:datetime,*,allow_inactive:bool=False)->dict:
@@ -106,12 +150,18 @@ def create_feeds(root:Path,feed_dir:Path,now:datetime,*,allow_inactive:bool=Fals
         for m in records[code].values():
             key=(_date(m["kickoff"]),m["canonicalHomeTeam"].casefold(),m["canonicalAwayTeam"].casefold())
             unique.setdefault(key,m)
+        schedule = priority_fixtures(root, code, now) if not unique else []
+        for m in schedule:
+            key = (_date(m["kickoff"]), m["canonicalHomeTeam"].casefold(),
+                   m["canonicalAwayTeam"].casefold())
+            unique.setdefault(key, m)
         prepared={**original,"leagueCode":code,
                   "matches":list(unique.values()),
                   "phase1CanonicalBundleChecksum":checksum}
         path.write_text(json.dumps(prepared,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         result[code]={"liveFixtures":live_count,
                       "canonicalSupplementalFixtures":len(records[code]),
+                      "prioritySupplementalFixtures":len(schedule),
                       "finalFixtures":len(unique),
                       "uniqueTeamNames":len({n for m in unique.values() for n in (
                            m.get("canonicalHomeTeam") or m.get("homeTeam"),
@@ -122,8 +172,10 @@ def create_feeds(root:Path,feed_dir:Path,now:datetime,*,allow_inactive:bool=Fals
             raise ValueError("UEFA live and canonical App-Ready feeds are both empty; refusing a no-op backfill")
         if covered != set(FILES) or counters["INVALID_KICKOFF"] or counters["INVALID_TEAM_PAIR"]:
             raise ValueError("Cannot confirm inactive UEFA scope: incomplete or invalid canonical feeds")
+    via_schedule = any(v["prioritySupplementalFixtures"] for v in result.values())
     return {"status":"ready" if active else "inactive",
-            "source":"SHA256_VERIFIED_CANONICAL_APP_READY_PLUS_LIVE",
+            "source": ("CANONICAL_APP_READY_PLUS_LIVE_WITH_PRIORITY_SCHEDULE"
+                       if via_schedule else "SHA256_VERIFIED_CANONICAL_APP_READY_PLUS_LIVE"),
             "bundleSha256":checksum,"byLeague":result,"excluded":dict(counters),
             "apiCalls":0,"noOddsPricesExported":True}
 

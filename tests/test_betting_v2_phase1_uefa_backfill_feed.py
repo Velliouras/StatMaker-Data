@@ -90,6 +90,40 @@ class InactiveUefaFeedTests(CanonicalUefaFeedTests):
         with self.assertRaisesRegex(ValueError,'Invalid canonical UEFA fixture'):
             create_feeds(self.root,self.out,datetime(2027,10,13,tzinfo=timezone.utc),allow_inactive=True)
 
+    def _priority(self, code, fixtures):
+        root = self.root / "data/statmaker/priority_refresh"
+        root.mkdir(exist_ok=True)
+        (root / f"{code}.json").write_text(json.dumps({
+            "contract":"statmaker-league-tables-v1", "leagueCode":code, "season":2026,
+            "apiFootballLeagueId":{"CL":2,"EL":3,"UECL":848}[code], "fixtures":fixtures,
+        }))
+
+    def test_priority_schedule_recovers_cl_and_el_without_odds(self):
+        row = dict(fixture_id=101, date_utc="2027-01-19T20:00:00Z", status="NS",
+                   home_team="Arsenal", away_team="Lille", home_team_id=42,
+                   away_team_id=79, league_code="CL", markets=[{"odd":1.9}])
+        self._priority("CL", [row, dict(row, fixture_id=102, status="FT")])
+        self._priority("EL", [dict(row, league_code="EL", fixture_id=103)])
+        self._priority("UECL", [dict(row, league_code="UECL", fixture_id=104,
+                                   date_utc="2026-12-17T20:00:00Z")])
+        result = create_feeds(self.root,self.out,datetime(2026,12,21,tzinfo=timezone.utc),
+                              allow_inactive=True)
+        self.assertEqual("ready",result["status"])
+        self.assertEqual(0,result["apiCalls"])
+        self.assertEqual([1,1,0],[result["byLeague"][c]["finalFixtures"]
+                                  for c in ("CL","EL","UECL")])
+        item = json.loads((self.out/"champions_league_odds.json").read_text())["matches"][0]
+        self.assertEqual("PUBLISHED_PRIORITY_SCHEDULE",item["source"])
+        self.assertNotIn("markets",item)
+
+    def test_priority_schedule_rejects_bad_provider_team_ids(self):
+        self._priority("CL", [dict(fixture_id=101, date_utc="2027-01-19T20:00:00Z",
+            status="NS", home_team="Arsenal", away_team="Lille", home_team_id=True,
+            away_team_id=79, league_code="CL")])
+        with self.assertRaisesRegex(ValueError,"participant identity"):
+            create_feeds(self.root,self.out,datetime(2026,12,21,tzinfo=timezone.utc),
+                         allow_inactive=True)
+
     def test_workflow_skips_provider_and_publication_when_inactive(self):
         import yaml
         steps=yaml.safe_load((Path(__file__).resolve().parents[1]/'.github/workflows/uefa-support-backfill.yml').read_text())['jobs']['backfill']['steps']
