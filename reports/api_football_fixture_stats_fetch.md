@@ -1,6 +1,6 @@
 # API-Football domestic fixture history/statistics fetch
 
-Generated at: `2026-12-22T15:10:12Z`
+Generated at: `2026-12-23T15:01:37Z`
 Requests used: `3` / `48`
 
 API-Football is the active domestic historical/stat source. Football-Data CSV is inactive archive/fallback.
