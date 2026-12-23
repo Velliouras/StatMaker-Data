@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T20:47:33Z",
+  "generated_at": "2026-12-23T22:03:00Z",
   "data_contract": {
     "consumer": "StatMaker Android app",
     "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
@@ -45,36 +45,36 @@
   "readiness": {
     "min_fixtures": 15,
     "min_coverage": 0.65,
-    "completed_fixtures": 78,
-    "fixtures_with_any_stats": 51,
-    "fixtures_with_bb_core_stats": 37,
-    "any_stats_coverage": 0.6538,
-    "bb_core_coverage": 0.4744,
+    "completed_fixtures": 79,
+    "fixtures_with_any_stats": 52,
+    "fixtures_with_bb_core_stats": 38,
+    "any_stats_coverage": 0.6582,
+    "bb_core_coverage": 0.481,
     "group_counts": {
-      "shots_total": 37,
-      "shots_on_target": 37,
-      "corners": 37,
+      "shots_total": 38,
+      "shots_on_target": 38,
+      "corners": 38,
       "fouls": 0,
-      "yellow_cards": 51,
-      "red_cards": 51,
-      "possession": 37,
+      "yellow_cards": 52,
+      "red_cards": 52,
+      "possession": 38,
       "passes": 0,
       "xg": 0
     },
     "group_coverage": {
-      "shots_total": 0.4744,
-      "shots_on_target": 0.4744,
-      "corners": 0.4744,
+      "shots_total": 0.481,
+      "shots_on_target": 0.481,
+      "corners": 0.481,
       "fouls": 0.0,
-      "yellow_cards": 0.6538,
-      "red_cards": 0.6538,
-      "possession": 0.4744,
+      "yellow_cards": 0.6582,
+      "red_cards": 0.6582,
+      "possession": 0.481,
       "passes": 0.0,
       "xg": 0.0
     },
     "bb_ready_candidate": false,
     "notes": [
-      "low BB-core coverage: 0.4744 < 0.65",
+      "low BB-core coverage: 0.481 < 0.65",
       "required BB groups below threshold",
       "no shot group reaches threshold"
     ]
@@ -6620,6 +6620,90 @@
         },
         "fulltime": {
           "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1657500,
+      "date_utc": "2026-12-23T20:00:00+00:00",
+      "country": "Morocco",
+      "league": "Botola Pro",
+      "league_code": "MAR",
+      "season": "2026",
+      "app_season": "2026",
+      "api_football_season": "2026",
+      "api_football_league_id": 200,
+      "round": "Regular Season - 11",
+      "home_team": "FAR Rabat",
+      "away_team": "Amal Tiznit",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 11,
+        "HST": 4,
+        "AST": 3,
+        "HC": 4,
+        "AC": 3,
+        "HF": null,
+        "AF": null,
+        "HY": 1,
+        "AY": 3,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": false,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": null,
+      "htag": null,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": null,
+          "away": null
+        },
+        "fulltime": {
+          "home": 2,
           "away": 0
         },
         "extratime": {
