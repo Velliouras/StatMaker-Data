@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T20:20:00Z",
+  "generated_at": "2026-12-23T20:47:33Z",
   "data_contract": {
     "consumer": "StatMaker Android app",
     "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
@@ -45,37 +45,36 @@
   "readiness": {
     "min_fixtures": 15,
     "min_coverage": 0.65,
-    "completed_fixtures": 77,
-    "fixtures_with_any_stats": 50,
+    "completed_fixtures": 78,
+    "fixtures_with_any_stats": 51,
     "fixtures_with_bb_core_stats": 37,
-    "any_stats_coverage": 0.6494,
-    "bb_core_coverage": 0.4805,
+    "any_stats_coverage": 0.6538,
+    "bb_core_coverage": 0.4744,
     "group_counts": {
       "shots_total": 37,
       "shots_on_target": 37,
       "corners": 37,
       "fouls": 0,
-      "yellow_cards": 50,
-      "red_cards": 50,
+      "yellow_cards": 51,
+      "red_cards": 51,
       "possession": 37,
       "passes": 0,
       "xg": 0
     },
     "group_coverage": {
-      "shots_total": 0.4805,
-      "shots_on_target": 0.4805,
-      "corners": 0.4805,
+      "shots_total": 0.4744,
+      "shots_on_target": 0.4744,
+      "corners": 0.4744,
       "fouls": 0.0,
-      "yellow_cards": 0.6494,
-      "red_cards": 0.6494,
-      "possession": 0.4805,
+      "yellow_cards": 0.6538,
+      "red_cards": 0.6538,
+      "possession": 0.4744,
       "passes": 0.0,
       "xg": 0.0
     },
     "bb_ready_candidate": false,
     "notes": [
-      "low any-stats coverage: 0.6494 < 0.65",
-      "low BB-core coverage: 0.4805 < 0.65",
+      "low BB-core coverage: 0.4744 < 0.65",
       "required BB groups below threshold",
       "no shot group reaches threshold"
     ]
@@ -6538,6 +6537,90 @@
         "fulltime": {
           "home": 1,
           "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1657499,
+      "date_utc": "2026-12-23T18:00:00+00:00",
+      "country": "Morocco",
+      "league": "Botola Pro",
+      "league_code": "MAR",
+      "season": "2026",
+      "app_season": "2026",
+      "api_football_season": "2026",
+      "api_football_league_id": 200,
+      "round": "Regular Season - 11",
+      "home_team": "Maghreb Fès",
+      "away_team": "Moghreb Tetouan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": null,
+      "htag": null,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": null,
+          "away": null
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
         },
         "extratime": {
           "home": null,
