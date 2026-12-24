@@ -53,6 +53,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install YAML test dependency
+        run: python -m pip install PyYAML==6.0.3
+
       - name: Validate support scripts
         run: |
           python -m py_compile \
