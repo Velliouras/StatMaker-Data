@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2026-12-26T16:45:43+00:00",
+  "generatedAtUTC": "2026-12-26T17:01:06+00:00",
   "leagueCode": "SC3",
   "country": "Scotland",
   "competition": "League Two",
@@ -3021,14 +3021,14 @@
       "away_team_id": 6762,
       "home_logo": "https://media.api-sports.io/football/teams/1382.png",
       "away_logo": "https://media.api-sports.io/football/teams/6762.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 1,
       "away_goals": 1,
       "venue": "Dumbarton Football Stadium",
       "league_code": "SC3",
       "normalized_stats": {},
       "elapsed": 90,
-      "extra_time": null,
+      "extra_time": 2,
       "card_events": [
         {
           "team": "Dumbarton",
@@ -3081,8 +3081,8 @@
         1,
         1
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-26T16:45:43+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-26T17:01:06+00:00",
       "live_goal_tracking": true
     },
     {
@@ -3095,14 +3095,14 @@
       "away_team_id": 4669,
       "home_logo": "https://media.api-sports.io/football/teams/6773.png",
       "away_logo": "https://media.api-sports.io/football/teams/4669.png",
-      "status": "2H",
-      "home_goals": 0,
+      "status": "FT",
+      "home_goals": 1,
       "away_goals": 0,
       "venue": "New Central Park",
       "league_code": "SC3",
       "normalized_stats": {},
-      "elapsed": 88,
-      "extra_time": null,
+      "elapsed": 90,
+      "extra_time": 3,
       "card_events": [
         {
           "team": "Kelty Hearts",
@@ -3129,13 +3129,24 @@
           "kind": "yellow"
         }
       ],
-      "goal_events": [],
+      "goal_events": [
+        {
+          "fixtureId": "1557841",
+          "team": "Kelty Hearts",
+          "player": "R. Cunningham",
+          "minute": 90,
+          "extraMinute": 1,
+          "ownGoal": false,
+          "penalty": false,
+          "playerId": 44976
+        }
+      ],
       "goal_events_score": [
-        0,
+        1,
         0
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-26T16:45:43+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-26T17:01:06+00:00",
       "live_goal_tracking": true
     },
     {
@@ -3148,14 +3159,14 @@
       "away_team_id": 6766,
       "home_logo": "https://media.api-sports.io/football/teams/6781.png",
       "away_logo": "https://media.api-sports.io/football/teams/6766.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 2,
       "away_goals": 1,
       "venue": "Ainslie Park",
       "league_code": "SC3",
       "normalized_stats": {},
-      "elapsed": 80,
-      "extra_time": null,
+      "elapsed": 90,
+      "extra_time": 2,
       "goal_events": [
         {
           "fixtureId": "1557842",
@@ -3192,8 +3203,8 @@
         2,
         1
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2026-12-26T16:45:43+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2026-12-26T17:01:06+00:00",
       "live_goal_tracking": true,
       "card_events": [
         {
@@ -3249,6 +3260,14 @@
           "player": "C. McGinn",
           "playerId": 321469,
           "minute": 68,
+          "extraMinute": 0,
+          "kind": "yellow"
+        },
+        {
+          "team": "Spartans",
+          "player": "J. Dishington",
+          "playerId": 175251,
+          "minute": 85,
           "extraMinute": 0,
           "kind": "yellow"
         }
@@ -4891,8 +4910,8 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/scotland/league-two/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2026-12-26T00:01:04+00:00",
-  "resultsCheckedAtUTC": "2026-12-26T16:45:43+00:00",
-  "standingsCheckedAtUTC": "2026-12-26T16:01:06+00:00",
+  "resultsCheckedAtUTC": "2026-12-26T17:01:06+00:00",
+  "standingsCheckedAtUTC": "2026-12-26T17:01:06+00:00",
   "standings": [
     {
       "rank": 1,
@@ -5036,7 +5055,7 @@
     }
   ],
   "singleStandingsGroup": true,
-  "standingsObservedAtUTC": "2026-12-26T16:01:06+00:00",
+  "standingsObservedAtUTC": "2026-12-26T17:01:06+00:00",
   "officialStandings": [
     {
       "rank": 1,
@@ -5182,8 +5201,9 @@
   "officialSingleStandingsGroup": true,
   "standingsSource": "official",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2026-12-26T16:45:43+00:00",
-    "appliedFixtureIds": []
+    "status": "awaiting_official",
+    "checkedAtUTC": "2026-12-26T17:01:06+00:00",
+    "appliedFixtureIds": [],
+    "reason": "new_tie_requires_official_sporting_order"
   }
 }
