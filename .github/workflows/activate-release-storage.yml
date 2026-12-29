@@ -82,4 +82,7 @@ jobs:
           if request.get('runFirstProducer'):
               GithubStorageApi().json('POST','/repos/Velliouras/StatMaker-Data/actions/workflows/app-ready-stats-hot-publish.yml/dispatches',{'ref':'main'})
               print('FIRST_RELEASE_STATS_PRODUCER_REQUESTED')
+          if request.get('runRetention'):
+              GithubStorageApi().json('POST','/repos/Velliouras/StatMaker-Data/actions/workflows/app-ready-release-retention.yml/dispatches',{'ref':'main'})
+              print('RELEASE_RETENTION_VERIFICATION_REQUESTED')
           PY
