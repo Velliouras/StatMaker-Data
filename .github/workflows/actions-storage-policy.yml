@@ -1,6 +1,8 @@
 name: Actions Storage Policy
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '43 * * * *'
   push:
     branches: [main, uat]
     paths:
@@ -43,7 +45,7 @@ jobs:
       - name: Verify artifact-free evidence transfer
         run: python -m unittest discover -s tests -p test_ai_job_transfer.py -v
   cleanup:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[cleanup-actions-artifacts]')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[cleanup-actions-artifacts]')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
