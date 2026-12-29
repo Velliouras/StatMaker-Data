@@ -7,7 +7,7 @@ on:
       - '.github/triggers/release-storage-activation.json'
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency:
   group: statmaker-app-ready-targeted-writers
   queue: max
@@ -69,4 +69,17 @@ jobs:
           current=validate_manifest(effective_manifest(outer),policy)
           assert all('/releases/download/statmaker-data/' in a['url'] for a in current['artifacts'])
           print('PRODUCTION_RELEASE_STORAGE_ACTIVE',current['contentVersion'], 'legacyBundles='+str(len(outer['releaseStorage']['legacyPaths'])))
+          PY
+      - name: Request the first cached stats publication under active storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.github_storage_api import GithubStorageApi
+          request=json.loads(Path('.github/triggers/release-storage-activation.json').read_text())
+          if request.get('runFirstProducer'):
+              GithubStorageApi().json('POST','/repos/Velliouras/StatMaker-Data/actions/workflows/app-ready-stats-hot-publish.yml/dispatches',{'ref':'main'})
+              print('FIRST_RELEASE_STATS_PRODUCER_REQUESTED')
           PY
