@@ -49,6 +49,10 @@ class UefaSimulationPublicationTest(unittest.TestCase):
                 MANIFEST:'baseline', LIVE:'original live score', INPUT:'cached A', REPORT:'baseline',
                 'data/statmaker/uefa_clubelo_strengths.json':'verified ratings',
                 'scripts/refresh_uefa_simulations.py':GENERATOR,
+                # Storage policy has its own real-Git regression suite. This
+                # fixture isolates publication races from binary/API checks.
+                '.github/scripts/check_repository_storage.py':'print("STORAGE_GUARD_FIXTURE_OK")',
+                'scripts/app_ready_release_storage.py':'print("LEGACY_STORAGE_ADAPTER_FIXTURE_OK")',
                 '.github/scripts/publish_generated_paths.py':(ROOT/'.github/scripts/publish_generated_paths.py').read_text()}.items():
             self.write(self.seed/path, content)
         self.git(self.seed, 'add', '.')
