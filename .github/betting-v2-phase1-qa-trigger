@@ -1,0 +1,33 @@
+Betting V2 Phase 1 targeted offline QA request
+Requested 2026-10-13
+Scope: exact App-Ready PROD data; same baseline as-of; phase1 regression tests
+No provider calls, no Android build, no PROD write, no publishing.
+Workflow: .github/workflows/betting-v2-phase1-offline-qa.yml
+
+Rerun #2: fix Python package resolution (PYTHONPATH=.) for the exact PROD comparison.
+
+Follow-up run #3: verified domestic aliases, ROU/ROM, UEFA completed-score integration, period labels, no API requests.
+
+Run #4: separate UEFA verified historical-support gating from domestic team identity; use existing verified Chinese aliases.
+
+Run #5: merge mixed historical names/API IDs only under a unique verified source claim; 2 new regression guards.
+
+Run #6: resolve remaining SWE/JPN provider-specific names using verified archive labels; inspect true uncovered markets.
+
+Run #7: inspect 8.6MB real UEFA historical support cache, read-only.
+
+Run #8: count verified domestic support goals/corners/shots/cards for affected leagues, offline.
+
+Phase 1 complete-candidate QA: cache cooldown, verified archive, UEFA domestic form, market samples; no API/provider/PROD writes.
+
+Phase 1 rerun after UEFA archived participant alias index fix.
+
+Phase 1 final source union (UEFA team-specific + verified domestic) QA.
+
+Phase 1 QA cross-division club ID provenance and verified UEFA sources.
+
+Final Phase 1 diagnostic: separate bookmaker generic cards settlement from missing sample history.
+
+Official league-season coverage gate QA and Phase 1 corners market contract inspection.
+
+Final Phase 1 QA: official six-league coverage gate, UEFA historical input readiness, promotions and no inferred card settlements.

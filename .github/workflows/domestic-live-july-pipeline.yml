@@ -1,0 +1,260 @@
+name: Domestic Statistics Universe
+
+on:
+  workflow_dispatch:
+    inputs:
+      stats_max_requests:
+        description: "Maximum API-Football requests for this run"
+        required: true
+        default: "2400"
+        type: string
+  schedule:
+    - cron: "11 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  # Serialize every workflow that writes canonical StatMaker main data.
+  # One running writer at a time prevents manifest/data rebase collisions.
+  group: statmaker-canonical-main-writer
+  queue: max
+  cancel-in-progress: false
+
+env:
+  STATMAKER_API_BUDGET_ENFORCE: "true"
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: rolling
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+
+jobs:
+  refresh:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[budget-policy-only]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+
+      - name: Verify shared API budget guard before provider work
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Stats pipeline code
+        run: |
+          mkdir -p reports
+          python -m py_compile \
+            scripts/run_scoped_domestic_registry.py \
+            scripts/run_domestic_stats_refresh.py \
+            scripts/refresh_domestic_live_july_stats.py \
+            scripts/api_football_fetch_fixture_stats.py \
+            scripts/api_football_daily_quota_guard.py \
+            scripts/statmaker_top_flight_expansion.py \
+            scripts/expand_domestic_full_stats.py \
+            scripts/finalize_domestic_live_july_artifacts.py \
+            scripts/build_domestic_live_july_normalized_stats.py \
+            scripts/build_uefa_support_history.py \
+            scripts/build_statmaker_update_manifest.py
+          python -m unittest \
+            tests/test_statmaker_domestic_scope.py \
+            tests/test_top_flight_expansion.py \
+            tests/test_stats_universe_registry.py \
+            tests/test_domestic_live_july_pipeline.py \
+            tests/test_domestic_stats_completeness.py \
+            tests/test_statmaker_update_manifest.py
+
+      - name: Refresh rolling Domestic Stats registry
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/run_scoped_domestic_registry.py
+
+      - name: Refresh Domestic history and statistics incrementally
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_DAILY_RESERVE: "1500"
+          INPUT_STATS_MAX_REQUESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.stats_max_requests || '2400' }}
+        run: |
+          stats_requests="${INPUT_STATS_MAX_REQUESTS:-2400}"
+          python scripts/run_domestic_stats_refresh.py \
+            --max-requests "$stats_requests" \
+            > reports/domestic_live_july_stats.log 2>&1
+          cat reports/domestic_live_july_stats.log
+
+      - name: Rebuild app statistics from refreshed caches
+        run: |
+          python scripts/expand_domestic_full_stats.py
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          import domestic_live_july_pipeline as pipeline
+          registry = pipeline.load_json(pipeline.REGISTRY_PATH, {}).get('leagues', [])
+          if not registry:
+              raise SystemExit('Domestic Stats registry is empty')
+          pipeline.build_roster_catalog(registry)
+          pipeline.build_app_statistics(registry)
+          PY
+          python scripts/finalize_domestic_live_july_artifacts.py
+          python scripts/build_domestic_live_july_normalized_stats.py
+          python scripts/build_uefa_support_history.py
+
+      - name: Validate published statistics and separated odds boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path('.')
+          registry = json.loads((root / 'data/statmaker/domestic_live_july_registry.json').read_text(encoding='utf-8'))
+          index = json.loads((root / 'data/statmaker/domestic_enriched/index.json').read_text(encoding='utf-8'))
+          odds = json.loads((root / 'odds/odds_api_io/domestic_odds.json').read_text(encoding='utf-8'))
+          normalized = json.loads((root / 'data/api_football/domestic_normalized_fixture_stats.json').read_text(encoding='utf-8'))
+          progress = json.loads((root / 'reports/domestic_live_july_stats_refresh.json').read_text(encoding='utf-8'))
+          uefa_support = json.loads((root / 'data/statmaker/uefa_support_history.json').read_text(encoding='utf-8'))
+          scope_contract = json.loads((root / 'config/statmaker_final_domestic_scope.json').read_text(encoding='utf-8'))
+
+          normalize = lambda code: 'ROU' if str(code or '').strip().upper() == 'ROM' else str(code or '').strip().upper()
+          stats_universe = {normalize(code) for code in scope_contract.get('statsUniverseLeagueCodes', [])}
+          history_exceptions = {normalize(code) for code in scope_contract.get('publishedHistoryExceptionLeagueCodes', [])}
+          published_history_universe = stats_universe | history_exceptions
+          core_odds = {normalize(code) for code in scope_contract.get('coreOddsLeagueCodes', [])}
+          expansion = {normalize(code) for code in scope_contract.get('expansionLeagueCodes', [])}
+          registry_codes = {normalize(item.get('leagueCode')) for item in registry.get('leagues', [])}
+          index_codes = {normalize(item.get('league_code')) for item in index.get('leagues', [])}
+          odds_codes = {normalize(item.get('leagueCode')) for item in odds.get('leagues', [])}
+          normalized_codes = {normalize(item.get('league_code')) for item in normalized.get('fixtures', [])}
+
+          if len(stats_universe) != 70 or 'G2' not in stats_universe:
+              raise SystemExit(f'Stats universe contract must contain 70 leagues including G2, got {len(stats_universe)}')
+          if len(expansion) != 16 or not expansion.issubset(stats_universe):
+              raise SystemExit(f'Top-flight expansion contract must contain 16 in-scope leagues, got {len(expansion)}')
+          if len(core_odds) != 27:
+              raise SystemExit(f'Core odds contract must contain 27 leagues, got {len(core_odds)}')
+          if not registry_codes or not registry_codes.issubset(stats_universe):
+              raise SystemExit('Domestic Stats registry is empty or outside the configured Stats universe')
+          if not registry_codes.issubset(index_codes):
+              missing_from_index = sorted(registry_codes - index_codes)
+              raise SystemExit(
+                  'Published Stats index is missing rolling registry leagues: '
+                  f'{missing_from_index}'
+              )
+          if not index_codes.issubset(published_history_universe):
+              raise SystemExit(
+                  'Published Stats index contains league outside configured Stats/history universe: '
+                  f'{sorted(index_codes - published_history_universe)}'
+              )
+
+          exception_rows = [
+              item for item in index.get('leagues', [])
+              if normalize(item.get('league_code')) in history_exceptions
+              and (normalize(item.get('league_code')) not in stats_universe
+                   or item.get('lifecycle') == 'schedule_only')
+          ]
+          bad_history_exceptions = [
+              normalize(item.get('league_code'))
+              for item in exception_rows
+              if str(item.get('lifecycle') or '').strip() != 'schedule_only'
+              or item.get('betting_enabled') is not False
+          ]
+          if bad_history_exceptions:
+              raise SystemExit(
+                  'Published history exception is not schedule-only/betting-disabled: '
+                  f'{sorted(set(bad_history_exceptions))}'
+              )
+
+          # domestic_odds.json also carries explicitly schedule-only competitions such as G2.
+          # They are allowed outside the Stats universe only when the producer marks the league
+          # as API-Football schedule-only and every fixture has no betting markets.
+          out_of_universe_violations = []
+          for league in odds.get('leagues', []) or []:
+              code = normalize(league.get('leagueCode'))
+              if code in stats_universe:
+                  continue
+              matches = [match for match in league.get('matches', []) or [] if isinstance(match, dict)]
+              schedule_only_source = str(league.get('providerLeagueSlug') or '').strip() == 'api-football-schedule-only'
+              has_betting_markets = any(bool(match.get('markets') or []) for match in matches)
+              has_non_schedule_fixture = any(match.get('scheduleOnly') is not True for match in matches)
+              if not schedule_only_source or has_betting_markets or has_non_schedule_fixture:
+                  out_of_universe_violations.append(code)
+          if out_of_universe_violations:
+              raise SystemExit(
+                  'Production odds contain non-schedule-only league outside StatMaker universe: '
+                  f'{sorted(set(out_of_universe_violations))}'
+              )
+
+          if not normalized_codes.issubset(index_codes):
+              raise SystemExit(
+                  'Normalized stats contain a league outside the published Stats index: '
+                  f'{sorted(normalized_codes - index_codes)}'
+              )
+
+          expected_contract = 'all completed fixture scores are cached at discovery time; advanced statistics are incrementally backfilled'
+          if progress.get('completenessContract') != expected_contract:
+              raise SystemExit(f"Unexpected Stats completeness contract: {progress.get('completenessContract')}")
+          if int(progress.get('statsUniverseLeagueCount') or 0) != len(stats_universe):
+              raise SystemExit('Stats refresh did not use the configured Stats universe contract')
+          if int(progress.get('coreOddsLeagueCount') or 0) != 27:
+              raise SystemExit('Stats refresh did not preserve the 27-league core odds polling boundary')
+
+          quota_guard = progress.get('apiFootballQuotaGuard') or {}
+          reserve = int(quota_guard.get('reserve') or 0)
+          remaining = quota_guard.get('dailyRemaining')
+          if reserve < 1500:
+              raise SystemExit(f'API-Football daily reserve unexpectedly low: {reserve}')
+          if isinstance(remaining, int) and remaining < reserve:
+              raise SystemExit(f'API-Football reserve breached: remaining={remaining} reserve={reserve}')
+
+          support_participants = uefa_support.get('participants', []) or []
+          support_minimum = int(uefa_support.get('minimumMatchesPerParticipant') or 10)
+          if not support_participants:
+              raise SystemExit('UEFA support history is empty')
+          for participant in support_participants:
+              if len(participant.get('matches', []) or []) < support_minimum:
+                  raise SystemExit(f"UEFA support below readiness minimum: {participant.get('canonicalTeam')}")
+
+          for row in index.get('leagues', []):
+              code = normalize(row.get('league_code'))
+              output_path = root / str(row.get('output_path') or '')
+              if not output_path.is_file():
+                  raise SystemExit(f'Missing app stats artifact for {code}: {output_path}')
+              artifact = json.loads(output_path.read_text(encoding='utf-8'))
+              for match in artifact.get('matches', []) or []:
+                  if match.get('home_goals') is None or match.get('away_goals') is None:
+                      raise SystemExit(f'Completed stats match without full-time score: {code}')
+
+          for league in odds.get('leagues', []):
+              for match in league.get('matches', []) or []:
+                  for market in match.get('markets', []) or []:
+                      if market.get('exactBookmakerOdds') is not True or not market.get('bookmaker'):
+                          raise SystemExit('Non-exact market found in production Domestic odds artifact')
+
+          print(
+              f"Validated Stats registry={len(registry_codes)}/{len(stats_universe)} configured; "
+              f"odds leagues={len(odds_codes)}; normalized fixtures={len(normalized.get('fixtures', []))}; "
+              f"UEFA support participants={len(support_participants)}; incomplete leagues={progress.get('incompleteAfter')}"
+          )
+          PY
+
+      - name: Rebuild main update manifest
+        run: |
+          python scripts/build_statmaker_update_manifest.py \
+            --profile main \
+            --branch main \
+            --output data/statmaker/update_manifest.json
+
+      - name: Commit artifacts and diagnostics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Merge fetched source deltas onto current main, then rebuild derived
+          # statistics offline. Never rebase stale generated league JSON.
+          python scripts/publish_targeted_backfill.py

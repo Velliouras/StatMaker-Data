@@ -1,0 +1,6634 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-12-29T04:26:02Z",
+  "data_contract": {
+    "consumer": "StatMaker Android app",
+    "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
+    "rule": "The app reads repository JSON artifacts and must not call API-Football directly.",
+    "empty_state": "If readiness or market validation fails, show only: Δεν βρέθηκαν αγορές",
+    "stats_visibility": "published independently of odds availability",
+    "betting_gate": "exact bookmaker odds plus valid historical support",
+    "score_contract": "full-time and half-time scores copied from API-Football cache"
+  },
+  "source": {
+    "provider": "api-football",
+    "cache_path": "data/api_football/fixture_stats/united-arab-emirates/pro-league/2026/fixture_stats.json",
+    "cache_generated_at": "2026-12-28T11:16:55Z",
+    "api_football_season": "2026",
+    "season_window": [
+      "2026-07-01",
+      "2027-06-30"
+    ],
+    "season_filtered_out": 0,
+    "csv_import": "inactive_archive_only"
+  },
+  "competition": {
+    "league_code": "UAE",
+    "country": "United Arab Emirates",
+    "league": "Pro League",
+    "football_data_code": "UAE",
+    "api_football_league_id": 301,
+    "api_football_season": "2026",
+    "season": "2026-2027",
+    "app_season": "2026-2027",
+    "priority_group": "top_flight_expansion",
+    "data_level": "fixture_statistics_enriched",
+    "target_api_football_season": "2026",
+    "target_app_season": "2026-2027",
+    "target_season_start": "2026-08-14",
+    "target_season_end": "2027-02-21",
+    "lifecycle": "active",
+    "stats_role": "historical_support",
+    "stats_visible_without_odds": true,
+    "betting_requires_exact_odds": true
+  },
+  "readiness": {
+    "min_fixtures": 15,
+    "min_coverage": 0.65,
+    "completed_fixtures": 78,
+    "fixtures_with_any_stats": 73,
+    "fixtures_with_bb_core_stats": 73,
+    "any_stats_coverage": 0.9359,
+    "bb_core_coverage": 0.9359,
+    "group_counts": {
+      "shots_total": 73,
+      "shots_on_target": 73,
+      "corners": 73,
+      "fouls": 73,
+      "yellow_cards": 73,
+      "red_cards": 71,
+      "possession": 73,
+      "passes": 73,
+      "xg": 43
+    },
+    "group_coverage": {
+      "shots_total": 0.9359,
+      "shots_on_target": 0.9359,
+      "corners": 0.9359,
+      "fouls": 0.9359,
+      "yellow_cards": 0.9359,
+      "red_cards": 0.9103,
+      "possession": 0.9359,
+      "passes": 0.9359,
+      "xg": 0.5513
+    },
+    "bb_ready_candidate": true,
+    "notes": [
+      "ok"
+    ]
+  },
+  "matches": [
+    {
+      "fixture_id": 1581815,
+      "date_utc": "2026-08-14T14:10:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Al Nasr",
+      "away_team": "Al-Ittihad Kalba",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 16,
+        "HST": 4,
+        "AST": 6,
+        "HC": 8,
+        "AC": 3,
+        "HF": 18,
+        "AF": 11,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 417,
+        "APasses": 377,
+        "HPassesAccurate": 356,
+        "APassesAccurate": 305,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581816,
+      "date_utc": "2026-08-14T16:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Al Wahda FC",
+      "away_team": "Ajman",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 11,
+        "HST": 4,
+        "AST": 6,
+        "HC": 5,
+        "AC": 3,
+        "HF": 16,
+        "AF": 9,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 443,
+        "APasses": 303,
+        "HPassesAccurate": 375,
+        "APassesAccurate": 232,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581814,
+      "date_utc": "2026-08-15T14:10:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Al-Dhafra",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 13,
+        "HST": 5,
+        "AST": 6,
+        "HC": 2,
+        "AC": 3,
+        "HF": 15,
+        "AF": 17,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 386,
+        "APasses": 362,
+        "HPassesAccurate": 320,
+        "APassesAccurate": 301,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581817,
+      "date_utc": "2026-08-15T16:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 1,
+      "home_score": 5,
+      "away_score": 1,
+      "fthg": 5,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 5,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581820,
+      "date_utc": "2026-08-15T16:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Khorfakkan",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 27,
+        "HST": 2,
+        "AST": 9,
+        "HC": 0,
+        "AC": 10,
+        "HF": 6,
+        "AF": 11,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 32,
+        "APossession": 68,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 251,
+        "APasses": 486,
+        "HPassesAccurate": 206,
+        "APassesAccurate": 447,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "home_score": 1,
+      "away_score": 5,
+      "fthg": 1,
+      "ftag": 5,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581819,
+      "date_utc": "2026-08-16T14:10:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Hatta SC",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 22,
+        "HST": 0,
+        "AST": 11,
+        "HC": 3,
+        "AC": 10,
+        "HF": 10,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 8,
+        "ASaves": 0,
+        "HPasses": 338,
+        "APasses": 457,
+        "HPassesAccurate": 263,
+        "APassesAccurate": 402,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1581818,
+      "date_utc": "2026-08-16T16:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 1",
+      "home_team": "Baniyas SC",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 4,
+      "home_score": 2,
+      "away_score": 4,
+      "fthg": 2,
+      "ftag": 4,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599431,
+      "date_utc": "2026-08-21T14:00:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 14,
+        "HST": 2,
+        "AST": 6,
+        "HC": 6,
+        "AC": 5,
+        "HF": 10,
+        "AF": 10,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 50,
+        "APossession": 50,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 374,
+        "APasses": 374,
+        "HPassesAccurate": 322,
+        "APassesAccurate": 318,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599432,
+      "date_utc": "2026-08-21T16:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Al Nasr",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 13,
+        "HST": 3,
+        "AST": 2,
+        "HC": 2,
+        "AC": 3,
+        "HF": 13,
+        "AF": 12,
+        "HY": 2,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 483,
+        "APasses": 458,
+        "HPassesAccurate": 412,
+        "APassesAccurate": 394,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599433,
+      "date_utc": "2026-08-22T14:00:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Ajman",
+      "away_team": "Hatta SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 9,
+        "HST": 6,
+        "AST": 5,
+        "HC": 3,
+        "AC": 4,
+        "HF": 15,
+        "AF": 13,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 369,
+        "APasses": 349,
+        "HPassesAccurate": 303,
+        "APassesAccurate": 286,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 3,
+      "home_score": 4,
+      "away_score": 3,
+      "fthg": 4,
+      "ftag": 3,
+      "hthg": 3,
+      "htag": 3,
+      "goals": {
+        "home": 4,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 3
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599434,
+      "date_utc": "2026-08-22T14:00:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Shabab Al Ahli Dubai",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 20,
+        "AS": 6,
+        "HST": 6,
+        "AST": 2,
+        "HC": 8,
+        "AC": 1,
+        "HF": 9,
+        "AF": 9,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 459,
+        "APasses": 262,
+        "HPassesAccurate": 415,
+        "APassesAccurate": 214,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599435,
+      "date_utc": "2026-08-22T16:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Al Ain",
+      "away_team": "Khorfakkan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 4,
+        "HST": 2,
+        "AST": 0,
+        "HC": 14,
+        "AC": 1,
+        "HF": 11,
+        "AF": 8,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 518,
+        "APasses": 310,
+        "HPassesAccurate": 464,
+        "APassesAccurate": 241,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599436,
+      "date_utc": "2026-08-23T14:00:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Baniyas SC",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599437,
+      "date_utc": "2026-08-23T16:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 2",
+      "home_team": "Sharjah FC",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599438,
+      "date_utc": "2026-08-28T13:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Dubai United",
+      "away_team": "Al-Ittihad Kalba",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 15,
+        "HST": 5,
+        "AST": 5,
+        "HC": 4,
+        "AC": 5,
+        "HF": 8,
+        "AF": 12,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 433,
+        "APasses": 442,
+        "HPassesAccurate": 389,
+        "APassesAccurate": 406,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599439,
+      "date_utc": "2026-08-28T16:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 7,
+        "HST": 3,
+        "AST": 2,
+        "HC": 6,
+        "AC": 1,
+        "HF": 18,
+        "AF": 16,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 402,
+        "APasses": 290,
+        "HPassesAccurate": 360,
+        "APassesAccurate": 226,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599440,
+      "date_utc": "2026-08-29T13:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Al-Jazira",
+      "away_team": "Ajman",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 6,
+        "HST": 5,
+        "AST": 1,
+        "HC": 5,
+        "AC": 0,
+        "HF": 15,
+        "AF": 14,
+        "HY": 0,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 381,
+        "APasses": 391,
+        "HPassesAccurate": 322,
+        "APassesAccurate": 320,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599441,
+      "date_utc": "2026-08-29T13:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Khorfakkan",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 12,
+        "HST": 5,
+        "AST": 2,
+        "HC": 2,
+        "AC": 4,
+        "HF": 13,
+        "AF": 12,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 330,
+        "APasses": 522,
+        "HPassesAccurate": 279,
+        "APassesAccurate": 457,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599442,
+      "date_utc": "2026-08-29T16:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Al Ain",
+      "away_team": "Al Nasr",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 6,
+        "HST": 7,
+        "AST": 1,
+        "HC": 8,
+        "AC": 2,
+        "HF": 7,
+        "AF": 9,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 507,
+        "APasses": 419,
+        "HPassesAccurate": 440,
+        "APassesAccurate": 348,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599443,
+      "date_utc": "2026-08-30T13:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Hatta SC",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 21,
+        "HST": 2,
+        "AST": 5,
+        "HC": 1,
+        "AC": 7,
+        "HF": 12,
+        "AF": 22,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 389,
+        "APasses": 474,
+        "HPassesAccurate": 330,
+        "APassesAccurate": 426,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599444,
+      "date_utc": "2026-08-30T16:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 3",
+      "home_team": "Al Wahda FC",
+      "away_team": "Baniyas SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": null,
+        "AS": null,
+        "HST": null,
+        "AST": null,
+        "HC": null,
+        "AC": null,
+        "HF": null,
+        "AF": null,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": null,
+        "APossession": null,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": false,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": false,
+          "shots_on_target": false,
+          "corners": false,
+          "fouls": false,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": false,
+          "passes": false,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599445,
+      "date_utc": "2026-09-04T13:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 17,
+        "HST": 8,
+        "AST": 7,
+        "HC": 3,
+        "AC": 7,
+        "HF": 11,
+        "AF": 10,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 5,
+        "ASaves": 8,
+        "HPasses": 448,
+        "APasses": 440,
+        "HPassesAccurate": 400,
+        "APassesAccurate": 387,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599446,
+      "date_utc": "2026-09-04T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Khorfakkan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 10,
+        "HST": 9,
+        "AST": 5,
+        "HC": 7,
+        "AC": 4,
+        "HF": 10,
+        "AF": 4,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 432,
+        "APasses": 298,
+        "HPassesAccurate": 393,
+        "APassesAccurate": 251,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "home_score": 5,
+      "away_score": 2,
+      "fthg": 5,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 5,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599447,
+      "date_utc": "2026-09-05T13:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Sharjah FC",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 9,
+        "HST": 5,
+        "AST": 4,
+        "HC": 2,
+        "AC": 3,
+        "HF": 16,
+        "AF": 10,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 375,
+        "APasses": 359,
+        "HPassesAccurate": 334,
+        "APassesAccurate": 316,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 3,
+      "home_score": 4,
+      "away_score": 3,
+      "fthg": 4,
+      "ftag": 3,
+      "hthg": 3,
+      "htag": 2,
+      "goals": {
+        "home": 4,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599448,
+      "date_utc": "2026-09-05T13:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Baniyas SC",
+      "away_team": "Hatta SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 27,
+        "AS": 8,
+        "HST": 5,
+        "AST": 3,
+        "HC": 9,
+        "AC": 4,
+        "HF": 16,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 377,
+        "APasses": 374,
+        "HPassesAccurate": 305,
+        "APassesAccurate": 301,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599449,
+      "date_utc": "2026-09-05T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Shabab Al Ahli Dubai",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 17,
+        "HST": 4,
+        "AST": 5,
+        "HC": 2,
+        "AC": 2,
+        "HF": 6,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 503,
+        "APasses": 322,
+        "HPassesAccurate": 453,
+        "APassesAccurate": 272,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599450,
+      "date_utc": "2026-09-06T13:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Al Nasr",
+      "away_team": "Ajman",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 10,
+        "HST": 4,
+        "AST": 4,
+        "HC": 8,
+        "AC": 3,
+        "HF": 14,
+        "AF": 8,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 332,
+        "APasses": 324,
+        "HPassesAccurate": 270,
+        "APassesAccurate": 259,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1599451,
+      "date_utc": "2026-09-06T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 4",
+      "home_team": "Al-Dhafra",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 10,
+        "HST": 7,
+        "AST": 2,
+        "HC": 6,
+        "AC": 1,
+        "HF": 14,
+        "AF": 9,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 36,
+        "APossession": 64,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 295,
+        "APasses": 541,
+        "HPassesAccurate": 226,
+        "APassesAccurate": 471,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634286,
+      "date_utc": "2026-09-10T13:40:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Al-Jazira",
+      "away_team": "Al Nasr",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 11,
+        "HST": 4,
+        "AST": 1,
+        "HC": 6,
+        "AC": 3,
+        "HF": 9,
+        "AF": 17,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 533,
+        "APasses": 333,
+        "HPassesAccurate": 469,
+        "APassesAccurate": 271,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634287,
+      "date_utc": "2026-09-10T13:40:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Dubai United",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 17,
+        "HST": 3,
+        "AST": 4,
+        "HC": 5,
+        "AC": 6,
+        "HF": 13,
+        "AF": 9,
+        "HY": 4,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 304,
+        "APasses": 374,
+        "HPassesAccurate": 257,
+        "APassesAccurate": 328,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634288,
+      "date_utc": "2026-09-10T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Al Ain",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 8,
+        "HST": 8,
+        "AST": 2,
+        "HC": 5,
+        "AC": 1,
+        "HF": 10,
+        "AF": 9,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 0,
+        "ASaves": 6,
+        "HPasses": 422,
+        "APasses": 297,
+        "HPassesAccurate": 348,
+        "APassesAccurate": 234,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634289,
+      "date_utc": "2026-09-11T13:40:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Hatta SC",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 17,
+        "HST": 3,
+        "AST": 7,
+        "HC": 3,
+        "AC": 4,
+        "HF": 8,
+        "AF": 11,
+        "HY": 0,
+        "AY": 2,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 5,
+        "ASaves": 3,
+        "HPasses": 369,
+        "APasses": 490,
+        "HPassesAccurate": 309,
+        "APassesAccurate": 439,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634290,
+      "date_utc": "2026-09-11T13:40:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Khorfakkan",
+      "away_team": "Baniyas SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 11,
+        "HST": 2,
+        "AST": 1,
+        "HC": 6,
+        "AC": 4,
+        "HF": 7,
+        "AF": 4,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 458,
+        "APasses": 318,
+        "HPassesAccurate": 400,
+        "APassesAccurate": 259,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634291,
+      "date_utc": "2026-09-11T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Ajman",
+      "away_team": "Al-Ittihad Kalba",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 7,
+        "HST": 5,
+        "AST": 4,
+        "HC": 3,
+        "AC": 1,
+        "HF": 14,
+        "AF": 10,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 398,
+        "APasses": 377,
+        "HPassesAccurate": 335,
+        "APassesAccurate": 309,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1634292,
+      "date_utc": "2026-09-11T16:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 5",
+      "home_team": "Al Wahda FC",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 24,
+        "HST": 3,
+        "AST": 5,
+        "HC": 5,
+        "AC": 7,
+        "HF": 14,
+        "AF": 15,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 5,
+        "ASaves": 3,
+        "HPasses": 334,
+        "APasses": 399,
+        "HPassesAccurate": 267,
+        "APassesAccurate": 360,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639007,
+      "date_utc": "2026-10-16T13:05:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Al-Dhafra",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 20,
+        "HST": 8,
+        "AST": 8,
+        "HC": 3,
+        "AC": 10,
+        "HF": 3,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 28,
+        "APossession": 72,
+        "HSaves": 7,
+        "ASaves": 3,
+        "HPasses": 230,
+        "APasses": 574,
+        "HPassesAccurate": 158,
+        "APassesAccurate": 514,
+        "HxG": 2.39,
+        "AxG": 2.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 1,
+      "home_score": 5,
+      "away_score": 1,
+      "fthg": 5,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 5,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639008,
+      "date_utc": "2026-10-16T15:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Baniyas SC",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 12,
+        "HST": 4,
+        "AST": 6,
+        "HC": 6,
+        "AC": 9,
+        "HF": 15,
+        "AF": 9,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 4,
+        "ASaves": 4,
+        "HPasses": 360,
+        "APasses": 448,
+        "HPassesAccurate": 291,
+        "APassesAccurate": 385,
+        "HxG": 1.65,
+        "AxG": 2.38
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639009,
+      "date_utc": "2026-10-17T13:05:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Al Nasr",
+      "away_team": "Hatta SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 8,
+        "HST": 6,
+        "AST": 2,
+        "HC": 5,
+        "AC": 3,
+        "HF": 18,
+        "AF": 8,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 462,
+        "APasses": 353,
+        "HPassesAccurate": 399,
+        "APassesAccurate": 280,
+        "HxG": 2.24,
+        "AxG": 0.84
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639010,
+      "date_utc": "2026-10-17T15:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Shabab Al Ahli Dubai",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 29,
+        "HST": 5,
+        "AST": 4,
+        "HC": 1,
+        "AC": 9,
+        "HF": 6,
+        "AF": 17,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 4,
+        "ASaves": 2,
+        "HPasses": 332,
+        "APasses": 491,
+        "HPassesAccurate": 278,
+        "APassesAccurate": 440,
+        "HxG": 3.08,
+        "AxG": 2.81
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639011,
+      "date_utc": "2026-10-18T13:05:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 19,
+        "HST": 6,
+        "AST": 4,
+        "HC": 3,
+        "AC": 4,
+        "HF": 20,
+        "AF": 14,
+        "HY": 4,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 276,
+        "APasses": 420,
+        "HPassesAccurate": 209,
+        "APassesAccurate": 347,
+        "HxG": 1.06,
+        "AxG": 1.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639012,
+      "date_utc": "2026-10-18T13:05:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Khorfakkan",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 19,
+        "HST": 3,
+        "AST": 6,
+        "HC": 1,
+        "AC": 5,
+        "HF": 7,
+        "AF": 10,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 356,
+        "APasses": 439,
+        "HPassesAccurate": 298,
+        "APassesAccurate": 385,
+        "HxG": 1.13,
+        "AxG": 2.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 2,
+      "htag": 3,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 3
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1639013,
+      "date_utc": "2026-10-18T15:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 6",
+      "home_team": "Ajman",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 16,
+        "HST": 4,
+        "AST": 8,
+        "HC": 4,
+        "AC": 14,
+        "HF": 12,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 384,
+        "APasses": 411,
+        "HPassesAccurate": 324,
+        "APassesAccurate": 354,
+        "HxG": 1.17,
+        "AxG": 0.9
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643055,
+      "date_utc": "2026-11-07T12:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Al-Dhafra",
+      "away_team": "Al-Ittihad Kalba",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 12,
+        "HST": 3,
+        "AST": 4,
+        "HC": 6,
+        "AC": 6,
+        "HF": 8,
+        "AF": 12,
+        "HY": 1,
+        "AY": 3,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 286,
+        "APasses": 420,
+        "HPassesAccurate": 244,
+        "APassesAccurate": 367,
+        "HxG": 0.97,
+        "AxG": 1.59
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643056,
+      "date_utc": "2026-11-07T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Sharjah FC",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 12,
+        "HST": 8,
+        "AST": 3,
+        "HC": 4,
+        "AC": 0,
+        "HF": 5,
+        "AF": 7,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 55,
+        "APossession": 45,
+        "HSaves": 3,
+        "ASaves": 7,
+        "HPasses": 512,
+        "APasses": 458,
+        "HPassesAccurate": 467,
+        "APassesAccurate": 424,
+        "HxG": 1.46,
+        "AxG": 0.5
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643057,
+      "date_utc": "2026-11-07T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Hatta SC",
+      "away_team": "Khorfakkan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 9,
+        "HST": 9,
+        "AST": 4,
+        "HC": 6,
+        "AC": 0,
+        "HF": 17,
+        "AF": 5,
+        "HY": 5,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 2,
+        "ASaves": 8,
+        "HPasses": 366,
+        "APasses": 372,
+        "HPassesAccurate": 299,
+        "APassesAccurate": 292,
+        "HxG": 1.23,
+        "AxG": 1.2
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643058,
+      "date_utc": "2026-11-08T12:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Al-Jazira",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 15,
+        "HST": 5,
+        "AST": 7,
+        "HC": 6,
+        "AC": 9,
+        "HF": 21,
+        "AF": 14,
+        "HY": 2,
+        "AY": 2,
+        "HR": 1,
+        "AR": 1,
+        "HPossession": 40,
+        "APossession": 60,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 273,
+        "APasses": 405,
+        "HPassesAccurate": 213,
+        "APassesAccurate": 345,
+        "HxG": 1.45,
+        "AxG": 1.34
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643059,
+      "date_utc": "2026-11-08T12:55:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Al Nasr",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 12,
+        "HST": 6,
+        "AST": 2,
+        "HC": 2,
+        "AC": 3,
+        "HF": 21,
+        "AF": 6,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 347,
+        "APasses": 464,
+        "HPassesAccurate": 284,
+        "APassesAccurate": 400,
+        "HxG": 1.76,
+        "AxG": 0.98
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643060,
+      "date_utc": "2026-11-08T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Ajman",
+      "away_team": "Baniyas SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 10,
+        "HST": 2,
+        "AST": 2,
+        "HC": 7,
+        "AC": 2,
+        "HF": 10,
+        "AF": 14,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 0,
+        "ASaves": 1,
+        "HPasses": 493,
+        "APasses": 226,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 162,
+        "HxG": 1.82,
+        "AxG": 1.35
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643061,
+      "date_utc": "2026-11-08T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 8",
+      "home_team": "Al Wahda FC",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 10,
+        "HST": 4,
+        "AST": 2,
+        "HC": 8,
+        "AC": 4,
+        "HF": 8,
+        "AF": 14,
+        "HY": 4,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 463,
+        "APasses": 449,
+        "HPassesAccurate": 408,
+        "APassesAccurate": 400,
+        "HxG": 1.04,
+        "AxG": 0.95
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643062,
+      "date_utc": "2026-11-19T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Hatta SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 6,
+        "HST": 5,
+        "AST": 2,
+        "HC": 6,
+        "AC": 1,
+        "HF": 12,
+        "AF": 11,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 506,
+        "APasses": 351,
+        "HPassesAccurate": 445,
+        "APassesAccurate": 279,
+        "HxG": 1.01,
+        "AxG": 0.34
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643063,
+      "date_utc": "2026-11-19T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Al Ain",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 13,
+        "HST": 7,
+        "AST": 1,
+        "HC": 6,
+        "AC": 4,
+        "HF": 8,
+        "AF": 6,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 565,
+        "APasses": 323,
+        "HPassesAccurate": 505,
+        "APassesAccurate": 253,
+        "HxG": 1.87,
+        "AxG": 0.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643064,
+      "date_utc": "2026-11-20T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 12,
+        "HST": 2,
+        "AST": 5,
+        "HC": 6,
+        "AC": 3,
+        "HF": 17,
+        "AF": 7,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 431,
+        "APasses": 493,
+        "HPassesAccurate": 372,
+        "APassesAccurate": 432,
+        "HxG": 0.86,
+        "AxG": 1.33
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643065,
+      "date_utc": "2026-11-20T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Shabab Al Ahli Dubai",
+      "away_team": "Ajman",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 13,
+        "HST": 3,
+        "AST": 2,
+        "HC": 4,
+        "AC": 0,
+        "HF": 15,
+        "AF": 20,
+        "HY": 2,
+        "AY": 3,
+        "HR": 1,
+        "AR": 1,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 371,
+        "APasses": 423,
+        "HPassesAccurate": 299,
+        "APassesAccurate": 363,
+        "HxG": 1.07,
+        "AxG": 0.62
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643066,
+      "date_utc": "2026-11-21T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Baniyas SC",
+      "away_team": "Al Nasr",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 14,
+        "HST": 5,
+        "AST": 7,
+        "HC": 5,
+        "AC": 4,
+        "HF": 10,
+        "AF": 13,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 309,
+        "APasses": 351,
+        "HPassesAccurate": 242,
+        "APassesAccurate": 262,
+        "HxG": 1.11,
+        "AxG": 1.92
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643067,
+      "date_utc": "2026-11-21T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Khorfakkan",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 26,
+        "HST": 2,
+        "AST": 10,
+        "HC": 3,
+        "AC": 14,
+        "HF": 8,
+        "AF": 10,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 9,
+        "ASaves": 1,
+        "HPasses": 336,
+        "APasses": 427,
+        "HPassesAccurate": 249,
+        "APassesAccurate": 343,
+        "HxG": 0.39,
+        "AxG": 2.53
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643068,
+      "date_utc": "2026-11-21T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 9",
+      "home_team": "Dubai United",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 26,
+        "HST": 5,
+        "AST": 10,
+        "HC": 4,
+        "AC": 14,
+        "HF": 5,
+        "AF": 4,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 37,
+        "APossession": 63,
+        "HSaves": 9,
+        "ASaves": 4,
+        "HPasses": 331,
+        "APasses": 576,
+        "HPassesAccurate": 269,
+        "APassesAccurate": 495,
+        "HxG": 0.98,
+        "AxG": 3.44
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643049,
+      "date_utc": "2026-11-28T14:15:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 7",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 10,
+        "HST": 8,
+        "AST": 4,
+        "HC": 5,
+        "AC": 4,
+        "HF": 10,
+        "AF": 7,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 399,
+        "APasses": 262,
+        "HPassesAccurate": 342,
+        "APassesAccurate": 209,
+        "HxG": 2.94,
+        "AxG": 1.14
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 2,
+      "home_score": 4,
+      "away_score": 2,
+      "fthg": 4,
+      "ftag": 2,
+      "hthg": 3,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643069,
+      "date_utc": "2026-12-03T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Al Wahda FC",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 9,
+        "HST": 9,
+        "AST": 3,
+        "HC": 6,
+        "AC": 4,
+        "HF": 15,
+        "AF": 14,
+        "HY": 5,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 1,
+        "ASaves": 7,
+        "HPasses": 456,
+        "APasses": 361,
+        "HPassesAccurate": 403,
+        "APassesAccurate": 296,
+        "HxG": 2.99,
+        "AxG": 1.06
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643070,
+      "date_utc": "2026-12-03T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Al-Jazira",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 21,
+        "HST": 3,
+        "AST": 3,
+        "HC": 2,
+        "AC": 8,
+        "HF": 14,
+        "AF": 14,
+        "HY": 4,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 33,
+        "APossession": 67,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 288,
+        "APasses": 567,
+        "HPassesAccurate": 218,
+        "APassesAccurate": 491,
+        "HxG": 0.69,
+        "AxG": 1.15
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643071,
+      "date_utc": "2026-12-04T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Ajman",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 9,
+        "HST": 6,
+        "AST": 3,
+        "HC": 4,
+        "AC": 3,
+        "HF": 9,
+        "AF": 12,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 475,
+        "APasses": 405,
+        "HPassesAccurate": 391,
+        "APassesAccurate": 325,
+        "HxG": 1.54,
+        "AxG": 1.55
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643072,
+      "date_utc": "2026-12-04T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Al Nasr",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 13,
+        "HST": 3,
+        "AST": 4,
+        "HC": 3,
+        "AC": 3,
+        "HF": 10,
+        "AF": 5,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 465,
+        "APasses": 515,
+        "HPassesAccurate": 391,
+        "APassesAccurate": 438,
+        "HxG": 1.52,
+        "AxG": 0.65
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643073,
+      "date_utc": "2026-12-05T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Hatta SC",
+      "away_team": "Al-Ittihad Kalba",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 8,
+        "HST": 5,
+        "AST": 1,
+        "HC": 3,
+        "AC": 6,
+        "HF": 13,
+        "AF": 14,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 368,
+        "APasses": 485,
+        "HPassesAccurate": 294,
+        "APassesAccurate": 408,
+        "HxG": 1.9,
+        "AxG": 1.24
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643074,
+      "date_utc": "2026-12-05T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Al-Dhafra",
+      "away_team": "Baniyas SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 19,
+        "HST": 2,
+        "AST": 4,
+        "HC": 2,
+        "AC": 9,
+        "HF": 7,
+        "AF": 12,
+        "HY": 3,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 355,
+        "APasses": 456,
+        "HPassesAccurate": 269,
+        "APassesAccurate": 371,
+        "HxG": 1.23,
+        "AxG": 2.67
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643075,
+      "date_utc": "2026-12-05T15:25:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 10",
+      "home_team": "Sharjah FC",
+      "away_team": "Khorfakkan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 9,
+        "HST": 4,
+        "AST": 3,
+        "HC": 0,
+        "AC": 1,
+        "HF": 21,
+        "AF": 16,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 484,
+        "APasses": 486,
+        "HPassesAccurate": 413,
+        "APassesAccurate": 410,
+        "HxG": 0.86,
+        "AxG": 0.93
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643076,
+      "date_utc": "2026-12-12T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Al Ain",
+      "away_team": "Hatta SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 20,
+        "AS": 11,
+        "HST": 7,
+        "AST": 2,
+        "HC": 8,
+        "AC": 3,
+        "HF": 9,
+        "AF": 6,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 560,
+        "APasses": 407,
+        "HPassesAccurate": 495,
+        "APassesAccurate": 348,
+        "HxG": 2.28,
+        "AxG": 0.9
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "home_score": 4,
+      "away_score": 0,
+      "fthg": 4,
+      "ftag": 0,
+      "hthg": 3,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643077,
+      "date_utc": "2026-12-12T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Baniyas SC",
+      "away_team": "Shabab Al Ahli Dubai",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 10,
+        "HST": 4,
+        "AST": 6,
+        "HC": 3,
+        "AC": 4,
+        "HF": 10,
+        "AF": 10,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 36,
+        "APossession": 64,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 286,
+        "APasses": 526,
+        "HPassesAccurate": 218,
+        "APassesAccurate": 461,
+        "HxG": 0.83,
+        "AxG": 1.84
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643078,
+      "date_utc": "2026-12-12T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Al-Wasl FC",
+      "away_team": "Sharjah FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 12,
+        "HST": 3,
+        "AST": 5,
+        "HC": 5,
+        "AC": 1,
+        "HF": 11,
+        "AF": 15,
+        "HY": 2,
+        "AY": 6,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 492,
+        "APasses": 315,
+        "HPassesAccurate": 430,
+        "APassesAccurate": 258,
+        "HxG": 2.46,
+        "AxG": 1.03
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643079,
+      "date_utc": "2026-12-13T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 17,
+        "HST": 5,
+        "AST": 6,
+        "HC": 10,
+        "AC": 4,
+        "HF": 17,
+        "AF": 9,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 6,
+        "ASaves": 4,
+        "HPasses": 343,
+        "APasses": 434,
+        "HPassesAccurate": 257,
+        "APassesAccurate": 375,
+        "HxG": 0.88,
+        "AxG": 1.48
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643080,
+      "date_utc": "2026-12-13T12:45:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Khorfakkan",
+      "away_team": "Ajman",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 20,
+        "HST": 6,
+        "AST": 9,
+        "HC": 5,
+        "AC": 7,
+        "HF": 7,
+        "AF": 15,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 5,
+        "ASaves": 3,
+        "HPasses": 295,
+        "APasses": 415,
+        "HPassesAccurate": 224,
+        "APassesAccurate": 357,
+        "HxG": 2.04,
+        "AxG": 2.31
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 5,
+      "home_score": 4,
+      "away_score": 5,
+      "fthg": 4,
+      "ftag": 5,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643081,
+      "date_utc": "2026-12-13T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Al-Dhafra",
+      "away_team": "Al Nasr",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 24,
+        "HST": 4,
+        "AST": 3,
+        "HC": 1,
+        "AC": 12,
+        "HF": 7,
+        "AF": 16,
+        "HY": 0,
+        "AY": 5,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 36,
+        "APossession": 64,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 313,
+        "APasses": 538,
+        "HPassesAccurate": 226,
+        "APassesAccurate": 457,
+        "HxG": 0.73,
+        "AxG": 1.92
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643082,
+      "date_utc": "2026-12-13T15:30:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 11",
+      "home_team": "Dubai United",
+      "away_team": "Al-Jazira",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 13,
+        "HST": 2,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 13,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 351,
+        "APasses": 561,
+        "HPassesAccurate": 277,
+        "APassesAccurate": 475,
+        "HxG": 0.71,
+        "AxG": 0.71
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643083,
+      "date_utc": "2026-12-23T12:50:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Hatta SC",
+      "away_team": "Dubai United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 11,
+        "HST": 11,
+        "AST": 4,
+        "HC": 5,
+        "AC": 3,
+        "HF": 13,
+        "AF": 12,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 4,
+        "ASaves": 8,
+        "HPasses": 466,
+        "APasses": 340,
+        "HPassesAccurate": 392,
+        "APassesAccurate": 271,
+        "HxG": 3.38,
+        "AxG": 0.97
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643084,
+      "date_utc": "2026-12-23T12:50:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Al-Ittihad Kalba",
+      "away_team": "Baniyas SC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 11,
+        "HST": 3,
+        "AST": 3,
+        "HC": 6,
+        "AC": 3,
+        "HF": 11,
+        "AF": 18,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 70,
+        "APossession": 30,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 535,
+        "APasses": 225,
+        "HPassesAccurate": 448,
+        "APassesAccurate": 151,
+        "HxG": 0.58,
+        "AxG": 0.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643088,
+      "date_utc": "2026-12-23T15:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Ajman",
+      "away_team": "Al-Wasl FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 13,
+        "HST": 5,
+        "AST": 5,
+        "HC": 4,
+        "AC": 4,
+        "HF": 9,
+        "AF": 9,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 346,
+        "APasses": 470,
+        "HPassesAccurate": 257,
+        "APassesAccurate": 387,
+        "HxG": 1.48,
+        "AxG": 1.46
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643085,
+      "date_utc": "2026-12-24T12:50:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Al Nasr",
+      "away_team": "Khorfakkan",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 9,
+        "HST": 9,
+        "AST": 3,
+        "HC": 4,
+        "AC": 3,
+        "HF": 13,
+        "AF": 8,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 375,
+        "APasses": 465,
+        "HPassesAccurate": 293,
+        "APassesAccurate": 377,
+        "HxG": 2.14,
+        "AxG": 1.11
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643089,
+      "date_utc": "2026-12-24T15:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Sharjah FC",
+      "away_team": "Al Ain",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 14,
+        "HST": 4,
+        "AST": 4,
+        "HC": 11,
+        "AC": 7,
+        "HF": 9,
+        "AF": 8,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 468,
+        "APasses": 450,
+        "HPassesAccurate": 403,
+        "APassesAccurate": 385,
+        "HxG": 1.08,
+        "AxG": 1.7
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643086,
+      "date_utc": "2026-12-25T12:50:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Al-Jazira",
+      "away_team": "Al-Dhafra",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 30,
+        "AS": 8,
+        "HST": 9,
+        "AST": 2,
+        "HC": 9,
+        "AC": 2,
+        "HF": 12,
+        "AF": 7,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 56,
+        "APossession": 44,
+        "HSaves": 2,
+        "ASaves": 8,
+        "HPasses": 586,
+        "APasses": 300,
+        "HPassesAccurate": 522,
+        "APassesAccurate": 230,
+        "HxG": 2.41,
+        "AxG": 0.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1643087,
+      "date_utc": "2026-12-25T15:35:00+00:00",
+      "country": "United Arab Emirates",
+      "league": "Pro League",
+      "league_code": "UAE",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 301,
+      "round": "Regular Season - 12",
+      "home_team": "Shabab Al Ahli Dubai",
+      "away_team": "Al Wahda FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 8,
+        "HST": 5,
+        "AST": 4,
+        "HC": 5,
+        "AC": 3,
+        "HF": 14,
+        "AF": 29,
+        "HY": 2,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 519,
+        "APasses": 292,
+        "HPassesAccurate": 438,
+        "APassesAccurate": 213,
+        "HxG": 1.65,
+        "AxG": 0.35
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    }
+  ]
+}

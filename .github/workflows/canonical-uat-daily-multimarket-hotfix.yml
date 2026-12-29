@@ -1,0 +1,91 @@
+name: Canonical UAT Daily Multi-Market Hotfix
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/canonical-uat-daily-multimarket-hotfix.yml'
+      - 'scripts/materialize_canonical_recommendation_ledger.py'
+      - 'tests/test_canonical_daily_multi_market.py'
+      - 'tests/test_value_first_uat_ledger.py'
+      - 'tests/test_uat_ledger_writer_ownership.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all independent market recommendations
+        run: python -m unittest discover -s tests -p 'test_canonical_daily_multi_market.py' -v
+      - name: Test UAT Value-First selector and publisher ownership
+        run: |
+          python -m unittest discover -s tests -p 'test_value_first_uat_ledger.py' -v
+          python -m unittest discover -s tests -p 'test_uat_ledger_writer_ownership.py' -v
+
+  repair:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency:
+      group: statmaker-uat-daily-multimarket-hotfix
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 150
+      - name: Rebuild ONLY UAT Value-First canonical Daily ledger
+        run: |
+          set -euo pipefail
+          python scripts/materialize_canonical_recommendation_ledger.py --uat-hybrid --backfill-dates 0
+          python - <<'PY'
+          import json
+          from collections import defaultdict
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          path=Path('data/statmaker/canonical_recommendation_ledger_uat_hybrid.json')
+          ledger=json.loads(path.read_text())
+          grouped=defaultdict(list)
+          for row in ledger['entries']:
+              grouped[row['localDate'],row['matchKey']].append(row)
+          multi={k:v for k,v in grouped.items() if len(v)>1}
+          assert ledger.get('schemaVersion') == 15, 'UAT_VALUE_FIRST_SCHEMA_MISMATCH'
+          assert ledger.get('entries'), 'UAT_VALUE_FIRST_LEDGER_EMPTY_REFUSING_PUBLISH'
+          assert all(1.50 <= float(r['odd']) <= 4.50 for r in ledger['entries']), 'UAT_OUT_OF_BAND_ODD'
+          assert all(len({r.get('marketFamily') or r.get('family') or r.get('subMarketKey') or r.get('market') for r in rows})==len(rows) for rows in grouped.values()), 'UAT_DUPLICATE_FAMILY'
+          today=datetime.now(ZoneInfo('Europe/Athens')).date().isoformat()
+          print('UAT_DAILY_MULTI_MARKET_OK',f'entries={len(ledger["entries"])}',f'multipleFixtures={len(multi)}',f'todayMulti={sum(1 for k in multi if k[0]==today)}')
+          # Some days legitimately have no two-family Strong fixtures.
+          PY
+      - name: Publish ONLY UAT Value-First Daily ledger
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/statmaker/canonical_recommendation_ledger_uat_hybrid.json /tmp/statmaker-uat-ledger.json
+          success=false
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin +main:refs/remotes/origin/main
+            git reset --hard refs/remotes/origin/main
+            cp /tmp/statmaker-uat-ledger.json data/statmaker/canonical_recommendation_ledger_uat_hybrid.json
+            git add data/statmaker/canonical_recommendation_ledger_uat_hybrid.json
+            if git diff --cached --quiet; then
+              echo "UAT_DAILY_MULTI_MARKET_ALREADY_CURRENT"
+              success=true
+              break
+            fi
+            git commit -m "Data: publish UAT hybrid canonical Daily multi-market recommendations"
+            if git push origin HEAD:main; then
+              echo "UAT_DAILY_MULTI_MARKET_PUBLISHED"
+              success=true
+              break
+            fi
+            sleep $((attempt * 2))
+          done
+          [[ "$success" == "true" ]]

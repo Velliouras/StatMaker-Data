@@ -1,0 +1,24 @@
+Betting V2 research-only offline QA request: 2026-10-10
+Scope: StatMaker-Data/main only
+Provider API requests: 0
+No Android build or PROD publishing
+One-shot run marker. Ordinary code updates do not trigger workflow.
+Retry 1 after correcting nonfinite-market-probability exception categorization; regression test added.
+Retry 2: collect full offline pilot diagnostics regardless of unit-test phase result; all failures remain visible and blocking.
+Retry 3: include frozen market/league pre-price candidate readiness diagnostics and two gate regressions; do not publish live bets.
+Retry 4: publish pending/final GitHub commit status and artifacts; includes per-market freeze-calibration screen.
+Retry 5: audit cached independent bookmaker odds structure and per-offer timestamp evidence (no fetch, no quote certification).
+Retry 6: complete structured scan of cached odds (scalar-only nodes excluded), with regression proving scan exhaustion.
+Retry 7: validate quote receipt capture module and integration offline; no provider calls, do not activate production.
+Retry 8: end-to-end zero-provider-call QA for receipt capture, explicit hash verifier, tamper detection and production workflow integration.
+Retry 9: verify bounded public-safe per-market snapshots replace all raw provider response storage, plus receipt regression tests. No external provider calls.
+Retry 10: verify bounded receipt storage, exact in-cycle event/odds ID join, real prematch offer indexer, and 5 regressions; zero provider calls and no PROD betting activation.
+Retry 11: final dual-bookmaker odds/markets parser compatibility regression, sanitized pre-kickoff receipt indexer. No external provider request.
+Retry 12: verify per-event /odds/multi receipt split, event identity isolation, no new provider requests, unaffected production odds output.
+Offline diagnostic after 2026-10-10 Brazil pilot: inspect exactly why 11 archived receipts failed verifier; no provider calls.
+Offline recovery validation: SHA-verified partially covered odds receipts allowed for research only, full-coverage gate unchanged, no provider calls.
+Offline exact price/fixture/market-to-xG and independently calibrated ELO holdout crosswalk, selected out-of-range/Asian exclusion, no fabricated EV/ROI, no provider calls.
+Research-only exact same-provider schedule eventID/team/kickoff crosswalk, separately audited from API-Football historical fixture IDs; no provider requests.
+Next: verify genuine prospective xG/ELO shadow with historical prior-date gates, source schedule team identity, frozen params, and 7 no-leak tests.
+QA source-hash provenance and compressed append-only xG/ELO research snapshots before wiring scheduled odds pipeline; zero provider requests.
+Independent API-Football forward fixture-id crosswalk: verify original frozen forecasts, unique league/season/teams/kickoff and no score leaks; zero provider calls.

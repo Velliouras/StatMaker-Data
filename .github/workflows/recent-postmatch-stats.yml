@@ -1,0 +1,92 @@
+name: Near Real-Time Postmatch Statistics
+
+on:
+  # Reusable worker, invoked ONLY by the existing Stats Watchdog.
+  # No independent cron, push or results-completion triggers.
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  # Fast lane independent of slow squad/odds producers. Replay only source
+  # changes and rebuild derived outputs on current main after each branch race.
+  # Retain one postmatch writer at a time to avoid duplicate provider consumption.
+  group: statmaker-postmatch-stats-fast
+  queue: max
+  cancel-in-progress: false
+
+env:
+  STATMAKER_API_BUDGET_ENFORCE: "true"
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: rolling
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+
+jobs:
+  postmatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout latest canonical main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Fail closed without common API quota guard
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared API quota guard is missing'"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check pure postmatch selection tests
+        run: |
+          python -m unittest discover -s tests -p 'test_recent_finished_match_stats.py' -q
+          python -m unittest discover -s tests -p 'test_first_half_corners.py' -q
+          python -m unittest discover -s tests -p 'test_postmatch_publication_race.py' -q
+
+      - name: Fetch only recently finished fixtures with missing or partial statistics
+        id: postmatch
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          STATMAKER_BETTING_V2_CAPTURE_LINEAGE: "0"
+        run: |
+          python scripts/refresh_recent_finished_match_stats.py --max-requests 24
+
+      - name: Publish verified provider caches and rebuild on latest main
+        id: publish
+        if: steps.postmatch.outputs.updated == 'true' || steps.postmatch.outputs.state_changed == 'true'
+        env:
+          POSTMATCH_UPDATED: ${{ steps.postmatch.outputs.updated }}
+        run: |
+          set -euo pipefail
+          git config user.name 'statmaker-data-bot'
+          git config user.email 'statmaker-data-bot@users.noreply.github.com'
+          git add -A data/api_football/fixture_stats/
+          if [ -f data/statmaker/monitoring/recent_finished_match_stats.json ]; then
+            git add data/statmaker/monitoring/recent_finished_match_stats.json
+          fi
+          if git diff --cached --quiet; then
+            echo 'No changed stats to publish'
+            exit 0
+          fi
+          git commit -m 'Capture verified postmatch source changes [skip ci]'
+          git restore --worktree .
+          git clean -fd -- reports data
+          python .github/scripts/publish_postmatch_stats.py
+          if [ "$POSTMATCH_UPDATED" = "true" ]; then
+            echo 'updated=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Request immediate App-Ready stats-only publication
+        if: steps.publish.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/app-ready-stats-hot-publish.yml/dispatches" -f ref=main

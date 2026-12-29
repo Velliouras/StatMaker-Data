@@ -1,0 +1,236 @@
+name: Build StatMaker Domestic Enriched
+
+on:
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: "Comma-separated countries. Empty means all enabled API-Football registry leagues."
+        required: false
+        default: ""
+        type: string
+      league_ids:
+        description: "Optional comma-separated API-Football league ids"
+        required: false
+        default: ""
+        type: string
+      min_fixtures:
+        description: "Minimum completed fixtures for BB readiness"
+        required: true
+        default: "15"
+        type: string
+      min_coverage:
+        description: "Minimum coverage ratio for BB readiness"
+        required: true
+        default: "0.65"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  # Serialize every workflow that writes canonical StatMaker main data.
+  # One running writer at a time prevents manifest/data rebase collisions.
+  group: statmaker-canonical-main-writer
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  build-statmaker-domestic-enriched:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Apply Nordic extra leagues
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('.')
+          extra = json.loads((root / 'config/nordic_extra_leagues.json').read_text(encoding='utf-8'))['leagues']
+          path = root / 'config/api_football_enrichment_leagues.json'
+          cfg = json.loads(path.read_text(encoding='utf-8-sig'))
+          leagues = cfg.setdefault('leagues', [])
+          by_code = {str(x.get('leagueCode', '')).upper(): i for i, x in enumerate(leagues)}
+          changed = False
+          for item in extra:
+              code = item['leagueCode']
+              entry = {
+                  'leagueCode': code,
+                  'continent': 'Europe',
+                  'country': item['country'],
+                  'display_name': item['competition'],
+                  'football_data_code': code,
+                  'api_football_league_id': item['apiFootballLeagueId'],
+                  'season': item.get('season', '2026'),
+                  'app_season': item.get('season', '2026'),
+                  'enabled': True,
+                  'priority_group': 'scandinavia',
+              }
+              if code in by_code:
+                  old = leagues[by_code[code]]
+                  merged = {**old, **entry}
+                  if merged != old:
+                      leagues[by_code[code]] = merged
+                      changed = True
+              else:
+                  leagues.append(entry)
+                  changed = True
+          if changed:
+              cfg['version'] = max(int(cfg.get('version', 3)), 4)
+              path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f'Nordic extra enrichment leagues applied: {changed}')
+          PY
+
+      - name: Build app-facing domestic enriched JSON
+        run: |
+          args=(--min-fixtures "${{ inputs.min_fixtures }}" --min-coverage "${{ inputs.min_coverage }}")
+          if [ -n "${{ inputs.countries }}" ]; then
+            args+=(--countries "${{ inputs.countries }}")
+          else
+            args+=(--countries "")
+          fi
+          if [ -n "${{ inputs.league_ids }}" ]; then
+            args+=(--league-ids "${{ inputs.league_ids }}")
+          fi
+          python scripts/build_statmaker_domestic_enriched.py "${args[@]}"
+
+      - name: Patch match scores into app-facing JSON
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+
+          root = Path('.')
+          out_root = root / 'data' / 'statmaker' / 'domestic_enriched'
+          report_json = root / 'reports' / 'statmaker_domestic_score_patch.json'
+          report_md = root / 'reports' / 'statmaker_domestic_score_patch.md'
+
+          def now_utc():
+              return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+
+          def load_json(path, default):
+              if not path.exists():
+                  return default
+              return json.loads(path.read_text(encoding='utf-8-sig'))
+
+          def write_json(path, payload):
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          def to_int(value):
+              if value is None or isinstance(value, bool):
+                  return None
+              if isinstance(value, int):
+                  return value
+              if isinstance(value, float):
+                  return int(value) if value.is_integer() else None
+              try:
+                  number = float(str(value).strip().replace(',', '.'))
+              except ValueError:
+                  return None
+              return int(number) if number.is_integer() else None
+
+          def pair(block):
+              if not isinstance(block, dict):
+                  return None, None
+              return to_int(block.get('home')), to_int(block.get('away'))
+
+          def score_fields(item):
+              score = item.get('score') if isinstance(item.get('score'), dict) else {}
+              goals = item.get('goals') if isinstance(item.get('goals'), dict) else {}
+              home = to_int(item.get('home_goals'))
+              away = to_int(item.get('away_goals'))
+              if home is None or away is None:
+                  home = to_int(item.get('home_score'))
+                  away = to_int(item.get('away_score'))
+              if home is None or away is None:
+                  home, away = pair(score.get('fulltime'))
+              if home is None or away is None:
+                  home, away = pair(goals)
+              hthg, htag = pair(score.get('halftime'))
+              if hthg is None or htag is None:
+                  hthg, htag = to_int(item.get('hthg')), to_int(item.get('htag'))
+              return {
+                  'home_goals': home,
+                  'away_goals': away,
+                  'home_score': home,
+                  'away_score': away,
+                  'fthg': home,
+                  'ftag': away,
+                  'hthg': hthg,
+                  'htag': htag,
+                  'goals': {
+                      'home': to_int(goals.get('home')) if goals else home,
+                      'away': to_int(goals.get('away')) if goals else away,
+                  },
+                  'score': {
+                      'halftime': {'home': hthg, 'away': htag},
+                      'fulltime': {'home': home, 'away': away},
+                      'extratime': score.get('extratime') if isinstance(score.get('extratime'), dict) else {'home': None, 'away': None},
+                      'penalty': score.get('penalty') if isinstance(score.get('penalty'), dict) else {'home': None, 'away': None},
+                  },
+              }
+
+          rows = []
+          for artifact_path in sorted(out_root.glob('*.json')):
+              if artifact_path.name == 'index.json':
+                  continue
+              artifact = load_json(artifact_path, {})
+              if not isinstance(artifact, dict):
+                  continue
+              cache_rel = ((artifact.get('source') or {}).get('cache_path'))
+              cache_path = root / cache_rel if cache_rel else None
+              cache = load_json(cache_path, {}) if cache_path else {}
+              cache_map = {}
+              for item in cache.get('fixtures', []) if isinstance(cache.get('fixtures'), list) else []:
+                  fixture_id = item.get('fixture_id')
+                  if fixture_id is not None:
+                      cache_map[str(fixture_id)] = item
+              matches = artifact.get('matches') if isinstance(artifact.get('matches'), list) else []
+              patched = 0
+              missing = 0
+              for match in matches:
+                  item = cache_map.get(str(match.get('fixture_id')))
+                  if not item:
+                      missing += 1
+                      continue
+                  scores = score_fields(item)
+                  if scores['home_goals'] is None or scores['away_goals'] is None:
+                      missing += 1
+                      continue
+                  match.update(scores)
+                  patched += 1
+              if patched:
+                  write_json(artifact_path, artifact)
+              rows.append({'artifact': str(artifact_path), 'patched': patched, 'missing': missing})
+          write_json(report_json, {'generated_at': now_utc(), 'rows': rows})
+          report_md.write_text('\n'.join(['# StatMaker domestic score patch', '', *[f"- `{row['artifact']}` patched={row['patched']} missing={row['missing']}" for row in rows]]) + '\n', encoding='utf-8')
+          PY
+
+      - name: Rebuild main update manifest
+        run: |
+          python scripts/build_statmaker_update_manifest.py \
+            --profile main \
+            --branch main \
+            --output data/statmaker/update_manifest.json
+
+      - name: Commit domestic enriched JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/statmaker/domestic_enriched data/statmaker/update_manifest.json reports/statmaker_domestic_enriched_build.json reports/statmaker_domestic_enriched_build.csv reports/statmaker_domestic_enriched_build.md reports/statmaker_domestic_score_patch.json reports/statmaker_domestic_score_patch.md
+          if git diff --cached --quiet; then
+            echo "No domestic enriched changes to commit."
+          else
+            git commit -m "Build StatMaker Domestic enriched artifacts"
+            git push
+          fi

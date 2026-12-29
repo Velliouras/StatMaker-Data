@@ -1,0 +1,102 @@
+name: StatMaker Independent AI Analyst
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Betting V2 EV55 Research Shadow']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/triggers/statmaker-ai-analyst-v2-local']
+concurrency:
+  group: statmaker-independent-ai-analyst-v1
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  analyze:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      evidence: ${{ steps.transfer.outputs.evidence }}
+      evidence_sha256: ${{ steps.transfer.outputs.evidence_sha256 }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify isolation and contracts
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p test_ai_analyst.py -v
+      - name: Check pending work and the daily inference cap
+        id: work
+        run: python scripts/ai_analyst/run_shadow.py --check-work
+      - uses: actions/setup-python@v5
+        if: steps.work.outputs.needs_ai == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install pinned CPU inference runtime
+        if: steps.work.outputs.needs_ai == 'true'
+        run: |
+          python -m pip install --quiet --only-binary=:all: llama-cpp-python==0.3.30 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Download and verify the pinned open-weight model
+        if: steps.work.outputs.needs_ai == 'true'
+        run: python -u scripts/ai_analyst/prepare_local_model.py
+      - name: Review cached pre-published predictions with the local language model
+        if: steps.work.outputs.needs_ai == 'true'
+        run: python -u scripts/ai_analyst/run_shadow.py --run-live
+      - name: Update scores without loading a model when no inference is needed
+        if: steps.work.outputs.needs_ai != 'true'
+        run: python scripts/ai_analyst/run_shadow.py --score-only
+      - name: Transfer verified evidence through bounded job outputs
+        id: transfer
+        run: python scripts/ai_analyst/job_transfer.py pack reports/ai_analyst/v2_local
+  publish:
+    needs: analyze
+    if: needs.analyze.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Restore verified evidence without an Actions artifact
+        env:
+          AI_EVIDENCE: ${{ needs.analyze.outputs.evidence }}
+          AI_EVIDENCE_SHA256: ${{ needs.analyze.outputs.evidence_sha256 }}
+        run: python scripts/ai_analyst/job_transfer.py unpack /tmp/independent-ai-analyst
+      - name: Publish only the independent analyst namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ai_analyst/publish.py --artifact /tmp/independent-ai-analyst
+          python scripts/ai_analyst/run_shadow.py --score-only
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- reports/ai_analyst/v2_local
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record independent AI reviews without changing baseline forecasts [skip ci]'
+            published=false
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then published=true; break; fi
+            done
+            [[ "$published" == 'true' ]]
+          fi
+          export AI_PUBLISHED_COMMIT="$(git rev-parse HEAD)"
+          python scripts/ai_analyst/run_shadow.py --record-publication
+          git add -- reports/ai_analyst/v2_local
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Bind AI reviews to their pre-kickoff publication and separate scores [skip ci]'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

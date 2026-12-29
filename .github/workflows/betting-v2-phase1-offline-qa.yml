@@ -1,0 +1,76 @@
+name: "Betting V2 Phase 1 - targeted offline QA"
+
+# Runs only when explicitly requested, never on unrelated code/Android changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/betting-v2-phase1-qa-trigger'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betting-v2-phase1-targeted-offline-qa
+  cancel-in-progress: false
+
+jobs:
+  verify-phase1:
+    name: "Phase 1 tests and exact PROD-data before/after"
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+      PYTHONPATH: '.'
+    steps:
+      - name: Checkout StatMaker-Data/main (read-only)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify Python sources compile
+        run: |
+          python3 -m py_compile \
+            scripts/betting_v2/phase1_cached_history.py \
+            scripts/betting_v2/run_real_prod_diagnostic.py \
+            scripts/betting_v2/phase1_qa_compare.py \
+            tests/test_betting_v2_phase1_cached_history.py \
+            scripts/betting_v2/phase1_uefa_history.py \
+            tests/test_betting_v2_phase1_uefa_history.py \
+            scripts/betting_v2/phase1_broad_support.py \
+            scripts/betting_v2/phase1_uefa_domestic_form.py \
+            tests/test_betting_v2_phase1_broad_support.py \
+            scripts/betting_v2/phase1_team_transitions.py \
+            tests/test_betting_v2_phase1_team_transitions.py \
+            scripts/api_football_fetch_fixture_stats.py \
+            scripts/api_football_stats_coverage_gate.py \
+            scripts/refresh_domestic_live_july_stats.py \
+            tests/test_api_football_coverage_gate.py \
+            tests/test_domestic_stats_completeness.py
+
+      - name: Phase 1 regression tests only
+        run: |
+          python3 -m unittest discover \
+            -s tests \
+            -p 'test_betting_v2_phase1_*.py' -v
+
+      - name: API-Football source cache regression tests
+        run: python3 -m unittest discover -s tests -p 'test_domestic_stats_completeness.py' -v
+
+      - name: Official API-Football coverage gate unit tests
+        run: python3 -m unittest discover -s tests -p 'test_api_football_coverage_gate.py' -v
+
+      - name: Inspect existing UEFA support history schema (offline)
+        run: python3 scripts/betting_v2/phase1_probe_uefa_archive.py
+
+      - name: Compare same PROD ZIP and frozen as-of date OFFLINE
+        run: |
+          python3 scripts/betting_v2/phase1_qa_compare.py \
+            --repository-root . \
+            --output-dir "${RUNNER_TEMP}/betting-v2-phase1"
+
+      # Persistent Actions artifact uploads are disabled by repository policy.
