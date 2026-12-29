@@ -332,10 +332,22 @@ def finalize_workspace(root, api=None):
 def preview(root, api, publish=False):
     root = Path(root).resolve()
     policy = load_policy(root)
-    document = json.loads((root / MANIFEST).read_text())
+    target = f"/repos/{policy['repository']}/contents/{MANIFEST.as_posix()}"
+    if publish:
+        # A reviewed UAT branch can be older than the moving production feed.
+        # Preview current production data, never its historical branch snapshot.
+        current = api.json("GET", target + "?ref=main")
+        document = json.loads(base64.b64decode(current["content"]))
+    else:
+        document = json.loads((root / MANIFEST).read_text())
+    if (document.get("releaseStorage") or {}).get("mode") == "active":
+        raise ValueError("An active production Release feed cannot be replaced by a UAT preview")
     legacy = {k: v for k, v in document.items() if k not in {"releaseManifest", "releasePreviousManifest", "releaseStorage"}}
-    notes = (root / "docs/release-notes-storage-uat.md").read_text()
+    notes = (root / "docs/storage-uat-validation.md").read_text()
     release = release_for_tag(api, policy, policy["previewReleaseTag"], create_draft=True, notes=notes)
+    if release.get("body") != notes:
+        release = api.json("PATCH", f"/repos/{policy['repository']}/releases/{release['id']}",
+                           {"body": notes, "name": "StatMaker data assets - UAT", "make_latest": "false"})
     candidate = to_release_manifest(api, release, policy, legacy, root)
     candidate["sourceLegacyContentVersion"] = legacy["contentVersion"]
     for item in candidate["artifacts"]:
@@ -348,10 +360,11 @@ def preview(root, api, publish=False):
         for item in candidate["artifacts"]:
             with tempfile.TemporaryDirectory() as temporary:
                 download_verified(item["url"], Path(temporary) / Path(item["path"]).name, item, policy)
-        target = f"/repos/{policy['repository']}/contents/{MANIFEST.as_posix()}"
         for attempt in range(3):
             current = api.json("GET", target + "?ref=main")
             outer = json.loads(base64.b64decode(current["content"]))
+            if (outer.get("releaseStorage") or {}).get("mode") == "active":
+                raise ValueError("Production Release storage was activated while verifying the UAT preview")
             if outer["contentVersion"] != legacy["contentVersion"]:
                 raise ValueError("Newer production generation exists; retry UAT preview from current main")
             if outer.get("releaseManifest") == candidate and outer.get("releaseStorage", {}).get("mode") == "preview":

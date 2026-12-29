@@ -1,4 +1,6 @@
 import copy
+import base64
+from contextlib import redirect_stdout
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -50,6 +52,63 @@ class Api:
 
 
 class ReleaseStorageTest(unittest.TestCase):
+    def run_preview(self, current, local=None, newer_during_publish=None):
+        class PreviewApi:
+            token='test-only'
+            def __init__(self):
+                self.writes=[]; self.reads=0
+                self.release={'id':5,'draft':True,'tag_name':'statmaker-data-uat','html_url':'https://github.com/Velliouras/StatMaker-Data/releases/tag/statmaker-data-uat','body':'old description'}
+            def json(self, method, path, body=None):
+                if method=='GET':
+                    self.reads+=1
+                    doc=newer_during_publish if self.reads > 1 and newer_during_publish is not None else current
+                    return {'sha':'current-file-sha','content':base64.b64encode(json.dumps(doc).encode()).decode()}
+                self.writes.append((method,path,body))
+                if method=='PATCH':
+                    self.release.update(body)
+                    return self.release
+                return {'commit':{'sha':'published-preview'}}
+            def pages(self,path):
+                return [{'name':Path(a['path']).name,'url':'https://api.github.com/repos/Velliouras/StatMaker-Data/releases/assets/'+str(i)} for i,a in enumerate(current['artifacts'])]
+        api=PreviewApi()
+        def candidate(api,release,policy,document,root):
+            result=copy.deepcopy(document)
+            for item in result['artifacts']:
+                item['url']=DOWNLOAD+'statmaker-data-uat/'+Path(item['path']).name
+            return result
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'config').mkdir(); (root/'config/app_ready_storage_policy.json').write_text(json.dumps(POLICY))
+            (root/'docs').mkdir(); (root/'docs/storage-uat-validation.md').write_text('Internal validation; no user-facing release notes.')
+            (root/storage.MANIFEST).parent.mkdir(parents=True)
+            (root/storage.MANIFEST).write_text(json.dumps(local or current))
+            with patch.object(storage,'release_for_tag',return_value=api.release), patch.object(storage,'to_release_manifest',side_effect=candidate), patch.object(storage,'download_verified') as download, redirect_stdout(io.StringIO()):
+                storage.preview(root,api,publish=True)
+                return api, download.call_args_list
+
+    def test_public_preview_uses_current_main_and_preserves_every_legacy_field(self):
+        current=manifest(b'current')
+        api, downloads=self.run_preview(current,local=manifest(b'old-branch'))
+        writes=[w for w in api.writes if w[0]=='PUT']
+        self.assertEqual(1,len(writes))
+        published=json.loads(base64.b64decode(writes[0][2]['content']))
+        for key,value in current.items(): self.assertEqual(value,published[key])
+        self.assertEqual(current['contentVersion'],published['releaseManifest']['sourceLegacyContentVersion'])
+        self.assertEqual('preview',published['releaseStorage']['mode'])
+        self.assertEqual(4,len(downloads)) # both authenticated draft and anonymous public downloads
+        self.assertEqual(2,sum(len(c.args)==4 for c in downloads))
+        self.assertFalse(api.release['draft'])
+        self.assertIn('no user-facing',api.release['body'])
+
+    def test_preview_cannot_downgrade_active_production_release_storage(self):
+        doc=manifest(); doc['releaseStorage']={'mode':'active'}
+        with self.assertRaisesRegex(ValueError,'cannot be replaced'):
+            self.run_preview(doc)
+
+    def test_concurrent_new_generation_is_never_overwritten_by_preview(self):
+        with self.assertRaisesRegex(ValueError,'Newer production generation'):
+            self.run_preview(manifest(b'current'),newer_during_publish=manifest(b'newer'))
+
     def test_exact_two_bundle_contract_rejects_bad_hash_size_and_path(self):
         doc=manifest()
         self.assertIs(doc, storage.validate_manifest(doc, POLICY))

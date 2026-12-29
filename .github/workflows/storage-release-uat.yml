@@ -106,10 +106,17 @@ jobs:
           sparse-checkout: |
             scripts/
             config/
-            docs/release-notes-storage-uat.md
+            docs/storage-uat-validation.md
             data/statmaker/app_ready/
           sparse-checkout-cone-mode: false
-      - name: Upload and download-verify draft assets without changing the production feed
+      - name: Verify assets and publish only an explicitly approved UAT preview
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/app_ready_release_storage.py preview
+          PUBLISH_REVIEWED_PREVIEW: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-uat-storage-preview]') }}
+        run: |
+          set -euo pipefail
+          args=(preview)
+          if [ "$PUBLISH_REVIEWED_PREVIEW" = true ]; then
+            args+=(--publish-reviewed-preview)
+          fi
+          python scripts/app_ready_release_storage.py "${args[@]}"
