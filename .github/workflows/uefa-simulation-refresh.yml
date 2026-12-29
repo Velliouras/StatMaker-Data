@@ -73,6 +73,8 @@ jobs:
       - name: Publish verified UEFA simulation data
         if: ${{ github.ref_name == 'main' }}
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -87,7 +89,7 @@ jobs:
               echo "UEFA simulations already current"
               exit 0
             fi
-            GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
+            python .github/scripts/check_repository_storage.py --staged
             git commit -m "Record verified UEFA simulation refresh outcome [skip ci]"
             # Rebase only this generated commit over unrelated live/result updates.
             # Retrying publication must not rerun the 50,000 simulations.
