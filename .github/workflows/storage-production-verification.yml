@@ -1,0 +1,104 @@
+name: Storage Migration Release Verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/storage-production-verification.yml'
+      - '.github/storage-production-verification.json'
+permissions:
+  contents: read
+concurrency:
+  group: storage-production-verification
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.pins.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/storage-production-verification.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: pins
+        name: Validate exact application revisions
+        run: |
+          python - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          value=json.loads(Path('.github/storage-production-verification.json').read_text())
+          rows=value['include']
+          assert {r['channel'] for r in rows} == {'uat','production'} and len(rows)==2
+          assert all(re.fullmatch('[a-f0-9]{40}',r['ref']) for r in rows)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('matrix='+json.dumps(value,separators=(',',':'))+'\n')
+          PY
+  validate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Velliouras/StatMaker
+          ref: ${{ matrix.ref }}
+          token: ${{ secrets.STATMAKER_PRIVATE_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Verify channel identity and compile focused regression sources
+        env:
+          CHANNEL: ${{ matrix.channel }}
+          EXPECTED_VERSION: ${{ matrix.version }}
+          EXPECTED_CODE: ${{ matrix.code }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          s=Path('app/build.gradle.kts').read_text()
+          uat=os.environ['CHANNEL']=='uat'
+          package='com.statmaker.app.uat' if uat else 'com.statmaker.app'
+          assert 'applicationId = "'+package+'"' in s
+          assert 'versionName = "'+os.environ['EXPECTED_VERSION']+'"' in s
+          assert os.environ['EXPECTED_CODE'] in s
+          assert '"UAT_BUILD", "'+str(uat).lower()+'"' in s
+          for name in ['AppReadyArtifactTransportTest.kt','AppReadyChannelRoutingTest.kt','ReleaseHighlightsTest.kt']:
+              assert Path('app/src/test/java/com/statmaker/app',name).is_file(),name
+          if not uat: assert Path('app/src/test/java/com/statmaker/app/StatsOnlyProductionReleaseTest.kt').is_file()
+          PY
+          find app/src/test -type f -name '*.kt' \
+            ! -name AppReadyArtifactTransportTest.kt \
+            ! -name AppReadyChannelRoutingTest.kt \
+            ! -name ReleaseHighlightsTest.kt \
+            ! -name StatsOnlyProductionReleaseTest.kt -delete
+          chmod +x gradlew
+          ./gradlew :app:compileDebugKotlin :app:compileDebugJavaWithJavac :app:testDebugUnitTest \
+            --no-daemon --stacktrace --max-workers=2 \
+            -Dorg.gradle.jvmargs='-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8' \
+            -Pkotlin.compiler.execution.strategy=in-process
+      - name: Report test results without retaining build artifacts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          totals=dict(tests=0,failures=0,errors=0,skipped=0)
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(path).getroot()
+              for key in totals: totals[key]+=int(root.get(key,'0'))
+              print(root.get('name'), {key:root.get(key) for key in totals})
+              for node in root.iter('failure'): print((node.text or '')[:4000])
+          print('STORAGE_RELEASE_VERIFICATION',totals)
+          PY
