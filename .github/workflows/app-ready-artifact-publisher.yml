@@ -95,6 +95,8 @@ jobs:
           main=json.loads(Path('data/statmaker/update_manifest.json').read_text())
           uefa=json.loads(subprocess.check_output(['git','show','origin/build/uefa-qualifier-feed-20260720:data/statmaker/uefa_update_manifest.json'],text=True))
           p=Path('data/statmaker/app_ready/update_manifest.json'); old=json.loads(p.read_text()) if p.is_file() else {}
+          from scripts.app_ready_release_storage import effective_manifest
+          old=effective_manifest(old)
           m=old.get('metadata',{})
           changed=m.get('mainContentVersion')!=main.get('contentVersion') or m.get('uefaContentVersion')!=uefa.get('contentVersion')
           expected_rules='pattern-policy-v2-final-read-model-v7-all-markets-fixture-value-v1'
@@ -642,9 +644,11 @@ jobs:
             for attempt in 1 2 3 4 5; do
               git fetch --no-tags origin +main:refs/remotes/origin/main
               git reset --hard refs/remotes/origin/main
+              python scripts/app_ready_release_storage.py prepare --fresh
               rm -rf data/statmaker/app_ready
               mkdir -p data/statmaker
               cp -a "$recovery_dir/app_ready" data/statmaker/app_ready
+              GH_TOKEN="${{ github.token }}" python scripts/app_ready_release_storage.py finalize
               git add data/statmaker/app_ready
               GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
@@ -706,9 +710,11 @@ jobs:
           PY
 
               git reset --hard refs/remotes/origin/main
+              python scripts/app_ready_release_storage.py prepare --fresh
               rm -rf data/statmaker/app_ready
               mkdir -p data/statmaker
               cp -a "$publish_dir/app_ready" data/statmaker/app_ready
+              GH_TOKEN="${{ github.token }}" python scripts/app_ready_release_storage.py finalize
               git add data/statmaker/app_ready
               GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
@@ -749,7 +755,8 @@ jobs:
           import json, os
           from pathlib import Path
           status=json.loads(Path('data/statmaker/app_ready/publish_status.json').read_text())
-          manifest=json.loads(Path('data/statmaker/app_ready/update_manifest.json').read_text())
+          from scripts.app_ready_release_storage import effective_manifest
+          manifest=effective_manifest(json.loads(Path('data/statmaker/app_ready/update_manifest.json').read_text()))
           artifacts=manifest.get('artifacts',[])
           assert status.get('status') == 'READY'
           assert status.get('contentVersion') == manifest.get('contentVersion')

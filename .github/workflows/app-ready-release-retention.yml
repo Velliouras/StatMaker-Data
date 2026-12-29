@@ -1,0 +1,30 @@
+name: App-Ready Release Retention
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_run:
+    workflows: ['StatMaker App-Ready Artifact Publisher', 'App-Ready Stats Hot Publish', 'App-Ready Simulation Hot Publish', 'Domestic League Simulation Refresh', 'UEFA Simulation Refresh']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: app-ready-release-retention
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/
+            config/
+      - name: Keep active and previous assets plus a two-hour download grace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/app_ready_release_storage.py prune

@@ -58,6 +58,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch --no-tags origin +main:refs/remotes/origin/main
             git reset --hard refs/remotes/origin/main
+            python scripts/app_ready_release_storage.py prepare --fresh
 
             cp data/statmaker/app_ready/update_manifest.json "$RUNNER_TEMP/app-ready-previous-manifest.json"
             python scripts/hotpatch_app_ready_stats.py
@@ -125,6 +126,7 @@ jobs:
             # Keep ZIPs referenced by current and immediately previous manifests.
             python scripts/prune_app_ready_unreferenced_bundles.py \
               --previous-manifest "$RUNNER_TEMP/app-ready-previous-manifest.json"
+            GH_TOKEN="${{ github.token }}" python scripts/app_ready_release_storage.py finalize
             git add -A data/statmaker/app_ready
             GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
             if git diff --cached --quiet; then

@@ -1,0 +1,85 @@
+name: Activate Verified App-Ready Release Storage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/triggers/release-storage-activation.json'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: statmaker-app-ready-targeted-writers
+  queue: max
+  cancel-in-progress: false
+jobs:
+  activate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/triggers/release-storage-activation.json
+            /.github/scripts/check_repository_storage.py
+            /scripts/
+            /tests/
+            /config/
+            /docs/storage-production-validation.md
+            /data/statmaker/app_ready/
+      - name: Verify storage and atomic cutover regressions without provider access
+        run: |
+          python -m unittest tests.test_app_ready_release_storage tests.test_repository_storage_guard tests.test_repository_storage_health -v
+      - name: Check confirmed application rollout and activate verified production assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys
+          from pathlib import Path
+          from scripts.github_storage_api import GithubStorageApi
+          request=json.loads(Path('.github/triggers/release-storage-activation.json').read_text())
+          assert request.get('userConfirmedInstallation') is True
+          assert request.get('productionAppVersion')=='2.0.28'
+          api=GithubStorageApi()
+          running=api.json('GET','/repos/Velliouras/StatMaker-Data/actions/runs?status=in_progress&per_page=100')['workflow_runs']
+          assert not any(r['name']=='StatMaker App-Ready Artifact Publisher' for r in running), 'Wait for the full producer before activating storage'
+          subprocess.run([sys.executable,'scripts/app_ready_release_storage.py','activate',
+                          '--activate-reviewed-production','--expected-legacy-version',request['sourceContentVersion']],check=True)
+          PY
+      - name: Verify consistent production metadata and storage policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64,json
+          from pathlib import Path
+          from scripts.github_storage_api import GithubStorageApi
+          from scripts.app_ready_release_storage import effective_manifest,validate_manifest
+          api=GithubStorageApi()
+          def read(path):
+              row=api.json('GET','/repos/Velliouras/StatMaker-Data/contents/'+path+'?ref=main')
+              return json.loads(base64.b64decode(row['content']))
+          policy=read('config/app_ready_storage_policy.json')
+          outer=read('data/statmaker/app_ready/update_manifest.json')
+          assert policy['mode']=='releases' and outer['releaseStorage']['mode']=='active'
+          current=validate_manifest(effective_manifest(outer),policy)
+          assert all('/releases/download/statmaker-data/' in a['url'] for a in current['artifacts'])
+          print('PRODUCTION_RELEASE_STORAGE_ACTIVE',current['contentVersion'], 'legacyBundles='+str(len(outer['releaseStorage']['legacyPaths'])))
+          PY
+      - name: Request the first cached stats publication under active storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.github_storage_api import GithubStorageApi
+          request=json.loads(Path('.github/triggers/release-storage-activation.json').read_text())
+          if request.get('runFirstProducer'):
+              GithubStorageApi().json('POST','/repos/Velliouras/StatMaker-Data/actions/workflows/app-ready-stats-hot-publish.yml/dispatches',{'ref':'main'})
+              print('FIRST_RELEASE_STATS_PRODUCER_REQUESTED')
+          PY

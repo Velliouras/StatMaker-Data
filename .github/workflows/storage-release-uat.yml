@@ -1,0 +1,122 @@
+name: App-Ready Release Storage UAT
+on:
+  workflow_dispatch:
+  push:
+    branches: [uat/storage-releases-20261229]
+    paths:
+      - '.github/workflows/storage-release-uat.yml'
+      - 'scripts/app_ready_release_storage.py'
+      - 'tests/test_app_ready_release_storage.py'
+      - '.github/storage-android-uat-ref'
+permissions:
+  contents: read
+concurrency:
+  group: app-ready-storage-uat
+  cancel-in-progress: false
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android_changed: ${{ steps.android.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            .github/
+            scripts/
+            tests/
+            config/
+      - name: Compile Android only when the pinned application commit changes
+        id: android
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git rev-parse --verify HEAD^ >/dev/null 2>&1 || ! git diff --quiet HEAD^ HEAD -- .github/storage-android-uat-ref; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify storage, manifest, integrity, retention and alert regressions offline
+        run: |
+          python -m unittest tests.test_app_ready_release_storage tests.test_repository_storage_health tests.test_repository_storage_guard tests.test_domestic_simulation_refresh tests.test_uefa_simulation_publication -v
+          python .github/scripts/check_no_artifacts.py
+  android-tests:
+    needs: [storage-tests]
+    if: needs.storage-tests.outputs.android_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/storage-android-uat-ref
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read pinned UAT source
+        id: source
+        run: |
+          ref=$(head -n 1 .github/storage-android-uat-ref)
+          [[ "$ref" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: Velliouras/StatMaker
+          ref: ${{ steps.source.outputs.ref }}
+          token: ${{ secrets.STATMAKER_PRIVATE_READ_TOKEN }}
+          path: statmaker-uat
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Compile complete UAT application and run focused App-Ready regressions
+        working-directory: statmaker-uat
+        run: |
+          set -euo pipefail
+          find app/src/test -type f -name '*.kt' ! -name AppReadyArtifactTransportTest.kt ! -name AppReadyChannelRoutingTest.kt -delete
+          chmod +x gradlew
+          ./gradlew :app:compileDebugKotlin :app:compileDebugJavaWithJavac :app:testDebugUnitTest \
+            --no-daemon --stacktrace --max-workers=2 \
+            -Dorg.gradle.jvmargs='-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8' \
+            -Pkotlin.compiler.execution.strategy=in-process
+      - name: Print test totals without retaining build artifacts
+        if: always()
+        working-directory: statmaker-uat
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(p).getroot()
+              print(root.get('name'), {key:root.get(key) for key in ['tests','failures','errors','skipped']})
+              for node in root.iter('failure'): print((node.text or '')[:4000])
+          PY
+  verify-draft-assets:
+    needs: [storage-tests, android-tests]
+    if: always() && needs.storage-tests.result == 'success' && (needs.android-tests.result == 'success' || needs.android-tests.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/
+            config/
+            docs/storage-uat-validation.md
+            data/statmaker/app_ready/
+          sparse-checkout-cone-mode: false
+      - name: Verify assets and publish only an explicitly approved UAT preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_REVIEWED_PREVIEW: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-uat-storage-preview]') }}
+        run: |
+          set -euo pipefail
+          args=(preview)
+          if [ "$PUBLISH_REVIEWED_PREVIEW" = true ]; then
+            args+=(--publish-reviewed-preview)
+          fi
+          python scripts/app_ready_release_storage.py "${args[@]}"

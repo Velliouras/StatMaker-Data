@@ -13,6 +13,7 @@ spec = importlib.util.spec_from_file_location('storage_guard', ROOT/'.github/scr
 guard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(guard)
 POLICY = json.loads((ROOT/'config/app_ready_storage_policy.json').read_text())
+POLICY['mode'] = 'legacy'  # Legacy and Release scenarios remain valid after production cutover.
 
 
 class StorageGuardTest(unittest.TestCase):
