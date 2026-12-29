@@ -156,6 +156,15 @@ def release_for_tag(api, policy, tag, create_draft=False, notes=""):
         if error.code != 404:
             raise
         result = next((r for r in api.pages(path) if r["tag_name"] == tag), None)
+        if result is None and tag == policy['previewReleaseTag']:
+            # Recover only our uniquely identified UAT draft when an edit
+            # exposes an untagged-* placeholder until publication.
+            drafts = [r for r in api.pages(path)
+                      if r.get('draft') and r.get('name') == 'StatMaker data assets - UAT'
+                      and 'Internal storage validation record.' in (r.get('body') or '')]
+            if len(drafts) > 1:
+                raise ValueError('Ambiguous UAT storage drafts; refusing another release')
+            result = drafts[0] if drafts else None
         if result is None:
             if not create_draft:
                 raise error
@@ -345,9 +354,12 @@ def preview(root, api, publish=False):
     legacy = {k: v for k, v in document.items() if k not in {"releaseManifest", "releasePreviousManifest", "releaseStorage"}}
     notes = (root / "docs/storage-uat-validation.md").read_text()
     release = release_for_tag(api, policy, policy["previewReleaseTag"], create_draft=True, notes=notes)
-    if release.get("body") != notes:
+    expected_release = {"tag_name": policy['previewReleaseTag'], "target_commitish": "main",
+                        "body": notes, "name": "StatMaker data assets - UAT", "draft": bool(release.get('draft')),
+                        "prerelease": True, "make_latest": "false"}
+    if any(release.get(k) != expected_release[k] for k in ['tag_name','body','name','prerelease']):
         release = api.json("PATCH", f"/repos/{policy['repository']}/releases/{release['id']}",
-                           {"body": notes, "name": "StatMaker data assets - UAT", "make_latest": "false"})
+                           expected_release)
     candidate = to_release_manifest(api, release, policy, legacy, root)
     candidate["sourceLegacyContentVersion"] = legacy["contentVersion"]
     for item in candidate["artifacts"]:
@@ -355,7 +367,7 @@ def preview(root, api, publish=False):
         with tempfile.TemporaryDirectory() as temporary:
             download_verified(asset["url"], Path(temporary) / asset["name"], item, policy, api.token)
     if publish and release.get("draft"):
-        release = api.json("PATCH", f"/repos/{policy['repository']}/releases/{release['id']}", {"draft": False, "prerelease": True, "make_latest": "false"})
+        release = api.json("PATCH", f"/repos/{policy['repository']}/releases/{release['id']}", {**expected_release, "draft": False})
     if publish:
         for item in candidate["artifacts"]:
             with tempfile.TemporaryDirectory() as temporary:

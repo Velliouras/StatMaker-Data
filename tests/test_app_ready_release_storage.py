@@ -99,6 +99,11 @@ class ReleaseStorageTest(unittest.TestCase):
         self.assertEqual(2,sum(len(c.args)==4 for c in downloads))
         self.assertFalse(api.release['draft'])
         self.assertIn('no user-facing',api.release['body'])
+        for method,path,body in api.writes:
+            if method=='PATCH':
+                self.assertEqual('statmaker-data-uat',body['tag_name'])
+                self.assertEqual('main',body['target_commitish'])
+                self.assertIn('draft',body)
 
     def test_preview_cannot_downgrade_active_production_release_storage(self):
         doc=manifest(); doc['releaseStorage']={'mode':'active'}
@@ -162,6 +167,16 @@ class ReleaseStorageTest(unittest.TestCase):
         def lookup(method,path,body=None):
             if method=='GET': raise HTTPError(path,404,'missing',{},None)
             return original(method,path,body)
+        api.json=lookup
+        self.assertEqual(5,storage.release_for_tag(api,POLICY,'statmaker-data-uat',True)['id'])
+        self.assertEqual([],api.writes)
+
+    def test_identified_untagged_uat_draft_is_recovered_without_creating_duplicates(self):
+        api=Api()
+        api.release={'id':5,'draft':True,'tag_name':'untagged-temporary',
+                     'name':'StatMaker data assets - UAT','body':'Internal storage validation record.'}
+        def lookup(method,path,body=None):
+            raise HTTPError(path,404,'missing',{},None)
         api.json=lookup
         self.assertEqual(5,storage.release_for_tag(api,POLICY,'statmaker-data-uat',True)['id'])
         self.assertEqual([],api.writes)
