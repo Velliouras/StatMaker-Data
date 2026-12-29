@@ -1,0 +1,40 @@
+name: StatMaker Storage Health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 * * * *'
+  workflow_run:
+    workflows: ['Stats Freshness and API Quota Watchdog']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repository-storage-health.yml'
+      - 'scripts/repository_storage_health.py'
+      - 'scripts/github_storage_api.py'
+      - 'config/app_ready_storage_policy.json'
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: statmaker-storage-health
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/
+            tests/
+            config/
+      - name: Test alert thresholds and deduplication
+        run: python3 -m unittest discover -s tests -p test_repository_storage_health.py -v
+      - name: Measure storage and notify the owner before limits are reached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/repository_storage_health.py
