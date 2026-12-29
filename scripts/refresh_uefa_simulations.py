@@ -81,6 +81,8 @@ def defer_refresh(reason, **details):
 
 
 def main():
+    from scripts.app_ready_release_storage import prepare_workspace
+    prepare_workspace(ROOT, fresh=True)
     config = json.loads(sim.CONFIG_PATH.read_text())
     pending = []
     for comp in config["competitions"]:

@@ -48,6 +48,7 @@ jobs:
             /.github/workflows/uefa-simulation-refresh.yml
             /scripts/*
             /tests/*
+            /config/app_ready_storage_policy.json
             /config/uefa_simulation_2026_27.json
             /config/uefa_clubelo_aliases.json
             /data/statmaker/domestic_enriched/
@@ -81,6 +82,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           max_attempts=5
           for ((attempt=1; attempt<=max_attempts; attempt++)); do
+            python scripts/app_ready_release_storage.py finalize
             git add -A data/statmaker/app_ready data/statmaker/uefa_clubelo_strengths.json reports/uefa_simulation_refresh.json
             if [[ -f reports/uefa_club_strength_refresh.json ]] || git ls-files --error-unmatch reports/uefa_club_strength_refresh.json >/dev/null 2>&1; then
               git add -A -- reports/uefa_club_strength_refresh.json

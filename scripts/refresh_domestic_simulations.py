@@ -114,6 +114,8 @@ def validate(con, codes):
 
 
 def main():
+    from scripts.app_ready_release_storage import prepare_workspace, finalize_workspace
+    prepare_workspace(ROOT, fresh=True)
     before = json.loads((ROOT/MANIFEST).read_text())
     base_artifact = artifact(before)
     bundle = ROOT/base_artifact['path']
@@ -154,6 +156,7 @@ def main():
         for attempt in range(1,5):
             git('fetch','--no-tags','origin','+main:refs/remotes/origin/main')
             git('reset','--hard','refs/remotes/origin/main')
+            prepare_workspace(ROOT, fresh=True)
             latest = json.loads((ROOT/MANIFEST).read_text())
             if artifact(latest)['sha256'] != base_artifact['sha256']:
                 print('DOMESTIC_SIMULATION_SUPERSEDED newer verified bundle retained',flush=True)
@@ -182,6 +185,7 @@ def main():
             (ROOT/REPORT).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
             subprocess.run([sys.executable,str(ROOT/'scripts/prune_app_ready_unreferenced_bundles.py'),
                             '--previous-manifest',str(previous)],cwd=ROOT,check=True)
+            finalize_workspace(ROOT)
             git('add','-A','data/statmaker/app_ready',REPORT)
             if git('diff','--cached','--quiet',check=False).returncode==0:
                 return 0

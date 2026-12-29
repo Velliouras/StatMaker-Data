@@ -62,6 +62,7 @@ jobs:
           # not from its original workflow_run source commit.
           git fetch --no-tags origin +main:refs/remotes/origin/main
           git reset --hard refs/remotes/origin/main
+          python scripts/app_ready_release_storage.py prepare --fresh
           cp data/statmaker/app_ready/update_manifest.json "$RUNNER_TEMP/statmaker-simulation-source-manifest.json"
           # Finish a full rebuild with the latest cached scope rules. This also
           # covers source fixes made while the Android producer was still running.
@@ -202,6 +203,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch --no-tags origin +main:refs/remotes/origin/main
             git reset --hard refs/remotes/origin/main
+            python scripts/app_ready_release_storage.py prepare --fresh
 
             # A separate full producer can finish while the season simulation is running.
             # A superseded snapshot must never replace newer stats, manifests or prepared data.
@@ -214,6 +216,7 @@ jobs:
             cp "$publish_dir/$bundle_name" "data/statmaker/app_ready/$bundle_name"
             python scripts/prune_app_ready_unreferenced_bundles.py \
               --previous-manifest "$publish_dir/previous_manifest.json"
+            GH_TOKEN="${{ github.token }}" python scripts/app_ready_release_storage.py finalize
             git add -A data/statmaker/app_ready
             GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
