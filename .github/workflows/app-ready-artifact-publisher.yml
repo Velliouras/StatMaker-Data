@@ -646,6 +646,7 @@ jobs:
               mkdir -p data/statmaker
               cp -a "$recovery_dir/app_ready" data/statmaker/app_ready
               git add data/statmaker/app_ready
+              GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
               if git diff --cached --quiet; then
                 echo "APP_READY_RECOVERY_ALREADY_PUBLISHED"
@@ -709,6 +710,7 @@ jobs:
               mkdir -p data/statmaker
               cp -a "$publish_dir/app_ready" data/statmaker/app_ready
               git add data/statmaker/app_ready
+              GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
               if git diff --cached --quiet; then
                 echo "APP_READY_ALREADY_PUBLISHED"

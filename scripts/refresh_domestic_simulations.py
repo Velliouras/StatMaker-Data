@@ -185,6 +185,7 @@ def main():
             git('add','-A','data/statmaker/app_ready',REPORT)
             if git('diff','--cached','--quiet',check=False).returncode==0:
                 return 0
+            subprocess.run([sys.executable, str(ROOT/'.github/scripts/check_repository_storage.py'), '--staged'], cwd=ROOT, check=True)
             git('commit','-m','Refresh verified domestic league simulations from cached final results [skip ci]')
             if git('push','origin','HEAD:main',check=False).returncode==0:
                 print('DOMESTIC_SIMULATION_PUBLISHED '+json.dumps(report),flush=True)
