@@ -5,8 +5,9 @@ import os
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
+
+from legacy_v5_sources import read_legacy
 
 # Approved PROD 0.1.5/schema11 source. Keep App-Ready generation pinned to the
 # exact production release so recommendation evidence cannot silently regress to an older engine.
@@ -57,9 +58,7 @@ if actual_legacy_blob != LEGACY_BLOB:
 Path(LEGACY_PATH).write_bytes(subprocess.check_output(["git", "show", f"{LEGACY_REF}:{LEGACY_PATH}"]))
 
 # Execute the exact historical v5/schema11 producer patch, not the later v6 patch.
-url = f"https://raw.githubusercontent.com/Velliouras/StatMaker-Data/{HISTORICAL_DATA_COMMIT}/scripts/patch_app_ready_producer.py"
-with urllib.request.urlopen(url, timeout=60) as response:
-    historical = response.read()
+historical = read_legacy("patch_app_ready_producer.py")
 
 # The historical patcher owns the approved schema11 App-Ready mechanics. For a controlled UAT
 # source, preserve those mechanics but validate the checked-out UAT store against the explicitly

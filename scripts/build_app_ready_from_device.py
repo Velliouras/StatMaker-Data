@@ -7,8 +7,9 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
+
+from legacy_v5_sources import read_legacy
 
 HISTORICAL_DATA_COMMIT = "17fa84485df5e1f46d9a35c919b1a33255a69961"
 EXPECTED_RULES = os.environ.get(
@@ -28,9 +29,7 @@ def run(*args: str) -> None:
     subprocess.run(list(args), check=True)
 
 # Run the exact builder that produced the known-good Saturday v5/schema11 artifact.
-url = f"https://raw.githubusercontent.com/Velliouras/StatMaker-Data/{HISTORICAL_DATA_COMMIT}/scripts/build_app_ready_from_device.py"
-with urllib.request.urlopen(url, timeout=60) as response:
-    historical = response.read().decode("utf-8")
+historical = read_legacy("build_app_ready_from_device.py").decode("utf-8")
 
 old_rules = 'PREPARED_PATTERN_RULES_FINGERPRINT = "pattern-policy-v2-final-read-model-v5-performance-shadow-v1"'
 new_rules = f'PREPARED_PATTERN_RULES_FINGERPRINT = "{EXPECTED_RULES}"'

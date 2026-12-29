@@ -5,8 +5,9 @@ import os
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
+
+from legacy_v5_sources import read_legacy
 
 HISTORICAL_DATA_COMMIT = "17fa84485df5e1f46d9a35c919b1a33255a69961"
 
@@ -16,9 +17,7 @@ def run(*args: str, env: dict[str, str] | None = None) -> None:
 
 # Preserve the historical provider-identity validator that accompanied the known-good v5 snapshot.
 # Run it against the current repository data while resolving its helper imports from ./scripts.
-url = f"https://raw.githubusercontent.com/Velliouras/StatMaker-Data/{HISTORICAL_DATA_COMMIT}/scripts/validate_domestic_cache_provider_identity.py"
-with urllib.request.urlopen(url, timeout=60) as response:
-    historical = response.read().decode("utf-8")
+historical = read_legacy("validate_domestic_cache_provider_identity.py").decode("utf-8")
 
 # The historical script derives ROOT from __file__. Because we execute an immutable copy from /tmp,
 # bind ROOT explicitly to the checked-out repository root without changing validation semantics.

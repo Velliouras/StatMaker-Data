@@ -9,8 +9,9 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
+
+from legacy_v5_sources import read_legacy
 
 HISTORICAL_DATA_COMMIT = "17fa84485df5e1f46d9a35c919b1a33255a69961"
 OLD_RULES = "pattern-policy-v2-final-read-model-v5-performance-shadow-v1"
@@ -26,12 +27,7 @@ RAW_BASE = f"https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/{P
 if not EXPECTED_RULES or not EXPECTED_STATMAKER_COMMIT:
     raise SystemExit("Missing UAT app-ready contract environment")
 
-url = (
-    f"https://raw.githubusercontent.com/Velliouras/StatMaker-Data/"
-    f"{HISTORICAL_DATA_COMMIT}/scripts/build_app_ready_from_device.py"
-)
-with urllib.request.urlopen(url, timeout=60) as response:
-    historical = response.read().decode("utf-8")
+historical = read_legacy("build_app_ready_from_device.py").decode("utf-8")
 
 needle = f'PREPARED_PATTERN_RULES_FINGERPRINT = "{OLD_RULES}"'
 replacement = f'PREPARED_PATTERN_RULES_FINGERPRINT = "{EXPECTED_RULES}"'
