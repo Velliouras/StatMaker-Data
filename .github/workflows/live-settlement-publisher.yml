@@ -1,0 +1,201 @@
+name: Live Settlement Publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Safe API-Football request cap for this run"
+        required: true
+        default: "80"
+        type: string
+permissions:
+  contents: write
+
+concurrency:
+  # Settlement writes canonical main artifacts, so it must share the same writer lock as
+  # every other canonical producer. This prevents rebase conflicts on the ledger/cache/feed.
+  group: statmaker-canonical-main-writer
+  queue: max
+  cancel-in-progress: false
+
+env:
+  STATMAKER_API_BUDGET_ENFORCE: "true"
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: rolling
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+
+jobs:
+  publish:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[budget-policy-only]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+
+      - name: Verify shared API budget guard before provider work
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate live settlement producers
+        run: |
+          python -m py_compile \
+            scripts/api_football_fetch_fixture_stats.py \
+            scripts/api_football_daily_quota_guard.py \
+            scripts/refresh_live_settlements.py \
+            scripts/reconcile_canonical_settlement_gaps.py \
+            scripts/reconcile_canonical_ledger_identity.py \
+            scripts/refresh_fixture_validity.py \
+            scripts/refresh_fixture_validity_priority.py \
+            scripts/materialize_canonical_recommendation_ledger.py \
+            scripts/apply_fixture_disposition_overrides.py
+          python -m unittest discover -s tests -p 'test_hybrid_ledger_selector.py'
+          python -m unittest discover -s tests -p 'test_hybrid_settlement_coverage.py'
+          python -m unittest discover -s tests -p 'test_uat_issue_settlement_requirements.py'
+          python -m unittest discover -s tests -p 'test_daily_settlement_publication.py' -v
+
+      - name: Validate settlement registry identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from collections import defaultdict
+          from pathlib import Path
+
+          path = Path('data/statmaker/domestic_live_july_registry.json')
+          root = json.loads(path.read_text(encoding='utf-8-sig'))
+          rows = [
+              row for row in root.get('leagues', [])
+              if isinstance(row, dict) and row.get('enabledForStats') is not False
+          ]
+          grouped = defaultdict(list)
+          for row in rows:
+              provider = row.get('api_football_league_id') or row.get('apiFootballLeagueId')
+              season = str(
+                  row.get('targetApiSeason')
+                  or row.get('historyApiSeason')
+                  or row.get('season')
+                  or ''
+              ).strip()
+              if provider is None:
+                  continue
+              grouped[(int(provider), season)].append(row)
+
+          ambiguous = []
+          for (provider, season), candidates in grouped.items():
+              if len(candidates) <= 1:
+                  continue
+              active = [
+                  row for row in candidates
+                  if str(row.get('lifecycle') or '').strip().lower() == 'active'
+              ]
+              if len(active) == 1:
+                  continue
+              ambiguous.append({
+                  'providerLeagueId': provider,
+                  'season': season,
+                  'leagueCodes': [str(row.get('leagueCode') or '') for row in candidates],
+                  'activeLeagueCodes': [str(row.get('leagueCode') or '') for row in active],
+              })
+
+          if ambiguous:
+              raise SystemExit(
+                  'SETTLEMENT_REGISTRY_IDENTITY_AMBIGUOUS ' + json.dumps(ambiguous[:20], ensure_ascii=False)
+              )
+          print('SETTLEMENT_REGISTRY_IDENTITY_OK', f'groups={len(grouped)}')
+          PY
+
+      - name: Refresh completed fixtures and canonical fixture validity
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_DAILY_RESERVE: "1500"
+          INPUT_MAX_REQUESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_requests || '80' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          total="${INPUT_MAX_REQUESTS:-80}"
+          if ! [[ "$total" =~ ^[0-9]+$ ]] || (( total < 2 )); then total=80; fi
+
+          validity=4
+          if (( total <= validity + 2 )); then validity=$((total - 2)); fi
+          if (( validity < 0 )); then validity=0; fi
+
+          # UAT canonical ledger is owned exclusively by the small UAT publisher, never by this
+          # 15-minute settlement run. Prevent stale settlement work from overwriting UAT picks.
+          # Rebuild production recommendation history, then repair fixture identity.
+          # Rebuild recommendation history first, then repair stale historical team/fixture identity
+          # from the already-published explicit-final feed. Both steps are repository-only.
+          # PROD Value-First recommendations are owned by the independent canonical PROD publisher.
+          # Never rebuild or reconcile the PROD canonical ledger from this settlement job.
+
+          gap_cap=$((total - validity - 2))
+          # A 30-day retrospective Performance window can create a one-time exact-fixture backlog.
+          # Allow a bounded catch-up burst while preserving room for live settlement + validity.
+          # Once caught up, the reconciler exits early and uses only the requests it actually needs.
+          if (( gap_cap > 60 )); then gap_cap=60; fi
+          if (( gap_cap < 0 )); then gap_cap=0; fi
+          gap_log="$(mktemp)"
+          python scripts/reconcile_canonical_settlement_gaps.py --max-requests "$gap_cap" | tee "$gap_log"
+          gap_used="$(sed -n 's/.* requests=\([0-9][0-9]*\).*/\1/p' "$gap_log" | tail -n 1)"
+          rm -f "$gap_log"
+          if ! [[ "${gap_used:-}" =~ ^[0-9]+$ ]]; then gap_used=0; fi
+          if (( gap_used > gap_cap )); then gap_used=$gap_cap; fi
+
+          settlement=$((total - validity - gap_used))
+          if (( settlement < 2 )); then settlement=2; fi
+          python scripts/refresh_live_settlements.py --max-requests "$settlement"
+
+          if (( validity > 0 )); then
+            python scripts/refresh_fixture_validity_priority.py --max-requests "$validity"
+          fi
+          python scripts/apply_fixture_disposition_overrides.py
+
+          # Re-materialization may restore an old historical row from an immutable pre-match bundle;
+          # immediately re-apply the same unique-final identity reconciliation before publication.
+          # PROD Value-First recommendations are owned by the independent canonical PROD publisher.
+          # Never rebuild or reconcile the PROD canonical ledger from this settlement job.
+
+      - name: Publish latency-critical settlement artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git restore --source=HEAD --worktree --staged data/statmaker/update_manifest.json
+
+          git add \
+            data/statmaker/live_settlements.json \
+            data/api_football/live_settlement_cache.json \
+            data/statmaker/fixture_validity.json
+
+          if git diff --cached --quiet; then
+            echo "No new completed fixtures, settlement statistics, canonical ledger rows or fixture dispositions."
+            exit 0
+          fi
+
+          git commit -m "Refresh live settlement and fixture validity"
+
+          python .github/scripts/publish_generated_paths.py \
+            --path-prefix data/statmaker/live_settlements.json \
+            --path-prefix data/api_football/live_settlement_cache.json \
+            --path-prefix data/statmaker/fixture_validity.json
+
+  publish-daily:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[budget-policy-only]') }}
+    name: Publish settled Daily and Performance
+    needs: publish
+    # Completion includes the app-facing PROD pointer. Do not rely on a second
+    # workflow_run event after a keeper-dispatched publisher.
+    uses: ./.github/workflows/shots-uat.yml
+    with:
+      results_only: true

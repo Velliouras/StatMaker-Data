@@ -1,0 +1,471 @@
+name: Odds Integrity Production Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      cycle_size:
+        description: "Number of Domestic leagues to refresh in this cycle"
+        required: true
+        default: "24"
+        type: string
+permissions:
+  contents: write
+
+# All workflows that can rewrite domestic_odds.json share this non-cancelling lock.
+# This prevents an odds refresh from racing the context/lineup/squad writers.
+concurrency:
+  # Serialize every workflow that writes canonical StatMaker main data.
+  # One running writer at a time prevents manifest/data rebase collisions.
+  group: statmaker-canonical-main-writer
+  queue: max
+  cancel-in-progress: false
+
+env:
+  STATMAKER_API_BUDGET_ENFORCE: "true"
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  STATMAKER_API_BUDGET_PROFILE: background
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
+
+jobs:
+  validate-and-refresh:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[budget-policy-only]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Push/schedule runs can wait behind the canonical writer lock. Always
+          # start from the latest main instead of the stale trigger SHA so the
+          # generated large JSON artifacts do not hit avoidable rebase conflicts.
+          ref: main
+          fetch-depth: 1
+
+      - name: Verify shared API budget guard before provider work
+        run: |
+          python -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False), 'Shared provider budget guard is missing'"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run odds integrity regressions
+        run: |
+          python -m py_compile \
+            scripts/statmaker_domestic_scope.py \
+            scripts/odds_market_integrity.py \
+            scripts/refresh_domestic_odds_integrity.py \
+            scripts/refresh_domestic_odds_schedule_priority.py \
+            scripts/betting_v2/quote_receipt_capture.py \
+            scripts/betting_v2/index_quote_receipts.py \
+            scripts/betting_v2/freeze_prematch_shadow.py \
+            scripts/betting_v2/precompute_real_betting_v2.py \
+            scripts/betting_v2/verify_forward_fixture_ids.py \
+            scripts/betting_v2/future_fixture_crosswalk.py \
+            scripts/rehydrate_domestic_betting_from_archive.py \
+            scripts/domestic_odds_expansion.py \
+            scripts/update_domestic_odds_api_io_push_aware.py \
+            scripts/rebuild_domestic_corners_from_archive.py \
+            scripts/clean_domestic_corner_scopes.py \
+            scripts/enrich_domestic_odds_team_logos.py \
+            scripts/update_uefa_qualifier_odds_integrity.py \
+            scripts/annotate_domestic_odds_movement.py \
+            scripts/build_domestic_proposal_readiness.py \
+            scripts/build_statmaker_update_manifest.py \
+            scripts/enrich_domestic_match_context.py \
+            scripts/reattach_domestic_match_context.py \
+            scripts/refresh_domestic_lineups.py \
+            scripts/refresh_domestic_squads.py
+          python -m unittest \
+            tests/test_statmaker_domestic_scope.py \
+            tests/test_odds_market_integrity.py \
+            tests/test_refresh_domestic_odds_integrity.py \
+            tests/test_betting_v2_quote_receipt_capture.py \
+            tests/test_betting_v2_index_quote_receipts.py \
+            tests/test_betting_v2_freeze_prematch_shadow.py \
+            tests/test_betting_v2_precompute_real.py \
+            tests/test_betting_v2_verify_forward_fixture_ids.py \
+            tests/test_betting_v2_future_fixture_crosswalk.py \
+            tests/test_domestic_schedule_only_validation.py \
+            tests/test_domestic_betting_identity.py \
+            tests/test_canonical_identity_universe.py \
+            tests/test_domestic_provider_league_guard.py \
+            tests/test_domestic_global_event_fallback.py \
+            tests/test_rehydrate_domestic_betting_from_archive.py \
+            tests/test_arg_provider_aliases.py \
+            tests/test_domestic_market_expansion.py \
+            tests/test_domestic_proposal_readiness.py \
+            tests/test_statmaker_update_manifest.py
+
+      - name: Repair cached Domestic identity before provider work
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: python scripts/domestic_betting_identity.py --write
+
+      - name: Validate current Domestic feed without writing
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: python scripts/odds_market_integrity.py odds/odds_api_io/domestic_odds.json
+
+      - name: Snapshot current Domestic odds
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: cp odds/odds_api_io/domestic_odds.json "$RUNNER_TEMP/domestic_odds_before.json"
+
+      - name: Refresh imminent schedule and rotating Domestic exact odds
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        env:
+          ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
+          ODDS_API_IO_BOOKMAKERS: "Unibet"
+          # Client-side raw response receipts are research evidence, never live STRONG.
+          STATMAKER_V2_CAPTURE_ODDS_RECEIPTS: "1"
+          ODDS_API_IO_DOMESTIC_RATE_LIMIT_RESERVE: "45"
+          ODDS_API_IO_RATE_LIMIT_WAIT_MAX_SECONDS: "420"
+          ODDS_API_IO_RATE_LIMIT_WAIT_BUFFER_SECONDS: "2"
+          STATMAKER_DOMESTIC_SCHEDULE_HORIZON_DAYS: "7"
+          STATMAKER_DOMESTIC_EXACT_ODDS_HORIZON_DAYS: "7"
+          INPUT_CYCLE_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.cycle_size || '24' }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            target_codes="$(head -n 1 .github/domestic-odds-refresh-request | tr -d '[:space:]')"
+            if [ -z "$target_codes" ]; then
+              echo "Domestic odds refresh request is missing target league codes." >&2
+              exit 1
+            fi
+            export STATMAKER_DOMESTIC_EXACT_TARGET_CODES="$target_codes"
+            IFS=',' read -r -a target_array <<< "$target_codes"
+            cycle_size="${#target_array[@]}"
+          else
+            cycle_size="${INPUT_CYCLE_SIZE:-24}"
+          fi
+          python scripts/refresh_domestic_odds_schedule_priority.py --cycle-size "$cycle_size"
+
+      - name: Preserve unexpired Domestic matches omitted by rotation
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          from pathlib import Path
+
+          before_path = Path(os.environ["RUNNER_TEMP"]) / "domestic_odds_before.json"
+          feed_path = Path("odds/odds_api_io/domestic_odds.json")
+          before = json.loads(before_path.read_text(encoding="utf-8"))
+          feed = json.loads(feed_path.read_text(encoding="utf-8"))
+          today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+
+          def match_key(match):
+              match_id = str(match.get("id") or match.get("matchId") or "").strip()
+              if match_id:
+                  return ("id", match_id)
+              return (
+                  "fixture",
+                  str(match.get("canonicalHomeTeam") or match.get("homeTeam") or "").strip().casefold(),
+                  str(match.get("canonicalAwayTeam") or match.get("awayTeam") or "").strip().casefold(),
+                  str(match.get("date") or match.get("kickoff") or "")[:10],
+              )
+
+          old_by_code = {
+              str(league.get("leagueCode") or ""): league
+              for league in before.get("leagues", []) or []
+          }
+          fresh_by_code = {
+              str(league.get("leagueCode") or ""): league
+              for league in feed.get("leagues", []) or []
+          }
+          restored = 0
+          for code, old_league in old_by_code.items():
+              new_league = fresh_by_code.get(code)
+              if new_league is None:
+                  feed.setdefault("leagues", []).append(old_league)
+                  restored += len(old_league.get("matches", []) or [])
+                  continue
+              fresh_matches = list(new_league.get("matches", []) or [])
+              seen = {match_key(match) for match in fresh_matches}
+              for old_match in old_league.get("matches", []) or []:
+                  date = str(old_match.get("date") or old_match.get("kickoff") or "")[:10]
+                  if date and date < today:
+                      continue
+                  key = match_key(old_match)
+                  if key not in seen:
+                      fresh_matches.append(old_match)
+                      seen.add(key)
+                      restored += 1
+              new_league["matches"] = fresh_matches
+
+          feed.setdefault("debug", {})["unexpiredMatchesRestoredAfterRotatingRefresh"] = restored
+          feed_path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Preserved {restored} unexpired Domestic matches.")
+          PY
+
+      - name: Enforce verified full-time Domestic corner scope
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        # Canonical corner identity is rebuilt only from exact raw provider payloads.
+        # This runs after restored rotating fixtures so stale 1H/2H/specialty rows
+        # cannot re-enter MATCH_CORNERS or TEAM_CORNERS through preservation.
+        run: python scripts/clean_domestic_corner_scopes.py
+
+      - name: Enrich Domestic team logos
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/enrich_domestic_odds_team_logos.py
+
+      - name: Sanitize Domestic betting feed
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: |
+          python scripts/odds_market_integrity.py \
+            odds/odds_api_io/domestic_odds.json \
+            --write \
+            --report-dir reports
+
+      - name: Validate primary provider contracts
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: python -m unittest discover -s tests -p test_primary_odds.py -v
+
+      - name: Prefer paid API-Football prices and retain free Unibet alternatives
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python scripts/refresh_primary_odds.py \
+            --feeds odds/odds_api_io/domestic_odds.json \
+            --previous "$RUNNER_TEMP/domestic_odds_before.json" \
+            --archive odds/odds_api_io/domestic_provider_markets.json \
+            --max-requests 96
+          python scripts/odds_market_integrity.py odds/odds_api_io/domestic_odds.json --write --report-dir reports
+
+      - name: Annotate Domestic odds movement
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: |
+          python scripts/annotate_domestic_odds_movement.py \
+            "$RUNNER_TEMP/domestic_odds_before.json" \
+            odds/odds_api_io/domestic_odds.json
+
+      - name: Restore cached Domestic match context
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        # Zero provider calls. A rotating odds rebuild may replace match objects, so restore
+        # cached injuries/availability, confirmed formations and current-squad continuity.
+        run: |
+          python scripts/reattach_domestic_match_context.py
+          python scripts/refresh_domestic_lineups.py --attach-only
+          python scripts/refresh_domestic_squads.py --attach-only
+
+      - name: Build market-specific Domestic proposal readiness
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: python scripts/build_domestic_proposal_readiness.py
+
+      - name: Validate canonical identities before Domestic publication
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        # Offline and read-only: never publish a forged/stale 'matched' flag.
+        run: python scripts/domestic_betting_identity.py --check-only
+
+      - name: Build Domestic update manifest
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: |
+          python scripts/build_statmaker_update_manifest.py \
+            --profile main \
+            --branch main \
+            --output data/statmaker/update_manifest.json
+
+      - name: Summarize observed V2 quote evidence (offline, shadow-only)
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        # Does not call Odds-API.io, nor read any API key.
+        # A research-report failure must not block the canonical feed.
+        continue-on-error: true
+        run: python scripts/betting_v2/index_quote_receipts.py --repository-root .
+
+      - name: Freeze current pre-match V2 research forecasts
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        # Strictly from existing completed xG/Elo stats and provider schedule.
+        # No provider calls, no App-Ready writes and no betting certification.
+        # Persist a compressed immutable as-of snapshot only if eligible games exist.
+        continue-on-error: true
+        run: python scripts/betting_v2/freeze_prematch_shadow.py --repository-root . --horizon-days 2 --archive
+
+      - name: Verify independent fixture IDs for frozen V2 research snapshots
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        continue-on-error: true
+        run: python scripts/betting_v2/verify_forward_fixture_ids.py --repository-root .
+
+      - name: Publish read-only Betting V2 Android UAT preview
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        continue-on-error: true
+        run: python scripts/betting_v2/publish_forward_shadow_preview.py --repository-root .
+
+      - name: Attach cached bookmaker market evidence to V2 research preview
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        continue-on-error: true
+        run: python scripts/betting_v2/attach_shadow_market_evidence.py --repository-root .
+
+      - name: Precompute real Betting V2 UAT proposals from latest odds
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        continue-on-error: true
+        run: python scripts/betting_v2/precompute_real_betting_v2.py --repository-root .
+
+      - name: Commit Domestic feed
+        if: ${{ !contains(github.event.head_commit.message, '[uefa-only-recovery]') }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add \
+            odds/odds_api_io/domestic_odds.json \
+            odds/odds_api_io/domestic_provider_markets.json \
+            data/statmaker/domestic_live_july_state.json \
+            data/statmaker/domestic_proposal_readiness.json \
+            data/statmaker/domestic_match_context_cache.json \
+            data/statmaker/update_manifest.json \
+            reports/domestic_odds_debug.json \
+            reports/domestic_live_july_odds_refresh.json \
+            reports/domestic_corner_archive_rebuild.json \
+            reports/domestic_corner_scope_cleanup.json \
+            reports/domestic_expanded_market_rebuild.json \
+            reports/domestic_team_logo_enrichment.json \
+            reports/domestic_odds_integrity.json \
+            reports/domestic_proposal_readiness.json \
+            reports/domestic_lineup_watch.json \
+            reports/domestic_squad_context.json
+          git add data/api_football/odds_refresh_state.json reports/primary_odds_refresh.json
+          # Record only raw responses actually observed in this same provider cycle.
+          # No subsequent API call and no app-facing odds schema mutation.
+          if [ -d reports/betting_v2/quote_receipts ]; then
+            git add -A reports/betting_v2/quote_receipts
+          fi
+          if [ -f reports/betting_v2/quote_receipt_index.json ]; then
+            git add reports/betting_v2/quote_receipt_index.json
+          fi
+          if [ -f reports/betting_v2/pilot_forward_shadow_diagnostics.json ]; then
+            git add reports/betting_v2/pilot_forward_shadow_diagnostics.json
+          fi
+          if [ -f reports/betting_v2/pilot_forward_shadow_preview.json ]; then
+            git add reports/betting_v2/pilot_forward_shadow_preview.json
+          fi
+          if [ -f reports/betting_v2/betting_v2_precompute.json ]; then
+            git add reports/betting_v2/betting_v2_precompute.json
+          fi
+          if [ -d reports/betting_v2/precompute_history ]; then
+            git add -A reports/betting_v2/precompute_history
+          fi
+          if [ -f reports/betting_v2/pilot_forward_identity_crosswalk.json ]; then
+            git add reports/betting_v2/pilot_forward_identity_crosswalk.json
+          fi
+          if [ -d reports/betting_v2/forward_snapshots ]; then
+            git add -A reports/betting_v2/forward_snapshots
+          fi
+          if git diff --cached --quiet; then
+            echo "No Domestic odds/readiness changes."
+          else
+            git commit -m "Sanitize Domestic exact odds and proposal readiness"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Save shared scripts before UEFA checkout
+        run: |
+          cp scripts/odds_market_integrity.py "$RUNNER_TEMP/odds_market_integrity.py"
+          cp scripts/odds_api_io_market_audit.py "$RUNNER_TEMP/odds_api_io_market_audit.py"
+          cp scripts/build_statmaker_update_manifest.py "$RUNNER_TEMP/build_statmaker_update_manifest.py"
+
+      - name: Preserve verified primary-provider runtime and UEFA fixture context
+        run: |
+          cp scripts/refresh_primary_odds.py "$RUNNER_TEMP/refresh_primary_odds.py"
+          cp scripts/domestic_betting_identity.py "$RUNNER_TEMP/domestic_betting_identity.py"
+          cp scripts/canonical_team_identity.py "$RUNNER_TEMP/canonical_team_identity.py"
+          cp .github/domestic-odds-refresh-request "$RUNNER_TEMP/odds-refresh-request"
+          cp -R scripts/api_budget_runtime "$RUNNER_TEMP/api_budget_runtime"
+          mkdir -p "$RUNNER_TEMP/primary-context/data/api_football/league_tables"
+          cp config/api_football_refresh_policy.json "$RUNNER_TEMP/primary-context/policy.json"
+          cp data/api_football/league_tables/*_fixtures.json "$RUNNER_TEMP/primary-context/data/api_football/league_tables/"
+
+      - name: Switch to live UEFA feed branch
+        run: |
+          git fetch origin build/uefa-qualifier-feed-20260720
+          git checkout -B build/uefa-qualifier-feed-20260720 origin/build/uefa-qualifier-feed-20260720
+
+      - name: Snapshot UEFA prices before refreshing
+        run: |
+          mkdir -p "$RUNNER_TEMP/uefa_odds_before"
+          cp odds/odds_api_io/*_odds.json "$RUNNER_TEMP/uefa_odds_before/"
+
+      - name: Refresh CL EL and Conference exact odds
+        env:
+          ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
+          ODDS_API_IO_BOOKMAKERS: "Unibet"
+        run: |
+          PYTHONPATH="${GITHUB_WORKSPACE}/scripts/api_budget_runtime:$RUNNER_TEMP:scripts" python - <<'PY'
+          import update_uefa_qualifier_odds_build as target
+          from odds_market_integrity import install_parser_guard
+
+          # UEFA may use the last bounded requests, preserving five hourly calls.
+          target.base.odds.RATE_LIMIT_STOP_BELOW = 5
+          from pathlib import Path
+          import os
+          request = Path(os.environ['RUNNER_TEMP']) / 'odds-refresh-request'
+          selected = next((line.split('=', 1)[1].strip() for line in request.read_text().splitlines() if line.startswith('UEFA=')), '')
+          if selected and os.getenv('GITHUB_EVENT_NAME') == 'push':
+              codes = set(selected.split(','))
+              if not codes.issubset({'CL', 'EL', 'UECL'}):
+                  raise ValueError('Unknown UEFA competition target')
+              original = target.load_competitions
+              target.load_competitions = lambda: [row for row in original() if row.get('leagueCode') in codes]
+          install_parser_guard(target.base.odds)
+          raise SystemExit(target.main())
+          PY
+
+      - name: Prefer API-Football prices in UEFA feeds
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          export PYTHONPATH="$RUNNER_TEMP/api_budget_runtime:$RUNNER_TEMP:scripts"
+          export STATMAKER_API_BUDGET_POLICY="$RUNNER_TEMP/primary-context/policy.json"
+          python "$RUNNER_TEMP/refresh_primary_odds.py" \
+            --feeds odds/odds_api_io/champions_league_odds.json odds/odds_api_io/europa_league_odds.json odds/odds_api_io/conference_league_odds.json \
+            --fixture-root "$RUNNER_TEMP/primary-context" \
+            --policy "$RUNNER_TEMP/primary-context/policy.json" \
+            --previous-dir "$RUNNER_TEMP/uefa_odds_before" \
+            --state data/api_football/uefa_odds_refresh_state.json \
+            --report reports/uefa_primary_odds_refresh.json \
+            --max-requests 24
+
+      - name: Sanitize UEFA betting feeds
+        run: |
+          python "$RUNNER_TEMP/odds_market_integrity.py" \
+            odds/odds_api_io/champions_league_odds.json \
+            odds/odds_api_io/europa_league_odds.json \
+            odds/odds_api_io/conference_league_odds.json \
+            --write \
+            --report-dir reports
+
+      - name: Build UEFA update manifest
+        run: |
+          python "$RUNNER_TEMP/build_statmaker_update_manifest.py" \
+            --profile uefa \
+            --branch build/uefa-qualifier-feed-20260720 \
+            --output data/statmaker/uefa_update_manifest.json
+
+      - name: Commit UEFA feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add \
+            odds/odds_api_io/champions_league_odds.json \
+            odds/odds_api_io/europa_league_odds.json \
+            odds/odds_api_io/conference_league_odds.json \
+            data/statmaker/uefa_update_manifest.json \
+            reports/champions_league_odds_debug.json \
+            reports/europa_league_odds_debug.json \
+            reports/conference_league_odds_debug.json \
+            reports/uefa_qualifier_build_refresh.json \
+            reports/champions_league_odds_integrity.json \
+            reports/europa_league_odds_integrity.json \
+            reports/conference_league_odds_integrity.json
+          git add data/api_football/uefa_odds_refresh_state.json reports/uefa_primary_odds_refresh.json
+          if git diff --cached --quiet; then
+            echo "No UEFA odds changes."
+          else
+            git commit -m "Sanitize UEFA exact odds integrity"
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:build/uefa-qualifier-feed-20260720; then break; fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+              sleep "$((attempt * 3))"
+            done
+          fi

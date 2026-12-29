@@ -1,0 +1,37 @@
+name: App-Ready Stats Scope Reconciliation Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/verify_app_ready_stats_reconciliation.py'
+      - 'scripts/reconcile_app_ready_stats_scope.py'
+      - 'scripts/validate_app_ready_archived_stats.py'
+      - 'scripts/build_app_ready_from_device.py'
+      - 'tests/test_validate_app_ready_archived_stats.py'
+      - 'tests/test_reconcile_app_ready_stats_scope.py'
+      - '.github/workflows/app-ready-stats-scope-reconcile-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate reconciliation and rollback
+        run: python -m unittest discover -s tests -p 'test_reconcile_app_ready_stats_scope.py' -v
+      - name: Validate the current or archived Ligue 1 canonical source
+        run: |
+          python scripts/reconcile_app_ready_stats_scope.py \
+            not-built-yet.db data/statmaker/domestic_enriched/index.json \
+            --repo-root . --league-code F1 --app-season 2025-2026 --validate-source-only
+
+      - name: Validate retired history against exact canonical fixture keys
+        run: python -m unittest discover -s tests -p 'test_validate_app_ready_archived_stats.py' -v
+
+      - name: Audit the real published database without retaining Actions artifacts
+        run: python scripts/verify_app_ready_stats_reconciliation.py --repo-root . --full-scope

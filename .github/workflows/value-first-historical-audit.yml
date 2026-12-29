@@ -1,0 +1,41 @@
+name: Value-First Read-Only Historical Audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/value_first_retrospective_audit.py'
+      - 'scripts/backtest_elo_betting_ab.py'
+      - 'tests/test_backtest_market_grade.py'
+      - 'tests/test_value_first_retrospective_audit.py'
+      - '.github/workflows/value-first-historical-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statmaker-value-first-readonly-audit
+  cancel-in-progress: true
+
+jobs:
+  retrospective-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout immutable archive history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate audit and settlement math
+        run: |
+          python -m py_compile scripts/value_first_retrospective_audit.py
+          python -m unittest discover -s tests -p 'test_value_first_retrospective_audit.py' -v
+          python -m unittest discover -s tests -p 'test_backtest_market_grade.py' -v
+      - name: Retrospective A/B replay on historical pre-match snapshots
+        run: |
+          python scripts/value_first_retrospective_audit.py --days 30 --snapshot-local-hour 11
+      # Persistent Actions artifact uploads are disabled by repository policy.
