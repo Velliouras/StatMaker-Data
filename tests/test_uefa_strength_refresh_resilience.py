@@ -102,6 +102,12 @@ class StrengthRefreshResilienceTest(unittest.TestCase):
         self.assertEqual(previous,self.path.read_bytes())
 
     def published(self, bad_hash=False):
+        # This retained-bundle fixture exercises the legacy transport; production
+        # now requires an explicit storage policy even for deferred refreshes.
+        policy=json.loads((Path(__file__).resolve().parents[1]/'config/app_ready_storage_policy.json').read_text())
+        policy['mode']='legacy'
+        (self.root/'config').mkdir(exist_ok=True)
+        (self.root/'config/app_ready_storage_policy.json').write_text(json.dumps(policy))
         config=self.root/'config.json';config.write_text('{"competitions":[]}')
         db=self.root/'retained.db'
         with sqlite3.connect(db) as connection:connection.execute('CREATE TABLE verified (value INTEGER)')
