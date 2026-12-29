@@ -1,0 +1,88 @@
+name: Recovery Connectivity Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recovery-connectivity-check.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check API-Football authentication and quota
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          key = os.environ.get('API_FOOTBALL_KEY', '').strip()
+          if not key:
+              sys.exit('API_KEY_MISSING')
+          request = Request('https://v3.football.api-sports.io/status', headers={'x-apisports-key': key})
+          try:
+              with urlopen(request, timeout=20) as response:
+                  data = json.load(response)
+          except HTTPError as error:
+              sys.exit('API_STATUS_HTTP_' + str(error.code))
+          errors = data.get('errors')
+          if errors:
+              fields = sorted(errors) if isinstance(errors, dict) else ['provider_error']
+              sys.exit('API_STATUS_ERROR_FIELDS_' + ','.join(fields))
+          quota = data.get('response', {}).get('requests', {})
+          if not isinstance(quota.get('current'), int) or not isinstance(quota.get('limit_day'), int):
+              sys.exit('API_STATUS_INVALID_QUOTA')
+          print('API_STATUS_OK used=' + str(quota['current']) + ' limit=' + str(quota['limit_day']))
+          PY
+      - name: Check private producer source read access
+        if: always()
+        env:
+          PRIVATE_TOKEN: ${{ secrets.STATMAKER_PRIVATE_READ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          token = os.environ.get('PRIVATE_TOKEN', '').strip()
+          if not token:
+              sys.exit('PRIVATE_READ_TOKEN_MISSING')
+          request = Request('https://api.github.com/repos/Velliouras/StatMaker/commits/b4630638077b1c3dd83d94c66c03e2a70f45efd1', headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'})
+          try:
+              with urlopen(request, timeout=20) as response:
+                  data = json.load(response)
+          except HTTPError as error:
+              sys.exit('PRIVATE_SOURCE_HTTP_' + str(error.code))
+          if not data.get('sha'):
+              sys.exit('PRIVATE_SOURCE_INVALID_RESPONSE')
+          print('PRIVATE_SOURCE_READ_OK')
+          PY
+      - name: Check shared quota ledger read and write access
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GITHUB_REPOSITORY']
+          url = 'https://api.github.com/repos/' + repo + '/contents/data/statmaker/monitoring/api_football_budget_state.json'
+          headers = {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'}
+          for attempt in range(3):
+              try:
+                  with urlopen(Request(url + '?ref=api-football-budget', headers=headers), timeout=20) as response:
+                      data = json.load(response)
+                  body = json.dumps({'message': 'Verify preserved shared quota ledger access [skip ci]', 'branch': 'api-football-budget', 'sha': data['sha'], 'content': data['content']}).encode()
+                  with urlopen(Request(url, data=body, headers={**headers, 'Content-Type': 'application/json'}, method='PUT'), timeout=20) as response:
+                      json.load(response)
+                  print('LEDGER_READ_WRITE_OK')
+                  break
+              except HTTPError as error:
+                  if error.code == 409 and attempt < 2:
+                      continue
+                  sys.exit('LEDGER_HTTP_' + str(error.code))
+          PY
