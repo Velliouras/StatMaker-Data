@@ -194,6 +194,9 @@ seed_root = Path(sys.argv[2])
 seed_commit = sys.argv[3]
 
 manifest = json.loads((seed_root / "update_manifest.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(workspace))
+from scripts.app_ready_release_storage import effective_manifest, download_verified, load_policy
+manifest = effective_manifest(manifest)
 artifacts = manifest.get("artifacts", [])
 betting = next((x for x in artifacts if x.get("id") == "app_ready_betting_bundle"), None)
 if not betting:
@@ -204,12 +207,15 @@ if not bundle_rel:
     raise SystemExit("Seed betting artifact path is empty")
 
 bundle_path = seed_root / "betting_bundle.zip"
-with bundle_path.open("wb") as handle:
-    handle.write(
-        subprocess.check_output(
-            ["git", "-C", str(workspace), "show", f"{seed_commit}:{bundle_rel}"]
+if manifest.get('storageTransport') == 'github-releases-v1':
+    download_verified(betting['url'], bundle_path, betting, load_policy(workspace))
+else:
+    with bundle_path.open("wb") as handle:
+        handle.write(
+            subprocess.check_output(
+                ["git", "-C", str(workspace), "show", f"{seed_commit}:{bundle_rel}"]
+            )
         )
-    )
 
 extract_root = seed_root / "bundle"
 with zipfile.ZipFile(bundle_path) as archive:

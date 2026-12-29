@@ -17,6 +17,7 @@ from scripts import app_ready_release_storage as storage
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT/'config/app_ready_storage_policy.json').read_text())
+POLICY['mode'] = 'legacy'  # Each scenario chooses its transport independently of the deployed mode.
 RAW = 'https://raw.githubusercontent.com/Velliouras/StatMaker-Data/main/'
 DOWNLOAD = 'https://github.com/Velliouras/StatMaker-Data/releases/download/'
 
@@ -52,6 +53,109 @@ class Api:
 
 
 class ReleaseStorageTest(unittest.TestCase):
+    def activate_fixture(self, race=False, corrupt=False, missing_legacy=False, expected=None, already_active=False):
+        class CutoverApi:
+            token='test-only'
+            def __init__(self):
+                self.document=manifest(b'production')
+                self.policy=copy.deepcopy(POLICY)
+                if already_active:
+                    self.document.update(releaseStorage={'mode':'active'},releaseManifest=manifest(b'production',True))
+                    self.policy['mode']='releases'
+                self.release={'id':6,'tag_name':'statmaker-data','draft':True,'prerelease':True,'body':'old',
+                              'html_url':'https://github.com/Velliouras/StatMaker-Data/releases/tag/statmaker-data'}
+                self.writes=[];self.events=[];self.head='head0';self.pending={};self.raced=False
+                self.files=[{'type':'file','path':a['path'],'name':Path(a['path']).name} for a in self.document['artifacts']]
+                self.files += [{'type':'file','path':a['path'],'name':Path(a['path']).name} for a in manifest(b'previous')['artifacts']]
+                if missing_legacy:self.files=[]
+            def pages(self,path):
+                return [{'name':Path(a['path']).name,'url':'https://api.github.com/repos/Velliouras/StatMaker-Data/releases/assets/'+str(i)} for i,a in enumerate(self.document['artifacts'])]
+            def json(self,method,path,body=None):
+                if method=='GET':
+                    if '/git/ref/heads/' in path:return {'object':{'sha':self.head}}
+                    if '/git/commits/' in path:return {'tree':{'sha':'base-tree-'+self.head}}
+                    if '/contents/data/statmaker/app_ready?' in path:return self.files
+                    value=self.policy if '/contents/config/' in path else self.document
+                    return {'content':base64.b64encode(json.dumps(value).encode()).decode(),'sha':'file-sha'}
+                self.writes.append((method,path,copy.deepcopy(body)));self.events.append(method+' '+path)
+                if method=='PATCH' and '/releases/' in path:
+                    self.release.update(body);return self.release
+                if method=='POST' and path.endswith('/git/trees'):
+                    self.pending=body;return {'sha':'new-tree'}
+                if method=='POST' and path.endswith('/git/commits'):return {'sha':'new-commit'}
+                if method=='PATCH' and '/git/refs/' in path:
+                    if race and not self.raced:
+                        self.raced=True;self.head='head1'
+                        raise HTTPError(path,422,'concurrent push',{},None)
+                    for entry in self.pending['tree']:
+                        if entry['path'].endswith('update_manifest.json'):self.document=json.loads(entry['content'])
+                        else:self.policy=json.loads(entry['content'])
+                    self.head=body['sha'];return {'object':{'sha':self.head}}
+                raise AssertionError((method,path))
+        api=CutoverApi();self.last_cutover_api=api
+        def candidate(api,release,policy,document,root):
+            return {**manifest(b'production',True),'storageTransport':'github-releases-v1'}
+        def download(*args):
+            api.events.append('download')
+            if corrupt:raise ValueError('SHA mismatch')
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'config').mkdir();(root/'docs').mkdir()
+            (root/'config/app_ready_storage_policy.json').write_text(json.dumps(POLICY))
+            (root/'docs/storage-production-validation.md').write_text('Internal storage validation record.')
+            with patch.object(storage,'release_for_tag',return_value=api.release),patch.object(storage,'to_release_manifest',side_effect=candidate),patch.object(storage,'download_verified',side_effect=download),redirect_stdout(io.StringIO()):
+                storage.activate_production(root,api,expected or manifest(b'production')['contentVersion'])
+        return api
+
+    def test_cutover_commits_policy_and_manifest_together_after_verified_public_downloads(self):
+        api=self.activate_fixture()
+        tree=[w[2] for w in api.writes if w[1].endswith('/git/trees')][0]
+        self.assertEqual({'config/app_ready_storage_policy.json',str(storage.MANIFEST)}, {r['path'] for r in tree['tree']})
+        self.assertEqual('base-tree-head0',tree['base_tree'])
+        self.assertEqual('releases',api.policy['mode'])
+        self.assertEqual('active',api.document['releaseStorage']['mode'])
+        self.assertEqual(4,len(api.document['releaseStorage']['legacyPaths']))
+        self.assertEqual(manifest(b'production')['artifacts'],api.document['artifacts'])
+        git_index=next(i for i,v in enumerate(api.events) if '/git/trees' in v)
+        self.assertEqual(4,api.events[:git_index].count('download'))
+        self.assertTrue(all(not r['path'].endswith('.zip') for r in tree['tree']))
+
+    def test_cutover_retries_a_canonical_push_without_overwriting_its_tree(self):
+        api=self.activate_fixture(race=True)
+        trees=[w[2] for w in api.writes if w[1].endswith('/git/trees')]
+        self.assertEqual(['base-tree-head0','base-tree-head1'],[t['base_tree'] for t in trees])
+        self.assertEqual('active',api.document['releaseStorage']['mode'])
+
+    def test_corrupt_release_download_cannot_switch_any_production_pointer(self):
+        with self.assertRaisesRegex(ValueError,'SHA mismatch'):self.activate_fixture(corrupt=True)
+        self.assertFalse(any('/git/' in w[1] for w in self.last_cutover_api.writes))
+        self.assertEqual('legacy',self.last_cutover_api.policy['mode'])
+
+    def test_missing_legacy_urls_prevent_cutover(self):
+        with self.assertRaisesRegex(ValueError,'Frozen legacy bundles'):self.activate_fixture(missing_legacy=True)
+        self.assertFalse(any('/git/' in w[1] for w in self.last_cutover_api.writes))
+
+    def test_outdated_cutover_request_cannot_publish_or_replace_a_release(self):
+        with self.assertRaisesRegex(ValueError,'changed before cutover'):self.activate_fixture(expected='old')
+        self.assertEqual([],self.last_cutover_api.writes)
+
+    def test_repeated_cutover_verifies_active_data_without_creating_new_commits(self):
+        api=self.activate_fixture(already_active=True)
+        self.assertEqual([],api.writes)
+        self.assertEqual(2,api.events.count('download'))
+
+    def test_readonly_consumers_select_and_hydrate_only_current_requested_bundle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'config').mkdir();(root/storage.MANIFEST).parent.mkdir(parents=True)
+            (root/'config/app_ready_storage_policy.json').write_text(json.dumps(POLICY))
+            current=manifest(b'current',True);doc=manifest();doc.update(releaseStorage={'mode':'active'},releaseManifest=current)
+            original=json.dumps(doc);(root/storage.MANIFEST).write_text(original)
+            with patch.object(storage,'download_verified') as download:
+                result=storage.read_effective_manifest(root,{'app_ready_stats_bundle'})
+            self.assertEqual(current,result)
+            self.assertEqual(1,download.call_count)
+            self.assertEqual(current['artifacts'][0]['url'],download.call_args.args[0])
+            self.assertEqual(original,(root/storage.MANIFEST).read_text())
+
     def run_preview(self, current, local=None, newer_during_publish=None):
         class PreviewApi:
             token='test-only'

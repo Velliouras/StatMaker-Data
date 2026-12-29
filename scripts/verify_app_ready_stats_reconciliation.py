@@ -14,11 +14,12 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.reconcile_app_ready_stats_scope import db_season, reconcile
 from scripts.validate_app_ready_archived_stats import normalize_code, validated_archived_scope_counts
+from scripts.app_ready_release_storage import read_effective_manifest
 
 
 def verify(root: Path, league_code='F1', app_season='2025-2026', full_scope=False) -> None:
     root = root.resolve()
-    manifest = json.loads((root / 'data/statmaker/app_ready/update_manifest.json').read_text())
+    manifest = read_effective_manifest(root, hydrate_ids={'app_ready_stats_bundle'})
     records = [row for row in manifest['artifacts'] if row['id'] == 'app_ready_stats_bundle']
     if len(records) != 1:
         raise ValueError('Expected exactly one published stats bundle')

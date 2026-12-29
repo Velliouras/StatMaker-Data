@@ -150,17 +150,18 @@ def download_verified(url, target, item, policy, token=None):
 
 def release_for_tag(api, policy, tag, create_draft=False, notes=""):
     path = f"/repos/{policy['repository']}/releases"
+    release_name = 'StatMaker data assets - UAT' if tag == policy['previewReleaseTag'] else 'StatMaker data assets'
     try:
         result = api.json("GET", path + "/tags/" + quote(tag, safe=""))
     except HTTPError as error:
         if error.code != 404:
             raise
         result = next((r for r in api.pages(path) if r["tag_name"] == tag), None)
-        if result is None and tag == policy['previewReleaseTag']:
+        if result is None:
             # Recover only our uniquely identified UAT draft when an edit
             # exposes an untagged-* placeholder until publication.
             drafts = [r for r in api.pages(path)
-                      if r.get('draft') and r.get('name') == 'StatMaker data assets - UAT'
+                      if r.get('draft') and r.get('name') == release_name
                       and 'Internal storage validation record.' in (r.get('body') or '')]
             if len(drafts) > 1:
                 raise ValueError('Ambiguous UAT storage drafts; refusing another release')
@@ -168,7 +169,7 @@ def release_for_tag(api, policy, tag, create_draft=False, notes=""):
         if result is None:
             if not create_draft:
                 raise error
-            result = api.json("POST", path, {"tag_name": tag, "target_commitish": "main", "name": "StatMaker data storage UAT",
+            result = api.json("POST", path, {"tag_name": tag, "target_commitish": "main", "name": release_name,
                               "body": notes, "draft": True, "prerelease": True, "make_latest": "false"})
     if result.get("immutable"):
         raise ValueError("Rolling data release must allow verified asset retention")
@@ -238,6 +239,98 @@ def to_release_manifest(api, release, policy, document, root):
 def context_path(root):
     key = hashlib.sha256(str(Path(root).resolve()).encode()).hexdigest()[:16]
     return Path(os.getenv("RUNNER_TEMP", tempfile.gettempdir())) / ("statmaker-release-storage-" + key + ".json")
+
+
+def read_effective_manifest(root, hydrate_ids=()):
+    """Read current metadata without flattening or modifying its Git manifest."""
+    root = Path(root).resolve()
+    document = json.loads((root / MANIFEST).read_text())
+    result = copy.deepcopy(effective_manifest(document))
+    if (document.get('releaseStorage') or {}).get('mode') == 'active':
+        policy = load_policy(root)
+        validate_manifest(result, policy)
+        for item in result['artifacts']:
+            if item['id'] in hydrate_ids and not verify_file(root / item['path'], item):
+                download_verified(item['url'], root / item['path'], item, policy)
+    return result
+
+
+def activate_production(root, api, expected_version):
+    """Publish verified assets, then atomically switch policy and manifest."""
+    root = Path(root).resolve()
+    policy = load_policy(root)
+    base = f"/repos/{policy['repository']}"
+    def content(path, ref='main'):
+        row = api.json('GET', base + '/contents/' + str(path) + '?ref=' + ref)
+        return json.loads(base64.b64decode(row['content']))
+    original = content(MANIFEST)
+    if (original.get('releaseStorage') or {}).get('mode') == 'active':
+        current_policy = content('config/app_ready_storage_policy.json')
+        if current_policy['mode'] != 'releases':
+            raise ValueError('Production manifest and storage policy disagree')
+        for item in validate_manifest(effective_manifest(original), policy)['artifacts']:
+            with tempfile.TemporaryDirectory() as temp:
+                download_verified(item['url'], Path(temp) / Path(item['path']).name, item, policy)
+        print(json.dumps({'status':'already-active','contentVersion':effective_manifest(original)['contentVersion']}))
+        return
+    if not expected_version or original['contentVersion'] != expected_version:
+        raise ValueError('Production generation changed before cutover; review the current generation')
+    legacy = {k:v for k,v in original.items() if k not in {'releaseManifest','releasePreviousManifest','releaseStorage'}}
+    validate_manifest(legacy, policy)
+    notes = (root / 'docs/storage-production-validation.md').read_text()
+    release = release_for_tag(api, policy, policy['releaseTag'], create_draft=True, notes=notes)
+    fields = {'tag_name':policy['releaseTag'],'target_commitish':'main','name':'StatMaker data assets',
+              'body':notes,'draft':bool(release.get('draft')),'prerelease':True,'make_latest':'false'}
+    if any(release.get(k) != fields[k] for k in ['tag_name','body','name','prerelease']):
+        release = api.json('PATCH',base + '/releases/' + str(release['id']),fields)
+    candidate = to_release_manifest(api, release, policy, legacy, root)
+    for item in candidate['artifacts']:
+        asset = next(a for a in api.pages(base + '/releases/' + str(release['id']) + '/assets') if a['name']==Path(item['path']).name)
+        with tempfile.TemporaryDirectory() as temp:
+            download_verified(asset['url'],Path(temp)/asset['name'],item,policy,api.token)
+    if release.get('draft'):
+        release = api.json('PATCH',base + '/releases/' + str(release['id']),{**fields,'draft':False})
+    if release.get('immutable'):
+        raise ValueError('Production storage release must support bounded asset retention')
+    for item in candidate['artifacts']:
+        with tempfile.TemporaryDirectory() as temp:
+            download_verified(item['url'],Path(temp)/Path(item['path']).name,item,policy)
+    for attempt in range(4):
+        head = api.json('GET',base + '/git/ref/heads/main')['object']['sha']
+        commit = api.json('GET',base + '/git/commits/' + head)
+        outer = content(MANIFEST,head)
+        current_policy = content('config/app_ready_storage_policy.json',head)
+        if (outer.get('releaseStorage') or {}).get('mode') == 'active':
+            if current_policy['mode'] != 'releases':
+                raise ValueError('Concurrent cutover left inconsistent policy')
+            return
+        if outer['contentVersion'] != expected_version:
+            raise ValueError('Newer production generation exists; refusing stale cutover')
+        if current_policy['mode'] != 'legacy':
+            raise ValueError('Unexpected production storage policy during cutover')
+        files = api.json('GET',base + '/contents/' + str(MANIFEST.parent) + '?ref=' + head)
+        pinned = [r['path'] for r in files if r.get('type')=='file' and BUNDLE.fullmatch(r['name'])]
+        if not {a['path'] for a in legacy['artifacts']}.issubset(pinned):
+            raise ValueError('Frozen legacy bundles must remain available')
+        outer['releasePreviousManifest'] = legacy
+        outer['releaseManifest'] = candidate
+        outer['releaseStorage'] = {'schemaVersion':1,'mode':'active','tag':policy['releaseTag'],'legacyPaths':pinned}
+        current_policy['mode'] = 'releases'
+        entries = [{'path':str(path),'mode':'100644','type':'blob','content':json.dumps(value,ensure_ascii=False,indent=2)+'\n'}
+                   for path,value in [(MANIFEST,outer),('config/app_ready_storage_policy.json',current_policy)]]
+        tree = api.json('POST',base + '/git/trees',{'base_tree':commit['tree']['sha'],'tree':entries})
+        new = api.json('POST',base + '/git/commits',{'message':'Activate verified App-Ready Release storage [skip ci]',
+                       'tree':tree['sha'],'parents':[head]})
+        try:
+            api.json('PATCH',base + '/git/refs/heads/main',{'sha':new['sha'],'force':False})
+            print(json.dumps({'status':'active','commit':new['sha'],'releaseUrl':release['html_url'],
+                              'anonymousDownloadVerified':True,'legacyBundlesPreserved':len(pinned),
+                              'contentVersion':candidate['contentVersion']}))
+            return
+        except HTTPError as error:
+            if error.code not in {409,422} or attempt == 3:
+                raise
+    raise RuntimeError('Cutover could not publish after bounded concurrent-update retries')
 
 
 def semantic_manifest(document):
@@ -424,10 +517,12 @@ def prune_assets(api, policy, document, now=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["prepare", "finalize", "preview", "prune"])
+    parser.add_argument("command", choices=["prepare", "finalize", "preview", "prune", "activate"])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--publish-reviewed-preview", action="store_true")
     parser.add_argument("--fresh", action="store_true", help="Discard a saved workspace context after git reset")
+    parser.add_argument('--activate-reviewed-production', action='store_true')
+    parser.add_argument('--expected-legacy-version')
     args = parser.parse_args()
     if args.command == "prepare":
         print("RELEASE_STORAGE_PREPARED", prepare_workspace(args.root, fresh=args.fresh))
@@ -435,6 +530,10 @@ def main():
         print("RELEASE_STORAGE_FINALIZED", finalize_workspace(args.root))
     elif args.command == "preview":
         preview(args.root, GithubStorageApi(), args.publish_reviewed_preview)
+    elif args.command == 'activate':
+        if not args.activate_reviewed_production:
+            parser.error('Production cutover requires explicit reviewed activation')
+        activate_production(args.root, GithubStorageApi(), args.expected_legacy_version)
     else:
         policy = load_policy(args.root)
         api = GithubStorageApi()
