@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[storage-policy-only]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -41,6 +41,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/domestic-simulation-refresh.yml
+            /.github/scripts/check_repository_storage.py
             /scripts/
             /tests/test_domestic_simulation_refresh.py
             /config/
@@ -60,7 +61,7 @@ jobs:
         run: |
           git config user.name 'statmaker-data-bot'
           git config user.email 'statmaker-data-bot@users.noreply.github.com'
-          python -u -m scripts.refresh_domestic_simulations
+          GH_TOKEN="${{ github.token }}" python -u -m scripts.refresh_domestic_simulations
       - name: Recover missing Elo seasons from verified cached inputs
         if: steps.refresh.outputs.elo_recovery_required == 'true'
         env:

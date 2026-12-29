@@ -215,6 +215,7 @@ jobs:
             python scripts/prune_app_ready_unreferenced_bundles.py \
               --previous-manifest "$publish_dir/previous_manifest.json"
             git add -A data/statmaker/app_ready
+            GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
 
             if git diff --cached --quiet; then
               echo "APP_READY_SIMULATION_HOT_PUBLISH_ALREADY_PRESENT"

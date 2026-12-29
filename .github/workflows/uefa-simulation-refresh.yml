@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[season-precision-only]') || contains(github.event.head_commit.message, '[match-precision-only]'))) }}
+    if: ${{ ((github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[season-precision-only]') || contains(github.event.head_commit.message, '[match-precision-only]')))) && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[storage-policy-only]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -44,6 +44,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/scripts/publish_generated_paths.py
+            /.github/scripts/check_repository_storage.py
             /.github/workflows/uefa-simulation-refresh.yml
             /scripts/*
             /tests/*
@@ -86,6 +87,7 @@ jobs:
               echo "UEFA simulations already current"
               exit 0
             fi
+            GH_TOKEN="${{ github.token }}" python .github/scripts/check_repository_storage.py --staged
             git commit -m "Record verified UEFA simulation refresh outcome [skip ci]"
             # Rebase only this generated commit over unrelated live/result updates.
             # Retrying publication must not rerun the 50,000 simulations.
