@@ -6,11 +6,23 @@ on:
     paths: ['.github/workflows/recovery-connectivity-check.yml']
 permissions:
   contents: write
+env:
+  STATMAKER_API_BUDGET_ENFORCE: 'true'
+  STATMAKER_API_BUDGET_TOKEN: ${{ github.token }}
+  STATMAKER_API_BUDGET_POLICY: ${{ github.workspace }}/config/api_football_refresh_policy.json
+  PYTHONPATH: ${{ github.workspace }}/scripts/api_budget_runtime:${{ github.workspace }}:${{ github.workspace }}/scripts
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/api_budget_runtime/
+            config/
+      - name: Verify startup guard
+        run: python3 -c "import urllib.request; assert getattr(urllib.request.urlopen, '_statmaker_budget', False)"
       - name: Check API-Football authentication and quota
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -19,7 +31,9 @@ jobs:
           import json, os, sys
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError
-          key = os.environ.get('API_FOOTBALL_KEY', '').strip()
+          raw_key = os.environ.get('API_FOOTBALL_KEY', '')
+          key = raw_key.strip()
+          print('API_KEY_FORMAT_OK' if raw_key == key else 'API_KEY_SURROUNDING_WHITESPACE_FOUND')
           if not key:
               sys.exit('API_KEY_MISSING')
           request = Request('https://v3.football.api-sports.io/status', headers={'x-apisports-key': key})
@@ -85,4 +99,28 @@ jobs:
                   if error.code == 409 and attempt < 2:
                       continue
                   sys.exit('LEDGER_HTTP_' + str(error.code))
+          PY
+      - name: Probe actual budget runtime with no fixture fetch
+        if: always()
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          STATMAKER_API_BUDGET_PROFILE: rolling
+        run: |
+          python3 - <<'PY'
+          import os, sys, urllib.request
+          from urllib.error import HTTPError
+          from api_football_budget import Runtime, BudgetStop
+          os.environ['API_FOOTBALL_KEY'] = os.environ.get('API_FOOTBALL_KEY', '').strip()
+          runtime = Runtime(urllib.request.urlopen)
+          try:
+              runtime.take(urllib.request.Request('https://v3.football.api-sports.io/fixtures?date=2026-12-29'))
+              runtime.consumed = 0
+              runtime.finish()
+              print('ACTUAL_BUDGET_RUNTIME_OK')
+          except BudgetStop as error:
+              sys.exit('ACTUAL_BUDGET_STOP_' + error.reason)
+          except HTTPError as error:
+              sys.exit('ACTUAL_BUDGET_HTTP_' + str(error.code))
+          except Exception as error:
+              sys.exit('ACTUAL_BUDGET_ERROR_' + type(error).__name__ + ': ' + str(error))
           PY
