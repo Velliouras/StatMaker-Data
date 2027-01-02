@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2027-01-02T14:12:39+00:00",
+  "generatedAtUTC": "2027-01-02T14:31:34+00:00",
   "leagueCode": "SC0",
   "country": "Scotland",
   "competition": "Premiership",
@@ -5401,44 +5401,46 @@
       "away_team_id": 1386,
       "home_logo": "https://media.api-sports.io/football/teams/253.png",
       "away_logo": "https://media.api-sports.io/football/teams/1386.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 2,
-      "away_goals": 1,
+      "away_goals": 2,
       "venue": "Dens Park",
       "league_code": "SC0",
       "normalized_stats": {
         "HxG": 0.9,
-        "HPassesAccurate": 140.0,
+        "HPassesAccurate": 151.0,
         "HShotsInsideBox": 8.0,
         "HBlockedShots": 3.0,
         "HST": 3.0,
-        "HSaves": 3.0,
-        "HPasses": 235.0,
+        "HSaves": 4.0,
+        "HPasses": 257.0,
         "HS": 12.0,
         "HC": 4.0,
         "HShotsOutsideBox": 4.0,
-        "HF": 7.0,
+        "HF": 9.0,
         "HY": 0.0,
         "HR": 0.0,
         "HShotsOffTarget": 6.0,
-        "HPossession": 39.0,
-        "AxG": 0.62,
-        "APassesAccurate": 270.0,
-        "AShotsInsideBox": 4.0,
-        "ABlockedShots": 2.0,
-        "AST": 4.0,
+        "HPossession": 38.0,
+        "AxG": 0.96,
+        "APassesAccurate": 322.0,
+        "AShotsInsideBox": 7.0,
+        "ABlockedShots": 4.0,
+        "AST": 6.0,
         "ASaves": 1.0,
-        "APasses": 355.0,
-        "AS": 10.0,
-        "AC": 4.0,
-        "AShotsOutsideBox": 6.0,
+        "APasses": 426.0,
+        "AS": 16.0,
+        "AC": 6.0,
+        "AShotsOutsideBox": 9.0,
         "AF": 15.0,
         "AY": 3.0,
         "AR": 0.0,
-        "AShotsOffTarget": 4.0,
-        "APossession": 61.0
+        "AShotsOffTarget": 6.0,
+        "APossession": 62.0,
+        "HOffsides": 0.0,
+        "AOffsides": 1.0
       },
-      "elapsed": 83,
+      "elapsed": 90,
       "extra_time": null,
       "card_events": [
         {
@@ -5496,14 +5498,24 @@
           "ownGoal": false,
           "penalty": false,
           "playerId": 161920
+        },
+        {
+          "fixtureId": "1556754",
+          "team": "Dundee Utd",
+          "player": "Emmanuel Agyei",
+          "minute": 90,
+          "extraMinute": 2,
+          "ownGoal": false,
+          "penalty": false,
+          "playerId": 434275
         }
       ],
       "goal_events_score": [
         2,
-        1
+        2
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2027-01-02T14:12:39+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2027-01-02T14:31:34+00:00",
       "live_goal_tracking": true
     },
     {
@@ -6915,7 +6927,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/scotland/premiership/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2027-01-02T00:00:59+00:00",
-  "resultsCheckedAtUTC": "2027-01-02T14:12:39+00:00",
+  "resultsCheckedAtUTC": "2027-01-02T14:31:34+00:00",
   "standingsCheckedAtUTC": "2027-01-02T14:12:39+00:00",
   "standings": [
     {
@@ -6962,13 +6974,13 @@
     },
     {
       "rank": 4,
-      "played": 20,
+      "played": 21,
       "wins": 8,
-      "draws": 5,
+      "draws": 6,
       "losses": 7,
-      "goalsFor": 28,
-      "goalsAgainst": 32,
-      "points": 29,
+      "goalsFor": 30,
+      "goalsAgainst": 34,
+      "points": 30,
       "team": "Dundee Utd",
       "teamId": 1386,
       "teamLogo": "https://media.api-sports.io/football/teams/1386.png",
@@ -6990,13 +7002,13 @@
     },
     {
       "rank": 6,
-      "played": 21,
+      "played": 22,
       "wins": 7,
-      "draws": 2,
+      "draws": 3,
       "losses": 12,
-      "goalsFor": 25,
-      "goalsAgainst": 40,
-      "points": 23,
+      "goalsFor": 27,
+      "goalsAgainst": 42,
+      "points": 24,
       "team": "Dundee",
       "teamId": 253,
       "teamLogo": "https://media.api-sports.io/football/teams/253.png",
@@ -7260,10 +7272,13 @@
     }
   ],
   "officialSingleStandingsGroup": true,
-  "standingsSource": "official",
+  "standingsSource": "official_plus_verified_finals",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2027-01-02T13:11:33+00:00",
-    "appliedFixtureIds": []
-  }
+    "status": "reconciled",
+    "checkedAtUTC": "2027-01-02T14:31:34+00:00",
+    "appliedFixtureIds": [
+      1556754
+    ]
+  },
+  "standingsReconciledAtUTC": "2027-01-02T14:31:34+00:00"
 }
