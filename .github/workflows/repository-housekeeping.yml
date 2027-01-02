@@ -1,0 +1,109 @@
+name: Production Data Space Cleanup
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repository-housekeeping.yml'
+      - 'scripts/compact_generated_history.py'
+      - '.github/triggers/production-space-cleanup'
+  schedule:
+    - cron: '7 2 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: statmaker-production-space-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            .github/
+            scripts/
+            tests/
+            config/
+      - name: Verify preservation and concurrent-writer safety without provider calls
+        run: |
+          python -m unittest tests.test_generated_history_cleanup tests.test_generated_publication tests.test_repository_storage_health tests.test_app_ready_release_storage -q
+          python .github/scripts/check_no_artifacts.py
+      - name: Remove merged temporary storage branches and the empty migration release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,subprocess
+          from scripts.github_storage_api import GithubStorageApi
+          from urllib.error import HTTPError
+          api=GithubStorageApi(); repo=os.environ['GITHUB_REPOSITORY']
+          for branch in ['uat/storage-growth-20270102','uat/storage-releases-20261229']:
+              try: ref=api.json('GET',f'/repos/{repo}/git/ref/heads/{branch}')
+              except HTTPError as e:
+                  if e.code==404:continue
+                  raise
+              oid=ref['object']['sha']
+              comparison=api.json('GET',f'/repos/{repo}/compare/{oid}...main')
+              if comparison['status'] not in ['ahead','identical']:
+                  raise ValueError('Temporary branch has unmerged work; deletion stopped: '+branch)
+              subprocess.run(['git','push',f'--force-with-lease=refs/heads/{branch}:{oid}',
+                              'origin',':refs/heads/'+branch],check=True)
+              print('REMOVED_MERGED_TEMPORARY_BRANCH',branch,flush=True)
+          try: release=api.json('GET',f'/repos/{repo}/releases/tags/statmaker-data-uat')
+          except HTTPError as e:
+              if e.code!=404:raise
+          else:
+              assets=api.pages(f'/repos/{repo}/releases/{release["id"]}/assets')
+              if not assets:
+                  api.json('DELETE',f'/repos/{repo}/releases/{release["id"]}')
+                  print('REMOVED_EMPTY_MIGRATION_RELEASE',release['id'],flush=True)
+                  tag=api.json('GET',f'/repos/{repo}/git/ref/tags/statmaker-data-uat')
+                  subprocess.run(['git','push',f'--force-with-lease=refs/tags/statmaker-data-uat:{tag["object"]["sha"]}',
+                                  'origin',':refs/tags/statmaker-data-uat'],check=True)
+          PY
+      - name: Remove unused release assets with active and previous downloads protected
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/app_ready_release_storage.py prune
+      - name: Compact redundant quota history while preserving every reservation
+        run: |
+          git config user.name 'statmaker-data-bot'
+          git config user.email 'statmaker-data-bot@users.noreply.github.com'
+          python scripts/compact_generated_history.py --branch api-football-budget --apply
+      - name: Remove superseded generated snapshots while keeping the exact current production tree
+        run: python scripts/compact_generated_history.py --branch main --apply
+      - name: Verify current app transport, release integrity metadata and remaining references
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64,json,os
+          from scripts.github_storage_api import GithubStorageApi
+          from scripts.app_ready_release_storage import effective_manifest,validate_manifest
+          api=GithubStorageApi();repo=os.environ['GITHUB_REPOSITORY']
+          def read(path):
+              row=api.json('GET',f'/repos/{repo}/contents/{path}?ref=main')
+              return json.loads(base64.b64decode(row['content']))
+          policy=read('config/app_ready_storage_policy.json')
+          manifest=validate_manifest(effective_manifest(read('data/statmaker/app_ready/update_manifest.json')),policy)
+          release=api.json('GET',f'/repos/{repo}/releases/tags/statmaker-data')
+          assets=api.pages(f'/repos/{repo}/releases/{release["id"]}/assets')
+          by_url={a['browser_download_url']:a for a in assets}
+          for item in manifest['artifacts']:
+              asset=by_url[item['url']]
+              assert asset['state']=='uploaded' and asset['size']==item['bytes']
+              assert asset.get('digest')=='sha256:'+item['sha256']
+          refs=api.json('GET',f'/repos/{repo}/git/refs/heads')
+          assert not any(r['ref'] in ['refs/heads/uat/storage-growth-20270102','refs/heads/uat/storage-releases-20261229'] for r in refs)
+          print('PRODUCTION_DATA_INTEGRITY_OK',manifest['contentVersion'], 'refs='+str(len(refs)),flush=True)
+          metadata=api.json('GET',f'/repos/{repo}')
+          print('GITHUB_REPORTED_SIZE_KIB',metadata['size'],'(server garbage collection and size reporting may lag)',flush=True)
+          for workflow in ['actions-storage-policy.yml','repository-storage-health.yml']:
+              api.json('POST',f'/repos/{repo}/actions/workflows/{workflow}/dispatches',{'ref':'main'})
+          PY

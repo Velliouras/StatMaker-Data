@@ -73,6 +73,22 @@ class GeneratedPublicationTest(unittest.TestCase):
         self.assertEqual("newer-result-5", self.remote_file("foreign.json"))
         self.assertEqual("new-scorers", self.remote_file("owned.json"))
 
+    def test_running_shallow_publisher_survives_generated_history_cleanup(self):
+        from scripts.compact_generated_history import project_main
+        (self.author/'data').mkdir()
+        self.commit(self.author, 'data/results.json', 'old snapshot', 'Old data snapshot')
+        self.command(self.author, 'push', '-q', 'origin', 'main')
+        self.command(self.worker, 'fetch', '--depth=1', 'origin', 'main')
+        self.command(self.worker, 'reset', '--hard', 'origin/main')
+        self.commit(self.worker, 'owned.json', 'new-scorers', 'Own generated publication')
+        self.commit(self.author, 'data/results.json', 'current snapshot', 'Current data snapshot')
+        before=self.command(self.author, 'rev-parse', 'HEAD').stdout.strip()
+        projected=project_main(self.author,before)
+        self.command(self.author, 'push', '--force', 'origin', projected['after']+':main')
+        publisher.publish(prefixes=('owned.json',), pause=lambda _:None)
+        self.assertEqual('new-scorers',self.remote_file('owned.json'))
+        self.assertEqual('current snapshot',self.remote_file('data/results.json'))
+
     def test_transient_push_rejection_is_retried_without_regenerating_outputs(self):
         hook = self.remote / "hooks/pre-receive"
         hook.write_text('#!/bin/sh\nif [ ! -e "retry-marker" ]; then touch "retry-marker"; exit 1; fi\nexit 0\n')
