@@ -1,7 +1,7 @@
 {
   "contract": "statmaker-league-tables-v1",
   "schemaVersion": 1,
-  "generatedAtUTC": "2027-01-02T16:32:01+00:00",
+  "generatedAtUTC": "2027-01-02T16:53:04+00:00",
   "leagueCode": "SC1",
   "country": "Scotland",
   "competition": "Championship",
@@ -3328,14 +3328,14 @@
       "away_team_id": 1388,
       "home_logo": "https://media.api-sports.io/football/teams/903.png",
       "away_logo": "https://media.api-sports.io/football/teams/1388.png",
-      "status": "2H",
+      "status": "FT",
       "home_goals": 2,
       "away_goals": 1,
       "venue": "Tulloch Caledonian Stadium",
       "league_code": "SC1",
       "normalized_stats": {},
-      "elapsed": 75,
-      "extra_time": null,
+      "elapsed": 90,
+      "extra_time": 5,
       "goal_events": [
         {
           "fixtureId": "1556926",
@@ -3372,8 +3372,8 @@
         2,
         1
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2027-01-02T16:32:01+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2027-01-02T16:53:04+00:00",
       "live_goal_tracking": true,
       "card_events": [
         {
@@ -3397,6 +3397,14 @@
           "player": "R. Duncan",
           "playerId": 291984,
           "minute": 73,
+          "extraMinute": 0,
+          "kind": "yellow"
+        },
+        {
+          "team": "Dunfermline",
+          "player": "R. Fraser",
+          "playerId": 327533,
+          "minute": 81,
           "extraMinute": 0,
           "kind": "yellow"
         }
@@ -3450,14 +3458,14 @@
       "away_team_id": 4249,
       "home_logo": "https://media.api-sports.io/football/teams/1385.png",
       "away_logo": "https://media.api-sports.io/football/teams/4249.png",
-      "status": "2H",
-      "home_goals": 3,
+      "status": "FT",
+      "home_goals": 4,
       "away_goals": 0,
       "venue": null,
       "league_code": "SC1",
       "normalized_stats": {},
-      "elapsed": 74,
-      "extra_time": null,
+      "elapsed": 90,
+      "extra_time": 2,
       "goal_events": [
         {
           "fixtureId": "1556929",
@@ -3488,14 +3496,24 @@
           "ownGoal": false,
           "penalty": false,
           "playerId": 97998
+        },
+        {
+          "fixtureId": "1556929",
+          "team": "Raith Rovers",
+          "player": "G. Oakley",
+          "minute": 87,
+          "extraMinute": 0,
+          "ownGoal": false,
+          "penalty": false,
+          "playerId": 44990
         }
       ],
       "goal_events_score": [
-        3,
+        4,
         0
       ],
-      "goal_events_status": "2H",
-      "goal_events_checked_at": "2027-01-02T16:32:01+00:00",
+      "goal_events_status": "FT",
+      "goal_events_checked_at": "2027-01-02T16:53:04+00:00",
       "live_goal_tracking": true,
       "card_events": [
         {
@@ -3536,12 +3554,12 @@
       "away_logo": "https://media.api-sports.io/football/teams/901.png",
       "status": "2H",
       "home_goals": 1,
-      "away_goals": 1,
+      "away_goals": 2,
       "venue": "Ochilview Park",
       "league_code": "SC1",
       "normalized_stats": {},
-      "elapsed": 72,
-      "extra_time": null,
+      "elapsed": 90,
+      "extra_time": 2,
       "goal_events": [
         {
           "fixtureId": "1556930",
@@ -3562,14 +3580,24 @@
           "ownGoal": false,
           "penalty": false,
           "playerId": 141007
+        },
+        {
+          "fixtureId": "1556930",
+          "team": "Partick",
+          "player": "A. Samuel",
+          "minute": 76,
+          "extraMinute": 0,
+          "ownGoal": false,
+          "penalty": false,
+          "playerId": 20280
         }
       ],
       "goal_events_score": [
         1,
-        1
+        2
       ],
       "goal_events_status": "2H",
-      "goal_events_checked_at": "2027-01-02T16:32:01+00:00",
+      "goal_events_checked_at": "2027-01-02T16:53:04+00:00",
       "live_goal_tracking": true,
       "card_events": [
         {
@@ -3585,6 +3613,14 @@
           "player": "O. Smyth",
           "playerId": 128098,
           "minute": 43,
+          "extraMinute": 0,
+          "kind": "yellow"
+        },
+        {
+          "team": "Stenhousemuir",
+          "player": "G. Buchanan",
+          "playerId": 45178,
+          "minute": 71,
           "extraMinute": 0,
           "kind": "yellow"
         }
@@ -5037,7 +5073,7 @@
   ],
   "sourceCache": "data/api_football/fixture_stats/scotland/championship/2026/fixture_stats.json",
   "seasonReconciledAtUTC": "2027-01-02T00:00:59+00:00",
-  "resultsCheckedAtUTC": "2027-01-02T16:32:01+00:00",
+  "resultsCheckedAtUTC": "2027-01-02T16:53:04+00:00",
   "standingsCheckedAtUTC": "2027-01-02T16:12:56+00:00",
   "standings": [
     {
@@ -5328,8 +5364,9 @@
   "officialSingleStandingsGroup": true,
   "standingsSource": "official",
   "standingsReconciliation": {
-    "status": "official",
-    "checkedAtUTC": "2027-01-02T13:11:33+00:00",
-    "appliedFixtureIds": []
+    "status": "awaiting_official",
+    "checkedAtUTC": "2027-01-02T16:53:04+00:00",
+    "appliedFixtureIds": [],
+    "reason": "new_tie_requires_official_sporting_order"
   }
 }
