@@ -14,7 +14,7 @@ permissions:
   actions: write
 concurrency:
   group: statmaker-production-space-cleanup
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   cleanup:
     runs-on: ubuntu-latest

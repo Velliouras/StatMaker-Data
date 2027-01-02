@@ -60,7 +60,12 @@ def project_main(root, head):
     last_tree = None
     cache = {}
     count = 0
-    history = value(root, 'rev-list', '--first-parent', '--reverse', head).splitlines()
+    original_count = int(value(root, 'rev-list', '--first-parent', '--count', head))
+    # Let Git select source-changing commits in C. Walking every generated
+    # commit with subprocesses is unnecessary on a frequently updated feed.
+    history = value(root, 'rev-list', '--first-parent', '--reverse', head, '--', '.',
+                    ':(top,exclude)data', ':(top,exclude)reports', ':(top,exclude)odds').splitlines()
+    print('HISTORY_PROJECTION sourceCandidates='+str(len(history))+' originalCommits='+str(original_count),flush=True)
     for original in history:
         projected = source_tree(root, original, cache)
         if projected == last_tree:
@@ -78,11 +83,12 @@ def project_main(root, head):
         after = commit(root, full_tree, source_head, CHECKPOINT)
     if value(root, 'rev-parse', after+'^{tree}') != full_tree:
         raise ValueError('Current production data/source tree differs; refusing publication')
-    old_objects = set(line.split()[0] for line in value(root, 'rev-list', '--objects', head, '^'+after).splitlines())
-    metadata = set(line.split()[0] for line in value(root, 'rev-list', '--objects', '--filter=blob:none', head, '^'+after).splitlines())
-    return dict(before=head, after=after, tree=full_tree, originalCommits=len(history),
-                preservedSourceCommits=count, compactedCommits=len(history)-count,
-                supersededBlobs=len(old_objects-metadata), currentTreeIdentical=True)
+    # Do not enumerate excluded blobs with `rev-list --objects`: a partial
+    # clone may fetch their contents just to count obsolete objects. The tree
+    # and commit checks prove preservation without downloading removed data.
+    return dict(before=head, after=after, tree=full_tree, originalCommits=original_count,
+                preservedSourceCommits=count, compactedCommits=original_count-count,
+                currentTreeIdentical=True)
 
 
 def project_budget(root, head):
