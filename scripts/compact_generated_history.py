@@ -11,11 +11,79 @@ import os
 from pathlib import Path
 import subprocess
 import time
+from urllib.error import HTTPError
 
 GENERATED_ROOTS = {b'data', b'reports', b'odds'}
 BUDGET_PATH = 'data/statmaker/monitoring/api_football_budget_state.json'
 CHECKPOINT = 'Compact obsolete generated snapshots; retain all current data'
 REPOSITORY = 'Velliouras/StatMaker-Data'
+
+
+class MetadataPublisher:
+    """Publish existing trees and commit headers, then compare-and-swap refs.
+
+    GitHub updateRefs checks beforeOid and updates all refs atomically. No
+    provider data blob is downloaded/re-uploaded to move a production snapshot.
+    """
+    def __init__(self, api):
+        self.api=api
+        self.base='/repos/'+REPOSITORY
+        self.repository_id=api.json('GET',self.base)['node_id']
+        self.uploaded={}
+        self.trees=set()
+
+    def upload(self, root, oid, full_tree):
+        if oid in self.uploaded:
+            return self.uploaded[oid]
+        try:
+            existing=self.api.json('GET',self.base+'/git/commits/'+oid)
+        except HTTPError as e:
+            if e.code!=404:
+                raise
+        else:
+            self.uploaded[oid]=existing['sha']
+            return existing['sha']
+        tree_id=value(root,'rev-parse',oid+'^{tree}')
+        if tree_id != full_tree and tree_id not in self.trees:
+            entries=[]
+            for record in git(root,'ls-tree','-z',oid).stdout.split(b'\0'):
+                if not record:continue
+                header,path=record.split(b'\t',1)
+                mode,kind,sha=header.decode().split()
+                entries.append(dict(path=path.decode(),mode=mode,type=kind,sha=sha))
+            created=self.api.json('POST',self.base+'/git/trees',{'tree':entries})
+            if created['sha']!=tree_id:
+                raise ValueError('Uploaded source tree differs from the verified projection')
+            self.trees.add(tree_id)
+        parents=[self.upload(root,p,full_tree) for p in value(root,'show','-s','--format=%P',oid).split()]
+        fields=git(root,'show','-s','--format=%an%x00%ae%x00%aI%x00%cn%x00%ce%x00%cI',oid).stdout.decode().strip().split('\0')
+        message=git(root,'cat-file','commit',oid).stdout.split(b'\n\n',1)[1].decode()
+        created=self.api.json('POST',self.base+'/git/commits',dict(tree=tree_id,parents=parents,message=message,
+            author=dict(name=fields[0],email=fields[1],date=fields[2]),
+            committer=dict(name=fields[3],email=fields[4],date=fields[5])))
+        if created['tree']['sha']!=tree_id:
+            raise ValueError('Uploaded commit does not preserve the verified tree')
+        self.uploaded[oid]=created['sha']
+        return created['sha']
+
+    def publish(self, root, report):
+        after=self.upload(root,report['after'],report['tree'])
+        updates=[dict(name='refs/heads/main',beforeOid=report['before'],afterOid=after,force=True)]
+        tag=self.api.json('GET',self.base+'/git/ref/tags/statmaker-data')['object']['sha']
+        updates.append(dict(name='refs/tags/statmaker-data',beforeOid=tag,afterOid=after,force=True))
+        response=self.api.json('POST','/graphql',dict(
+            query='mutation($input:UpdateRefsInput!){updateRefs(input:$input){clientMutationId}}',
+            variables={'input':dict(repositoryId=self.repository_id,refUpdates=updates)}))
+        if response.get('errors'):
+            current=self.api.json('GET',self.base+'/git/ref/heads/main')['object']['sha']
+            current_tag=self.api.json('GET',self.base+'/git/ref/tags/statmaker-data')['object']['sha']
+            if current!=report['before'] or current_tag!=tag:
+                return False
+            raise RuntimeError('Atomic cleanup rejected: '+json.dumps(response['errors']))
+        if not response.get('data',{}).get('updateRefs'):
+            raise RuntimeError('Atomic cleanup returned no success receipt')
+        report.update(after=after,releaseTagBefore=tag,published=True,publication='atomic-metadata-api')
+        return True
 
 
 def git(root, *args, data=None, env=None, check=True):
@@ -112,7 +180,7 @@ def project_budget(root, head):
     return dict(before=head, after=after, ledgerBlob=before_blob, ledgerUnchanged=True)
 
 
-def compact(root, branch, projector, attempts=8, pause=time.sleep):
+def compact(root, branch, projector, attempts=8, pause=time.sleep, metadata_publisher=None):
     for attempt in range(attempts):
         git(root, 'fetch', '--no-tags', '--filter=blob:none', 'origin',
             '+refs/heads/'+branch+':refs/remotes/origin/'+branch)
@@ -120,6 +188,11 @@ def compact(root, branch, projector, attempts=8, pause=time.sleep):
         report = projector(root, before)
         if report['after'] == before:
             return report
+        if metadata_publisher is not None:
+            if metadata_publisher.publish(root,report):
+                return report
+            pause(min(2+attempt,8))
+            continue
         leases=['--force-with-lease=refs/heads/'+branch+':'+before]
         refs=[report['after']+':refs/heads/'+branch]
         if branch == 'main':
@@ -133,7 +206,8 @@ def compact(root, branch, projector, attempts=8, pause=time.sleep):
         if result.returncode == 0:
             report['published'] = True
             return report
-        if b'stale info' not in result.stderr and b'fetch first' not in result.stderr:
+        race=(b'cannot lock ref' in result.stderr and b'but expected' in result.stderr)
+        if b'stale info' not in result.stderr and b'fetch first' not in result.stderr and not race:
             raise RuntimeError('History cleanup push was rejected: '+result.stderr.decode(errors='replace'))
         pause(min(2+attempt, 8))
     raise RuntimeError('Concurrent writers moved the branch; no cleanup was forced over their changes')
@@ -142,6 +216,7 @@ def compact(root, branch, projector, attempts=8, pause=time.sleep):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--apply', action='store_true')
+    p.add_argument('--metadata-api',action='store_true')
     p.add_argument('--branch', choices=['main','api-football-budget'], default='main')
     args=p.parse_args()
     root=Path.cwd()
@@ -149,7 +224,12 @@ def main():
         raise ValueError('Cleanup is restricted to the approved production Data repository')
     projector=project_main if args.branch=='main' else project_budget
     if args.apply:
-        report=compact(root,args.branch,projector)
+        publisher=None
+        if args.metadata_api:
+            if args.branch!='main':raise ValueError('Metadata publication is for main only')
+            from scripts.github_storage_api import GithubStorageApi
+            publisher=MetadataPublisher(GithubStorageApi())
+        report=compact(root,args.branch,projector,metadata_publisher=publisher)
     else:
         report=projector(root,value(root,'rev-parse','refs/remotes/origin/'+args.branch))
     print('GENERATED_HISTORY_CLEANUP '+json.dumps(report,sort_keys=True),flush=True)

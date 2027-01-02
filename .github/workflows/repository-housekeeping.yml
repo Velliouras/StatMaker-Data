@@ -77,7 +77,10 @@ jobs:
           git config user.email 'statmaker-data-bot@users.noreply.github.com'
           python scripts/compact_generated_history.py --branch api-football-budget --apply
       - name: Remove superseded generated snapshots while keeping the exact current production tree
-        run: python scripts/compact_generated_history.py --branch main --apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}
+        run: python scripts/compact_generated_history.py --branch main --apply --metadata-api
       - name: Verify current app transport, release integrity metadata and remaining references
         env:
           GH_TOKEN: ${{ github.token }}
