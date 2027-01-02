@@ -53,6 +53,13 @@ def uefa_league(code='CL', league_id=2, matchdays=8):
 
 
 class StandingsReconciliationTest(unittest.TestCase):
+    def test_identical_reconciliations_keep_the_entire_document_stable(self):
+        for doc in (document(), uefa_league(), dict(document(), singleStandingsGroup=False)):
+            reconcile(doc, NOW)
+            before = deepcopy(doc)
+            self.assertFalse(reconcile(doc, NOW+timedelta(minutes=5)))
+            self.assertEqual(before, doc)
+
     def test_uefa_shared_ranks_and_away_goal_tiebreak(self):
         for spec in (('CL', 2, 8), ('EL', 3, 8), ('UECL', 848, 6)):
             with self.subTest(league=spec[0]):

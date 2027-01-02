@@ -117,6 +117,27 @@ def uefa_league_phase_projection(doc, now):
 
 
 def reconcile(doc, now):
+    """Keep reconciliation receipts stable until their sporting outcome changes."""
+    def outcome():
+        report = {k: v for k, v in doc.get('standingsReconciliation', {}).items()
+                  if k != 'checkedAtUTC'}
+        return deepcopy((doc.get('standings'), doc.get('singleStandingsGroup'),
+                         doc.get('standingsSource'), report))
+    before = outcome()
+    previous_report = deepcopy(doc.get('standingsReconciliation'))
+    previous_stamp = doc.get('standingsReconciledAtUTC')
+    changed = _reconcile(doc, now)
+    if outcome() == before:
+        if previous_report is not None:
+            doc['standingsReconciliation'] = previous_report
+        if previous_stamp is None:
+            doc.pop('standingsReconciledAtUTC', None)
+        else:
+            doc['standingsReconciledAtUTC'] = previous_stamp
+    return changed
+
+
+def _reconcile(doc, now):
     """Refresh the app-facing table without provider calls or additive state."""
     if 'officialStandings' not in doc and doc.get('standings'):
         # Migration: prior producers published the official provider table only.

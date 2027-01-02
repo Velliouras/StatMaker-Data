@@ -2,13 +2,17 @@ name: Repository Storage Regression
 on:
   workflow_dispatch:
   push:
-    branches: [main, uat, uat/storage-releases-20261229]
+    branches: [main]
     paths:
       - '.github/scripts/check_repository_storage.py'
       - '.github/workflows/repository-storage-validation.yml'
       - 'scripts/*storage*.py'
       - 'tests/test_*storage*.py'
       - 'config/app_ready_storage_policy.json'
+      - 'scripts/refresh_priority_matches.py'
+      - 'scripts/reconcile_priority_standings.py'
+      - 'tests/test_priority_matches_refresh.py'
+      - 'tests/test_priority_standings_reconciliation.py'
   pull_request:
     paths:
       - '.github/scripts/check_repository_storage.py'
@@ -37,4 +41,5 @@ jobs:
       - name: Test storage limits, integrity and alert deduplication without provider calls
         run: |
           python -m unittest discover -s tests -p 'test_repository_storage_*.py' -v
+          python -m unittest tests.test_priority_matches_refresh tests.test_priority_standings_reconciliation tests.test_schedule_match_details tests.test_schedule_live_uat -q
           python .github/scripts/check_no_artifacts.py

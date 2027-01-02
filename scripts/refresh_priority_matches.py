@@ -6,6 +6,7 @@ Only successful provider responses advance freshness. Missing responses preserve
 the last valid season. Quota is allocated by the common Actions startup guard.
 """
 import argparse
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -105,11 +106,13 @@ def refresh_live_goals(doc, provider, tier, now, allowance=12):
             # VAR corrections must remove stale names immediately, even if the event read fails.
             match.pop('goal_events', None)
             match.pop('goal_events_score', None)
+        # A verified zero score needs no provider event read. Retain its
+        # receipt until the score/status changes, including completed 0-0s.
+        if valid and match.get('goal_events_status') == status and (sum(score) == 0 or status in COMPLETED):
+            continue
         if sum(score) == 0:
             match.update(goal_events=[], goal_events_score=score, goal_events_status=status,
                          goal_events_checked_at=now.isoformat())
-            continue
-        if valid and status in COMPLETED and match.get('goal_events_status') == status:
             continue
         if valid and match.get('goal_events_status') == status and not due(match.get('goal_events_checked_at'), 15, now):
             continue
@@ -175,10 +178,11 @@ class Provider:
 def refresh(root, provider, now):
     policy = current_policy(root, read(root/'config/api_football_refresh_policy.json'))
     folder = root/FOLDER
-    docs, specs = {}, policy['leagueIds']
+    docs, originals, specs = {}, {}, policy['leagueIds']
     for league_id, row in specs.items():
         code = row['code']
         old = read(folder/(code+'.json'))
+        originals[code] = deepcopy(old)
         if old.get('season') != row['season']:
             old = {}
         seed = read(root/'data/statmaker/league_tables'/(code+'.json'))
@@ -269,8 +273,12 @@ def refresh(root, provider, now):
         return read(folder/'index.json')
     catalogue = []
     for code, doc in docs.items():
-        doc['generatedAtUTC'] = stamp
-        write(folder/(code+'.json'), doc)
+        # Other leagues' successful work must not rewrite this league merely
+        # to advance a general generation timestamp. Real freshness receipts,
+        # results, metadata and standings remain part of the comparison.
+        if doc != originals[code]:
+            doc['generatedAtUTC'] = stamp
+            write(folder/(code+'.json'), doc)
         catalogue.append({k:doc[k] for k in ('leagueCode','country','competition','season','displaySeason')})
     index = dict(contract=CONTRACT, schemaVersion=1, generatedAtUTC=stamp, leagues=catalogue,
                  apiCalls=provider.calls, providerStops=stopped, errors=errors,

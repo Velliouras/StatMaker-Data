@@ -57,6 +57,32 @@ class PriorityRefreshTest(unittest.TestCase):
         refresh_live_goals(doc,provider,'primary',NOW+timedelta(days=1))
         self.assertEqual(2,provider.calls)
 
+    def test_verified_zero_goals_do_not_rewrite_final_receipts(self):
+        match = merge_matches([], [fixture(goals=(0,0))],39,2026,'E0',{})[0]
+        match['live_goal_tracking'] = True
+        provider = FakeProvider()
+        refresh_live_goals({'fixtures':[match]},provider,'primary',NOW)
+        before = json.loads(json.dumps(match))
+        refresh_live_goals({'fixtures':[match]},provider,'primary',NOW+timedelta(days=1))
+        self.assertEqual(before, match)
+        self.assertEqual(0, provider.calls)
+        match['status'] = 'AET'
+        refresh_live_goals({'fixtures':[match]},provider,'primary',NOW+timedelta(days=1))
+        self.assertEqual('AET', match['goal_events_status'])
+
+    def test_one_leagues_refresh_keeps_untouched_leagues_byte_identical(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); self.setup_root(root)
+            self.run_refresh(root, FakeProvider())
+            path = root/FOLDER/'P1.json'
+            before = path.read_bytes()
+            provider = FakeProvider()
+            self.run_refresh(root, provider, NOW+timedelta(minutes=15))
+            self.assertGreater(provider.calls, 0)
+            self.assertEqual(before, path.read_bytes())
+            updated = json.loads((root/FOLDER/'E0.json').read_text())
+            self.assertEqual((NOW+timedelta(minutes=15)).isoformat(), updated['resultsCheckedAtUTC'])
+
     def test_var_correction_clears_scorers_without_spending_a_request(self):
         match = merge_matches([], [fixture(status='2H',goals=(0,0))],39,2026,'E0',{})[0]
         match.update(goal_events=[{'player':'Removed goal'}],goal_events_score=[1,0])
