@@ -1,0 +1,4870 @@
+{
+  "schema_version": 3,
+  "generated_at": "2027-01-02T10:47:04Z",
+  "data_contract": {
+    "consumer": "StatMaker Android app",
+    "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
+    "rule": "The app reads repository JSON artifacts and must not call API-Football directly.",
+    "empty_state": "If readiness or market validation fails, show only: Δεν βρέθηκαν αγορές",
+    "stats_visibility": "published independently of odds availability",
+    "betting_gate": "exact bookmaker odds plus valid historical support",
+    "score_contract": "full-time and half-time scores copied from API-Football cache"
+  },
+  "source": {
+    "provider": "api-football",
+    "cache_path": "data/api_football/fixture_stats/australia/a-league/2026/fixture_stats.json",
+    "cache_generated_at": "2027-01-02T10:17:05Z",
+    "api_football_season": "2026",
+    "season_window": [
+      "2026-07-01",
+      "2027-06-30"
+    ],
+    "season_filtered_out": 0,
+    "csv_import": "inactive_archive_only"
+  },
+  "competition": {
+    "league_code": "AUS",
+    "country": "Australia",
+    "league": "A-League",
+    "football_data_code": "AUS",
+    "api_football_league_id": 188,
+    "api_football_season": "2026",
+    "season": "2026-2027",
+    "app_season": "2026-2027",
+    "priority_group": "top_flight_expansion",
+    "data_level": "fixture_statistics_enriched",
+    "target_api_football_season": "2026",
+    "target_app_season": "2026-2027",
+    "target_season_start": "2026-10-16",
+    "target_season_end": "2027-05-09",
+    "lifecycle": "active",
+    "stats_role": "historical_support",
+    "stats_visible_without_odds": true,
+    "betting_requires_exact_odds": true
+  },
+  "readiness": {
+    "min_fixtures": 15,
+    "min_coverage": 0.65,
+    "completed_fixtures": 57,
+    "fixtures_with_any_stats": 57,
+    "fixtures_with_bb_core_stats": 55,
+    "any_stats_coverage": 1.0,
+    "bb_core_coverage": 0.9649,
+    "group_counts": {
+      "shots_total": 57,
+      "shots_on_target": 57,
+      "corners": 57,
+      "fouls": 57,
+      "yellow_cards": 55,
+      "red_cards": 32,
+      "possession": 57,
+      "passes": 57,
+      "xg": 29
+    },
+    "group_coverage": {
+      "shots_total": 1.0,
+      "shots_on_target": 1.0,
+      "corners": 1.0,
+      "fouls": 1.0,
+      "yellow_cards": 0.9649,
+      "red_cards": 0.5614,
+      "possession": 1.0,
+      "passes": 1.0,
+      "xg": 0.5088
+    },
+    "bb_ready_candidate": true,
+    "notes": [
+      "ok"
+    ]
+  },
+  "matches": [
+    {
+      "fixture_id": 1593680,
+      "date_utc": "2026-10-16T09:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Sydney",
+      "away_team": "Western Sydney Wanderers",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 13,
+        "HST": 1,
+        "AST": 2,
+        "HC": 2,
+        "AC": 3,
+        "HF": 12,
+        "AF": 14,
+        "HY": 4,
+        "AY": 5,
+        "HR": null,
+        "AR": null,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 307,
+        "APasses": 382,
+        "HPassesAccurate": 158,
+        "APassesAccurate": 228,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593681,
+      "date_utc": "2026-10-17T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Auckland",
+      "away_team": "Melbourne City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 15,
+        "HST": 4,
+        "AST": 5,
+        "HC": 3,
+        "AC": 6,
+        "HF": 13,
+        "AF": 10,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 324,
+        "APasses": 450,
+        "HPassesAccurate": 230,
+        "APassesAccurate": 357,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593682,
+      "date_utc": "2026-10-17T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Macarthur",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 9,
+        "HST": 2,
+        "AST": 6,
+        "HC": 4,
+        "AC": 2,
+        "HF": 11,
+        "AF": 19,
+        "HY": 3,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 433,
+        "APasses": 427,
+        "HPassesAccurate": 336,
+        "APassesAccurate": 330,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593683,
+      "date_utc": "2026-10-17T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Central Coast Mariners",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 19,
+        "HST": 5,
+        "AST": 5,
+        "HC": 2,
+        "AC": 9,
+        "HF": 11,
+        "AF": 17,
+        "HY": 3,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 375,
+        "APasses": 545,
+        "HPassesAccurate": 295,
+        "APassesAccurate": 461,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593684,
+      "date_utc": "2026-10-18T02:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Melbourne Victory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 5,
+        "HST": 4,
+        "AST": 3,
+        "HC": 6,
+        "AC": 7,
+        "HF": 8,
+        "AF": 6,
+        "HY": 0,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 331,
+        "APasses": 571,
+        "HPassesAccurate": 234,
+        "APassesAccurate": 448,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593686,
+      "date_utc": "2026-10-23T09:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Brisbane Roar",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 7,
+        "HST": 6,
+        "AST": 1,
+        "HC": 5,
+        "AC": 2,
+        "HF": 16,
+        "AF": 7,
+        "HY": 4,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 551,
+        "APasses": 420,
+        "HPassesAccurate": 453,
+        "APassesAccurate": 309,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593687,
+      "date_utc": "2026-10-24T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Newcastle Jets",
+      "away_team": "Macarthur",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 7,
+        "HST": 3,
+        "AST": 4,
+        "HC": 7,
+        "AC": 5,
+        "HF": 16,
+        "AF": 8,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 619,
+        "APasses": 405,
+        "HPassesAccurate": 523,
+        "APassesAccurate": 303,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593688,
+      "date_utc": "2026-10-24T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Auckland",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 9,
+        "HST": 6,
+        "AST": 4,
+        "HC": 7,
+        "AC": 6,
+        "HF": 9,
+        "AF": 10,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 477,
+        "APasses": 267,
+        "HPassesAccurate": 381,
+        "APassesAccurate": 180,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "home_score": 5,
+      "away_score": 2,
+      "fthg": 5,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 5,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593689,
+      "date_utc": "2026-10-24T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Melbourne Victory",
+      "away_team": "Melbourne City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 16,
+        "HST": 4,
+        "AST": 3,
+        "HC": 4,
+        "AC": 2,
+        "HF": 9,
+        "AF": 6,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 472,
+        "APasses": 483,
+        "HPassesAccurate": 352,
+        "APassesAccurate": 360,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593690,
+      "date_utc": "2026-10-25T02:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Central Coast Mariners",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 6,
+        "HST": 5,
+        "AST": 2,
+        "HC": 1,
+        "AC": 2,
+        "HF": 10,
+        "AF": 9,
+        "HY": 0,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 353,
+        "APasses": 472,
+        "HPassesAccurate": 264,
+        "APassesAccurate": 368,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593691,
+      "date_utc": "2026-10-25T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 2",
+      "home_team": "Sydney",
+      "away_team": "Adelaide United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 12,
+        "HST": 5,
+        "AST": 3,
+        "HC": 6,
+        "AC": 4,
+        "HF": 12,
+        "AF": 9,
+        "HY": 3,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 437,
+        "APasses": 484,
+        "HPassesAccurate": 366,
+        "APassesAccurate": 397,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593692,
+      "date_utc": "2026-10-30T09:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Brisbane Roar",
+      "away_team": "Auckland",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 12,
+        "HST": 4,
+        "AST": 1,
+        "HC": 12,
+        "AC": 3,
+        "HF": 10,
+        "AF": 8,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 611,
+        "APasses": 274,
+        "HPassesAccurate": 530,
+        "APassesAccurate": 207,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593693,
+      "date_utc": "2026-10-31T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Newcastle Jets",
+      "away_team": "Wellington Phoenix",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 8,
+        "HST": 5,
+        "AST": 4,
+        "HC": 8,
+        "AC": 2,
+        "HF": 8,
+        "AF": 11,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 79,
+        "APossession": 21,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 709,
+        "APasses": 188,
+        "HPassesAccurate": 607,
+        "APassesAccurate": 106,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593694,
+      "date_utc": "2026-10-31T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Melbourne City",
+      "away_team": "Sydney",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 9,
+        "HST": 5,
+        "AST": 2,
+        "HC": 2,
+        "AC": 3,
+        "HF": 14,
+        "AF": 14,
+        "HY": 0,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 389,
+        "APasses": 410,
+        "HPassesAccurate": 275,
+        "APassesAccurate": 303,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593695,
+      "date_utc": "2026-10-31T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Macarthur",
+      "away_team": "Western Sydney Wanderers",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 16,
+        "HST": 2,
+        "AST": 6,
+        "HC": 6,
+        "AC": 6,
+        "HF": 12,
+        "AF": 13,
+        "HY": 3,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 5,
+        "ASaves": 2,
+        "HPasses": 287,
+        "APasses": 488,
+        "HPassesAccurate": 192,
+        "APassesAccurate": 383,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593696,
+      "date_utc": "2026-11-01T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Melbourne Victory",
+      "away_team": "Central Coast Mariners",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 11,
+        "HST": 4,
+        "AST": 7,
+        "HC": 6,
+        "AC": 2,
+        "HF": 8,
+        "AF": 12,
+        "HY": 1,
+        "AY": 2,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 344,
+        "APasses": 515,
+        "HPassesAccurate": 262,
+        "APassesAccurate": 439,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593697,
+      "date_utc": "2026-11-01T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 3",
+      "home_team": "Perth Glory",
+      "away_team": "Adelaide United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 11,
+        "HST": 8,
+        "AST": 3,
+        "HC": 4,
+        "AC": 5,
+        "HF": 11,
+        "AF": 9,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 35,
+        "APossession": 65,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 273,
+        "APasses": 512,
+        "HPassesAccurate": 199,
+        "APassesAccurate": 438,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "home_score": 4,
+      "away_score": 0,
+      "fthg": 4,
+      "ftag": 0,
+      "hthg": 3,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593698,
+      "date_utc": "2026-11-06T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Sydney",
+      "away_team": "Central Coast Mariners",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 14,
+        "HST": 6,
+        "AST": 4,
+        "HC": 4,
+        "AC": 6,
+        "HF": 14,
+        "AF": 11,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 50,
+        "APossession": 50,
+        "HSaves": 4,
+        "ASaves": 2,
+        "HPasses": 383,
+        "APasses": 369,
+        "HPassesAccurate": 288,
+        "APassesAccurate": 280,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593699,
+      "date_utc": "2026-11-07T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Auckland",
+      "away_team": "Wellington Phoenix",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 8,
+        "HST": 3,
+        "AST": 2,
+        "HC": 5,
+        "AC": 2,
+        "HF": 8,
+        "AF": 12,
+        "HY": 1,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 383,
+        "APasses": 261,
+        "HPassesAccurate": 284,
+        "APassesAccurate": 174,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593700,
+      "date_utc": "2026-11-07T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Melbourne City",
+      "away_team": "Western Sydney Wanderers",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 27,
+        "HST": 4,
+        "AST": 10,
+        "HC": 3,
+        "AC": 12,
+        "HF": 17,
+        "AF": 5,
+        "HY": 2,
+        "AY": 1,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 32,
+        "APossession": 68,
+        "HSaves": 8,
+        "ASaves": 2,
+        "HPasses": 274,
+        "APasses": 589,
+        "HPassesAccurate": 188,
+        "APassesAccurate": 506,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593701,
+      "date_utc": "2026-11-07T10:45:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Perth Glory",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 15,
+        "HST": 3,
+        "AST": 4,
+        "HC": 5,
+        "AC": 5,
+        "HF": 14,
+        "AF": 5,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 28,
+        "APossession": 72,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 241,
+        "APasses": 631,
+        "HPassesAccurate": 172,
+        "APassesAccurate": 545,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593702,
+      "date_utc": "2026-11-08T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Macarthur",
+      "away_team": "Brisbane Roar",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 9,
+        "HST": 6,
+        "AST": 4,
+        "HC": 3,
+        "AC": 3,
+        "HF": 13,
+        "AF": 15,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 508,
+        "APasses": 460,
+        "HPassesAccurate": 413,
+        "APassesAccurate": 368,
+        "HxG": 1.49,
+        "AxG": 1.83
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593703,
+      "date_utc": "2026-11-08T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 4",
+      "home_team": "Adelaide United",
+      "away_team": "Melbourne Victory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 7,
+        "HST": 8,
+        "AST": 2,
+        "HC": 8,
+        "AC": 2,
+        "HF": 9,
+        "AF": 10,
+        "HY": 3,
+        "AY": 5,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 0,
+        "ASaves": 6,
+        "HPasses": 446,
+        "APasses": 312,
+        "HPassesAccurate": 341,
+        "APassesAccurate": 212,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593704,
+      "date_utc": "2026-11-20T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 5",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Adelaide United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 29,
+        "AS": 16,
+        "HST": 13,
+        "AST": 4,
+        "HC": 4,
+        "AC": 5,
+        "HF": 9,
+        "AF": 7,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 9,
+        "HPasses": 508,
+        "APasses": 368,
+        "HPassesAccurate": 408,
+        "APassesAccurate": 255,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 2,
+      "home_score": 4,
+      "away_score": 2,
+      "fthg": 4,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593705,
+      "date_utc": "2026-11-21T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 5",
+      "home_team": "Auckland",
+      "away_team": "Melbourne Victory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 6,
+        "HST": 4,
+        "AST": 1,
+        "HC": 6,
+        "AC": 0,
+        "HF": 11,
+        "AF": 10,
+        "HY": 0,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 518,
+        "APasses": 315,
+        "HPassesAccurate": 432,
+        "APassesAccurate": 216,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593706,
+      "date_utc": "2026-11-21T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 5",
+      "home_team": "Central Coast Mariners",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 13,
+        "HST": 2,
+        "AST": 4,
+        "HC": 3,
+        "AC": 7,
+        "HF": 11,
+        "AF": 5,
+        "HY": 1,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 4,
+        "ASaves": 2,
+        "HPasses": 432,
+        "APasses": 323,
+        "HPassesAccurate": 350,
+        "APassesAccurate": 240,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593707,
+      "date_utc": "2026-11-21T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 5",
+      "home_team": "Brisbane Roar",
+      "away_team": "Sydney",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 11,
+        "HST": 1,
+        "AST": 4,
+        "HC": 3,
+        "AC": 7,
+        "HF": 11,
+        "AF": 12,
+        "HY": 1,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 5,
+        "ASaves": 1,
+        "HPasses": 424,
+        "APasses": 541,
+        "HPassesAccurate": 336,
+        "APassesAccurate": 448,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593708,
+      "date_utc": "2026-11-22T02:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 5",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Macarthur",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 7,
+        "HST": 3,
+        "AST": 3,
+        "HC": 6,
+        "AC": 2,
+        "HF": 8,
+        "AF": 5,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 513,
+        "APasses": 519,
+        "HPassesAccurate": 432,
+        "APassesAccurate": 435,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593709,
+      "date_utc": "2026-11-27T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 6",
+      "home_team": "Macarthur",
+      "away_team": "Melbourne City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 12,
+        "HST": 5,
+        "AST": 1,
+        "HC": 7,
+        "AC": 7,
+        "HF": 10,
+        "AF": 17,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 464,
+        "APasses": 453,
+        "HPassesAccurate": 380,
+        "APassesAccurate": 370,
+        "HxG": 1.17,
+        "AxG": 0.77
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593710,
+      "date_utc": "2026-11-28T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 6",
+      "home_team": "Central Coast Mariners",
+      "away_team": "Auckland",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 22,
+        "HST": 3,
+        "AST": 8,
+        "HC": 4,
+        "AC": 3,
+        "HF": 14,
+        "AF": 8,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 5,
+        "ASaves": 1,
+        "HPasses": 509,
+        "APasses": 287,
+        "HPassesAccurate": 421,
+        "APassesAccurate": 219,
+        "HxG": 2.29,
+        "AxG": 1.66
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 2,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593712,
+      "date_utc": "2026-12-05T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 7",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 5,
+        "HST": 3,
+        "AST": 2,
+        "HC": 9,
+        "AC": 5,
+        "HF": 9,
+        "AF": 11,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 70,
+        "APossession": 30,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 573,
+        "APasses": 242,
+        "HPassesAccurate": 472,
+        "APassesAccurate": 146,
+        "HxG": 1.89,
+        "AxG": 0.34
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593711,
+      "date_utc": "2026-12-06T02:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 6",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Adelaide United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 9,
+        "HST": 5,
+        "AST": 3,
+        "HC": 5,
+        "AC": 2,
+        "HF": 15,
+        "AF": 6,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 40,
+        "APossession": 60,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 353,
+        "APasses": 566,
+        "HPassesAccurate": 274,
+        "APassesAccurate": 487,
+        "HxG": 1.56,
+        "AxG": 0.34
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593713,
+      "date_utc": "2026-12-06T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 7",
+      "home_team": "Sydney",
+      "away_team": "Melbourne Victory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 9,
+        "HST": 4,
+        "AST": 3,
+        "HC": 5,
+        "AC": 1,
+        "HF": 14,
+        "AF": 11,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 629,
+        "APasses": 285,
+        "HPassesAccurate": 531,
+        "APassesAccurate": 194,
+        "HxG": 0.82,
+        "AxG": 0.64
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593714,
+      "date_utc": "2026-12-11T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Adelaide United",
+      "away_team": "Macarthur",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 10,
+        "HST": 4,
+        "AST": 4,
+        "HC": 7,
+        "AC": 4,
+        "HF": 14,
+        "AF": 6,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 481,
+        "APasses": 485,
+        "HPassesAccurate": 414,
+        "APassesAccurate": 413,
+        "HxG": 1.77,
+        "AxG": 0.89
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593715,
+      "date_utc": "2026-12-11T10:45:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Perth Glory",
+      "away_team": "Melbourne City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 8,
+        "HST": 6,
+        "AST": 2,
+        "HC": 5,
+        "AC": 2,
+        "HF": 8,
+        "AF": 18,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 1,
+        "ASaves": 6,
+        "HPasses": 380,
+        "APasses": 462,
+        "HPassesAccurate": 282,
+        "APassesAccurate": 358,
+        "HxG": 1.57,
+        "AxG": 1.11
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593716,
+      "date_utc": "2026-12-12T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Auckland",
+      "away_team": "Sydney",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 13,
+        "HST": 3,
+        "AST": 4,
+        "HC": 5,
+        "AC": 3,
+        "HF": 12,
+        "AF": 16,
+        "HY": 1,
+        "AY": 5,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 4,
+        "ASaves": 4,
+        "HPasses": 395,
+        "APasses": 382,
+        "HPassesAccurate": 288,
+        "APassesAccurate": 281,
+        "HxG": 0.86,
+        "AxG": 1.14
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593717,
+      "date_utc": "2026-12-12T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Central Coast Mariners",
+      "away_team": "Brisbane Roar",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 11,
+        "HST": 3,
+        "AST": 2,
+        "HC": 7,
+        "AC": 5,
+        "HF": 14,
+        "AF": 11,
+        "HY": 1,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 483,
+        "APasses": 358,
+        "HPassesAccurate": 402,
+        "APassesAccurate": 282,
+        "HxG": 0.62,
+        "AxG": 1.49
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593718,
+      "date_utc": "2026-12-12T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Melbourne Victory",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 11,
+        "HST": 6,
+        "AST": 4,
+        "HC": 6,
+        "AC": 7,
+        "HF": 5,
+        "AF": 15,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 371,
+        "APasses": 539,
+        "HPassesAccurate": 299,
+        "APassesAccurate": 474,
+        "HxG": 1.79,
+        "AxG": 1.62
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593719,
+      "date_utc": "2026-12-13T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 8",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Wellington Phoenix",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 16,
+        "HST": 2,
+        "AST": 6,
+        "HC": 5,
+        "AC": 2,
+        "HF": 5,
+        "AF": 9,
+        "HY": 1,
+        "AY": 0,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 0,
+        "ASaves": 1,
+        "HPasses": 521,
+        "APasses": 330,
+        "HPassesAccurate": 426,
+        "APassesAccurate": 242,
+        "HxG": 1.36,
+        "AxG": 2.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 6,
+      "home_score": 1,
+      "away_score": 6,
+      "fthg": 1,
+      "ftag": 6,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 6
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 6
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593685,
+      "date_utc": "2026-12-15T08:30:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 1",
+      "home_team": "Adelaide United",
+      "away_team": "Brisbane Roar",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 20,
+        "AS": 11,
+        "HST": 11,
+        "AST": 7,
+        "HC": 10,
+        "AC": 2,
+        "HF": 11,
+        "AF": 10,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 6,
+        "ASaves": 10,
+        "HPasses": 594,
+        "APasses": 391,
+        "HPassesAccurate": 511,
+        "APassesAccurate": 305,
+        "HxG": 1.16,
+        "AxG": 1.22
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593720,
+      "date_utc": "2026-12-18T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Sydney",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 11,
+        "HST": 9,
+        "AST": 7,
+        "HC": 11,
+        "AC": 3,
+        "HF": 5,
+        "AF": 10,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 5,
+        "ASaves": 5,
+        "HPasses": 542,
+        "APasses": 245,
+        "HPassesAccurate": 458,
+        "APassesAccurate": 165,
+        "HxG": 2.06,
+        "AxG": 1.49
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593721,
+      "date_utc": "2026-12-19T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Auckland",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 13,
+        "HST": 3,
+        "AST": 6,
+        "HC": 7,
+        "AC": 4,
+        "HF": 15,
+        "AF": 12,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 420,
+        "APasses": 273,
+        "HPassesAccurate": 317,
+        "APassesAccurate": 174,
+        "HxG": 1.69,
+        "AxG": 1.85
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593722,
+      "date_utc": "2026-12-19T06:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Brisbane Roar",
+      "away_team": "Western Sydney Wanderers",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 13,
+        "HST": 4,
+        "AST": 8,
+        "HC": 5,
+        "AC": 2,
+        "HF": 11,
+        "AF": 14,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 5,
+        "ASaves": 2,
+        "HPasses": 457,
+        "APasses": 403,
+        "HPassesAccurate": 338,
+        "APassesAccurate": 306,
+        "HxG": 0.76,
+        "AxG": 1.2
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593723,
+      "date_utc": "2026-12-19T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Melbourne City",
+      "away_team": "Melbourne Victory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 6,
+        "HST": 1,
+        "AST": 1,
+        "HC": 9,
+        "AC": 2,
+        "HF": 9,
+        "AF": 13,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 528,
+        "APasses": 333,
+        "HPassesAccurate": 416,
+        "APassesAccurate": 229,
+        "HxG": 1.37,
+        "AxG": 0.5
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593724,
+      "date_utc": "2026-12-20T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Adelaide United",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 13,
+        "HST": 3,
+        "AST": 7,
+        "HC": 10,
+        "AC": 9,
+        "HF": 6,
+        "AF": 15,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 5,
+        "ASaves": 2,
+        "HPasses": 442,
+        "APasses": 380,
+        "HPassesAccurate": 378,
+        "APassesAccurate": 319,
+        "HxG": 2.28,
+        "AxG": 1.81
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593725,
+      "date_utc": "2026-12-21T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 9",
+      "home_team": "Macarthur",
+      "away_team": "Central Coast Mariners",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 27,
+        "AS": 14,
+        "HST": 8,
+        "AST": 6,
+        "HC": 11,
+        "AC": 4,
+        "HF": 6,
+        "AF": 4,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 562,
+        "APasses": 423,
+        "HPassesAccurate": 463,
+        "APassesAccurate": 332,
+        "HxG": 2.45,
+        "AxG": 1.65
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593726,
+      "date_utc": "2026-12-26T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 28,
+        "AS": 11,
+        "HST": 14,
+        "AST": 4,
+        "HC": 8,
+        "AC": 4,
+        "HF": 14,
+        "AF": 8,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 3,
+        "ASaves": 10,
+        "HPasses": 553,
+        "APasses": 464,
+        "HPassesAccurate": 456,
+        "APassesAccurate": 367,
+        "HxG": 4.26,
+        "AxG": 0.77
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 2,
+      "home_score": 4,
+      "away_score": 2,
+      "fthg": 4,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593727,
+      "date_utc": "2026-12-27T07:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Melbourne City",
+      "away_team": "Auckland",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 8,
+        "HST": 5,
+        "AST": 3,
+        "HC": 5,
+        "AC": 2,
+        "HF": 12,
+        "AF": 14,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 432,
+        "APasses": 349,
+        "HPassesAccurate": 332,
+        "APassesAccurate": 265,
+        "HxG": 2.06,
+        "AxG": 0.7
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593728,
+      "date_utc": "2026-12-27T09:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Adelaide United",
+      "away_team": "Central Coast Mariners",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 10,
+        "HST": 11,
+        "AST": 0,
+        "HC": 10,
+        "AC": 6,
+        "HF": 9,
+        "AF": 8,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 0,
+        "ASaves": 8,
+        "HPasses": 463,
+        "APasses": 434,
+        "HPassesAccurate": 396,
+        "APassesAccurate": 355,
+        "HxG": 2.83,
+        "AxG": 0.74
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593729,
+      "date_utc": "2026-12-28T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Sydney",
+      "away_team": "Macarthur",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 10,
+        "HST": 4,
+        "AST": 0,
+        "HC": 7,
+        "AC": 2,
+        "HF": 10,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 533,
+        "APasses": 417,
+        "HPassesAccurate": 466,
+        "APassesAccurate": 365,
+        "HxG": 1.24,
+        "AxG": 0.76
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593730,
+      "date_utc": "2026-12-29T08:45:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Melbourne Victory",
+      "away_team": "Wellington Phoenix",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 31,
+        "AS": 8,
+        "HST": 7,
+        "AST": 3,
+        "HC": 12,
+        "AC": 1,
+        "HF": 11,
+        "AF": 13,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 1,
+        "ASaves": 7,
+        "HPasses": 587,
+        "APasses": 175,
+        "HPassesAccurate": 502,
+        "APassesAccurate": 103,
+        "HxG": 4.07,
+        "AxG": 1.15
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593731,
+      "date_utc": "2026-12-30T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 10",
+      "home_team": "Brisbane Roar",
+      "away_team": "Perth Glory",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 14,
+        "HST": 5,
+        "AST": 7,
+        "HC": 6,
+        "AC": 0,
+        "HF": 15,
+        "AF": 12,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 4,
+        "ASaves": 4,
+        "HPasses": 469,
+        "APasses": 370,
+        "HPassesAccurate": 396,
+        "APassesAccurate": 288,
+        "HxG": 1.61,
+        "AxG": 2.5
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593732,
+      "date_utc": "2026-12-31T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 11",
+      "home_team": "Central Coast Mariners",
+      "away_team": "Melbourne City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 19,
+        "HST": 6,
+        "AST": 7,
+        "HC": 3,
+        "AC": 6,
+        "HF": 3,
+        "AF": 7,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 431,
+        "APasses": 429,
+        "HPassesAccurate": 352,
+        "APassesAccurate": 354,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 5,
+      "home_score": 2,
+      "away_score": 5,
+      "fthg": 2,
+      "ftag": 5,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593733,
+      "date_utc": "2027-01-01T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 11",
+      "home_team": "Auckland",
+      "away_team": "Adelaide United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 4,
+        "HST": 7,
+        "AST": 2,
+        "HC": 4,
+        "AC": 2,
+        "HF": 9,
+        "AF": 8,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 0,
+        "ASaves": 6,
+        "HPasses": 561,
+        "APasses": 334,
+        "HPassesAccurate": 471,
+        "APassesAccurate": 238,
+        "HxG": 1.6,
+        "AxG": 1.33
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593734,
+      "date_utc": "2027-01-01T08:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 11",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Macarthur",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 20,
+        "AS": 9,
+        "HST": 8,
+        "AST": 3,
+        "HC": 12,
+        "AC": 2,
+        "HF": 15,
+        "AF": 10,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 431,
+        "APasses": 554,
+        "HPassesAccurate": 357,
+        "APassesAccurate": 453,
+        "HxG": 1.83,
+        "AxG": 0.95
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593735,
+      "date_utc": "2027-01-02T04:00:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 11",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Newcastle Jets",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 25,
+        "AS": 13,
+        "HST": 6,
+        "AST": 6,
+        "HC": 4,
+        "AC": 5,
+        "HF": 7,
+        "AF": 7,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 479,
+        "APasses": 464,
+        "HPassesAccurate": 383,
+        "APassesAccurate": 368,
+        "HxG": 2.42,
+        "AxG": 1.76
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1593736,
+      "date_utc": "2027-01-02T08:40:00+00:00",
+      "country": "Australia",
+      "league": "A-League",
+      "league_code": "AUS",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 188,
+      "round": "Regular Season - 11",
+      "home_team": "Sydney",
+      "away_team": "Brisbane Roar",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 6,
+        "HST": 6,
+        "AST": 1,
+        "HC": 2,
+        "AC": 1,
+        "HF": 8,
+        "AF": 11,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 75,
+        "APossession": 25,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 753,
+        "APasses": 242,
+        "HPassesAccurate": 681,
+        "APassesAccurate": 165,
+        "HxG": 1.54,
+        "AxG": 0.81
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": null,
+      "htag": null,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": null,
+          "away": null
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    }
+  ]
+}

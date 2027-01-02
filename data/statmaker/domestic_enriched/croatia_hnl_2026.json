@@ -1,0 +1,7474 @@
+{
+  "schema_version": 3,
+  "generated_at": "2027-01-02T10:47:04Z",
+  "data_contract": {
+    "consumer": "StatMaker Android app",
+    "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
+    "rule": "The app reads repository JSON artifacts and must not call API-Football directly.",
+    "empty_state": "If readiness or market validation fails, show only: Δεν βρέθηκαν αγορές",
+    "stats_visibility": "published independently of odds availability",
+    "betting_gate": "exact bookmaker odds plus valid historical support",
+    "score_contract": "full-time and half-time scores copied from API-Football cache"
+  },
+  "source": {
+    "provider": "api-football",
+    "cache_path": "data/api_football/fixture_stats/croatia/hnl/2026/fixture_stats.json",
+    "cache_generated_at": "2027-01-02T10:16:29Z",
+    "api_football_season": "2026",
+    "season_window": [
+      "2026-07-01",
+      "2027-06-30"
+    ],
+    "season_filtered_out": 0,
+    "csv_import": "inactive_archive_only"
+  },
+  "competition": {
+    "league_code": "CRO",
+    "country": "Croatia",
+    "league": "HNL",
+    "football_data_code": "CRO",
+    "api_football_league_id": 210,
+    "api_football_season": "2026",
+    "season": "2026-2027",
+    "app_season": "2026-2027",
+    "priority_group": "top_flight_expansion",
+    "data_level": "fixture_statistics_enriched",
+    "target_api_football_season": "2026",
+    "target_app_season": "2026-2027",
+    "target_season_start": "2026-07-31",
+    "target_season_end": "2027-05-22",
+    "lifecycle": "active",
+    "stats_role": "historical_support",
+    "stats_visible_without_odds": true,
+    "betting_requires_exact_odds": true
+  },
+  "readiness": {
+    "min_fixtures": 15,
+    "min_coverage": 0.65,
+    "completed_fixtures": 88,
+    "fixtures_with_any_stats": 88,
+    "fixtures_with_bb_core_stats": 88,
+    "any_stats_coverage": 1.0,
+    "bb_core_coverage": 1.0,
+    "group_counts": {
+      "shots_total": 88,
+      "shots_on_target": 88,
+      "corners": 88,
+      "fouls": 88,
+      "yellow_cards": 88,
+      "red_cards": 67,
+      "possession": 88,
+      "passes": 88,
+      "xg": 78
+    },
+    "group_coverage": {
+      "shots_total": 1.0,
+      "shots_on_target": 1.0,
+      "corners": 1.0,
+      "fouls": 1.0,
+      "yellow_cards": 1.0,
+      "red_cards": 0.7614,
+      "possession": 1.0,
+      "passes": 1.0,
+      "xg": 0.8864
+    },
+    "bb_ready_candidate": true,
+    "notes": [
+      "ok"
+    ]
+  },
+  "matches": [
+    {
+      "fixture_id": 1548497,
+      "date_utc": "2026-07-31T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 1",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 29,
+        "AS": 5,
+        "HST": 7,
+        "AST": 2,
+        "HC": 10,
+        "AC": 1,
+        "HF": 11,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 548,
+        "APasses": 290,
+        "HPassesAccurate": 478,
+        "APassesAccurate": 223,
+        "HxG": 3.18,
+        "AxG": 0.61
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548499,
+      "date_utc": "2026-08-01T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 1",
+      "home_team": "Istra 1961",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 23,
+        "AS": 10,
+        "HST": 8,
+        "AST": 5,
+        "HC": 7,
+        "AC": 4,
+        "HF": 10,
+        "AF": 9,
+        "HY": 0,
+        "AY": 4,
+        "HR": null,
+        "AR": null,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 2,
+        "ASaves": 6,
+        "HPasses": 414,
+        "APasses": 346,
+        "HPassesAccurate": 343,
+        "APassesAccurate": 281,
+        "HxG": 2.35,
+        "AxG": 1
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548498,
+      "date_utc": "2026-08-01T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 1",
+      "home_team": "HNK Gorica",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 27,
+        "HST": 4,
+        "AST": 8,
+        "HC": 3,
+        "AC": 8,
+        "HF": 9,
+        "AF": 18,
+        "HY": 1,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 5,
+        "ASaves": 4,
+        "HPasses": 364,
+        "APasses": 431,
+        "HPassesAccurate": 269,
+        "APassesAccurate": 357,
+        "HxG": 1.07,
+        "AxG": 2.71
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548501,
+      "date_utc": "2026-08-02T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 1",
+      "home_team": "NK Varazdin",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 10,
+        "HST": 3,
+        "AST": 5,
+        "HC": 1,
+        "AC": 6,
+        "HF": 12,
+        "AF": 20,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 366,
+        "APasses": 433,
+        "HPassesAccurate": 293,
+        "APassesAccurate": 375,
+        "HxG": 1.15,
+        "AxG": 1.08
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548500,
+      "date_utc": "2026-08-02T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 1",
+      "home_team": "HNK Rijeka",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 29,
+        "AS": 5,
+        "HST": 10,
+        "AST": 3,
+        "HC": 7,
+        "AC": 1,
+        "HF": 10,
+        "AF": 12,
+        "HY": 1,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 68,
+        "APossession": 32,
+        "HSaves": 2,
+        "ASaves": 8,
+        "HPasses": 620,
+        "APasses": 297,
+        "HPassesAccurate": 558,
+        "APassesAccurate": 230,
+        "HxG": 2.49,
+        "AxG": 0.38
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548505,
+      "date_utc": "2026-08-08T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 2",
+      "home_team": "Rudes",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 20,
+        "HST": 2,
+        "AST": 10,
+        "HC": 4,
+        "AC": 4,
+        "HF": 13,
+        "AF": 13,
+        "HY": 0,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 351,
+        "APasses": 377,
+        "HPassesAccurate": 286,
+        "APassesAccurate": 321,
+        "HxG": 0.6,
+        "AxG": 2.69
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 6,
+      "home_score": 1,
+      "away_score": 6,
+      "fthg": 1,
+      "ftag": 6,
+      "hthg": 0,
+      "htag": 4,
+      "goals": {
+        "home": 1,
+        "away": 6
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 4
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 6
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548503,
+      "date_utc": "2026-08-08T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 2",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 15,
+        "HST": 4,
+        "AST": 4,
+        "HC": 9,
+        "AC": 3,
+        "HF": 14,
+        "AF": 10,
+        "HY": 5,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 374,
+        "APasses": 442,
+        "HPassesAccurate": 304,
+        "APassesAccurate": 372,
+        "HxG": 1.13,
+        "AxG": 1.52
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548506,
+      "date_utc": "2026-08-09T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 2",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 24,
+        "HST": 6,
+        "AST": 8,
+        "HC": 5,
+        "AC": 5,
+        "HF": 8,
+        "AF": 12,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 4,
+        "ASaves": 5,
+        "HPasses": 481,
+        "APasses": 375,
+        "HPassesAccurate": 403,
+        "APassesAccurate": 305,
+        "HxG": 0.83,
+        "AxG": 2.74
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 4,
+      "home_score": 1,
+      "away_score": 4,
+      "fthg": 1,
+      "ftag": 4,
+      "hthg": 0,
+      "htag": 3,
+      "goals": {
+        "home": 1,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 3
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548502,
+      "date_utc": "2026-08-09T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 2",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 7,
+        "HST": 7,
+        "AST": 2,
+        "HC": 6,
+        "AC": 5,
+        "HF": 15,
+        "AF": 17,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 529,
+        "APasses": 320,
+        "HPassesAccurate": 464,
+        "APassesAccurate": 263,
+        "HxG": 1.72,
+        "AxG": 0.96
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548507,
+      "date_utc": "2026-08-14T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 3",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 9,
+        "HST": 13,
+        "AST": 2,
+        "HC": 12,
+        "AC": 3,
+        "HF": 19,
+        "AF": 9,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 2,
+        "ASaves": 8,
+        "HPasses": 536,
+        "APasses": 295,
+        "HPassesAccurate": 452,
+        "APassesAccurate": 224,
+        "HxG": 3.4,
+        "AxG": 0.39
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "home_score": 4,
+      "away_score": 0,
+      "fthg": 4,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548509,
+      "date_utc": "2026-08-15T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 3",
+      "home_team": "Istra 1961",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 7,
+        "HST": 7,
+        "AST": 4,
+        "HC": 5,
+        "AC": 3,
+        "HF": 7,
+        "AF": 15,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 449,
+        "APasses": 262,
+        "HPassesAccurate": 376,
+        "APassesAccurate": 176,
+        "HxG": 2.85,
+        "AxG": 0.3
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548510,
+      "date_utc": "2026-08-15T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 3",
+      "home_team": "NK Osijek",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 27,
+        "AS": 12,
+        "HST": 4,
+        "AST": 0,
+        "HC": 9,
+        "AC": 4,
+        "HF": 12,
+        "AF": 15,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 456,
+        "APasses": 221,
+        "HPassesAccurate": 391,
+        "APassesAccurate": 148,
+        "HxG": 1.7,
+        "AxG": 0.92
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548511,
+      "date_utc": "2026-08-16T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 3",
+      "home_team": "NK Varazdin",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 15,
+        "HST": 4,
+        "AST": 3,
+        "HC": 2,
+        "AC": 9,
+        "HF": 11,
+        "AF": 14,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 320,
+        "APasses": 511,
+        "HPassesAccurate": 244,
+        "APassesAccurate": 431,
+        "HxG": 1.75,
+        "AxG": 0.72
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548508,
+      "date_utc": "2026-08-16T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 3",
+      "home_team": "HNK Gorica",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 16,
+        "HST": 2,
+        "AST": 5,
+        "HC": 3,
+        "AC": 4,
+        "HF": 10,
+        "AF": 18,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 297,
+        "APasses": 491,
+        "HPassesAccurate": 216,
+        "APassesAccurate": 429,
+        "HxG": 1.27,
+        "AxG": 1.2
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548515,
+      "date_utc": "2026-08-21T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 4",
+      "home_team": "Rudes",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 7,
+        "HST": 6,
+        "AST": 1,
+        "HC": 3,
+        "AC": 5,
+        "HF": 14,
+        "AF": 13,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 467,
+        "APasses": 328,
+        "HPassesAccurate": 393,
+        "APassesAccurate": 266,
+        "HxG": 1.69,
+        "AxG": 1.03
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548516,
+      "date_utc": "2026-08-22T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 4",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 13,
+        "HST": 6,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 21,
+        "AF": 9,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 335,
+        "APasses": 456,
+        "HPassesAccurate": 227,
+        "APassesAccurate": 349,
+        "HxG": 1.07,
+        "AxG": 0.93
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548512,
+      "date_utc": "2026-08-22T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 4",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 6,
+        "HST": 11,
+        "AST": 1,
+        "HC": 5,
+        "AC": 2,
+        "HF": 11,
+        "AF": 13,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 0,
+        "ASaves": 8,
+        "HPasses": 539,
+        "APasses": 373,
+        "HPassesAccurate": 476,
+        "APassesAccurate": 298,
+        "HxG": 2.1,
+        "AxG": 0.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548514,
+      "date_utc": "2026-08-23T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 4",
+      "home_team": "HNK Rijeka",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 11,
+        "HST": 8,
+        "AST": 3,
+        "HC": 6,
+        "AC": 4,
+        "HF": 10,
+        "AF": 11,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 1,
+        "ASaves": 6,
+        "HPasses": 620,
+        "APasses": 426,
+        "HPassesAccurate": 538,
+        "APassesAccurate": 357,
+        "HxG": 1.95,
+        "AxG": 1.19
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548513,
+      "date_utc": "2026-08-23T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 4",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 11,
+        "HST": 7,
+        "AST": 4,
+        "HC": 0,
+        "AC": 2,
+        "HF": 12,
+        "AF": 16,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 55,
+        "APossession": 45,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 450,
+        "APasses": 365,
+        "HPassesAccurate": 379,
+        "APassesAccurate": 301,
+        "HxG": 1.66,
+        "AxG": 0.5
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 0,
+      "home_score": 4,
+      "away_score": 0,
+      "fthg": 4,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548518,
+      "date_utc": "2026-08-29T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 5",
+      "home_team": "Istra 1961",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 17,
+        "HST": 3,
+        "AST": 3,
+        "HC": 4,
+        "AC": 8,
+        "HF": 10,
+        "AF": 14,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 29,
+        "APossession": 71,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 230,
+        "APasses": 562,
+        "HPassesAccurate": 150,
+        "APassesAccurate": 491,
+        "HxG": 0.84,
+        "AxG": 1.86
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548521,
+      "date_utc": "2026-08-29T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 5",
+      "home_team": "NK Varazdin",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 9,
+        "HST": 3,
+        "AST": 3,
+        "HC": 9,
+        "AC": 4,
+        "HF": 10,
+        "AF": 16,
+        "HY": 0,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 56,
+        "APossession": 44,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 416,
+        "APasses": 335,
+        "HPassesAccurate": 344,
+        "APassesAccurate": 268,
+        "HxG": 1.93,
+        "AxG": 0.36
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548520,
+      "date_utc": "2026-08-30T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 5",
+      "home_team": "NK Osijek",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 9,
+        "HST": 6,
+        "AST": 2,
+        "HC": 4,
+        "AC": 2,
+        "HF": 12,
+        "AF": 19,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 528,
+        "APasses": 270,
+        "HPassesAccurate": 461,
+        "APassesAccurate": 201,
+        "HxG": 1.43,
+        "AxG": 0.88
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548519,
+      "date_utc": "2026-08-31T16:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 5",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 28,
+        "AS": 7,
+        "HST": 13,
+        "AST": 2,
+        "HC": 7,
+        "AC": 1,
+        "HF": 8,
+        "AF": 15,
+        "HY": 1,
+        "AY": 4,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 65,
+        "APossession": 35,
+        "HSaves": 2,
+        "ASaves": 11,
+        "HPasses": 488,
+        "APasses": 257,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 189,
+        "HxG": 2.18,
+        "AxG": 0.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548517,
+      "date_utc": "2026-08-31T19:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 5",
+      "home_team": "HNK Gorica",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 3,
+        "AS": 11,
+        "HST": 0,
+        "AST": 2,
+        "HC": 2,
+        "AC": 8,
+        "HF": 9,
+        "AF": 11,
+        "HY": 0,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 31,
+        "APossession": 69,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 274,
+        "APasses": 601,
+        "HPassesAccurate": 188,
+        "APassesAccurate": 507,
+        "HxG": 0.16,
+        "AxG": 0.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548526,
+      "date_utc": "2026-09-04T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 6",
+      "home_team": "NK Varazdin",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 9,
+        "HST": 4,
+        "AST": 2,
+        "HC": 8,
+        "AC": 4,
+        "HF": 12,
+        "AF": 14,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 508,
+        "APasses": 370,
+        "HPassesAccurate": 439,
+        "APassesAccurate": 283,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548522,
+      "date_utc": "2026-09-05T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 6",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 9,
+        "HST": 7,
+        "AST": 2,
+        "HC": 6,
+        "AC": 2,
+        "HF": 20,
+        "AF": 9,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 68,
+        "APossession": 32,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 585,
+        "APasses": 283,
+        "HPassesAccurate": 506,
+        "APassesAccurate": 206,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548523,
+      "date_utc": "2026-09-05T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 6",
+      "home_team": "HNK Rijeka",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 9,
+        "HST": 14,
+        "AST": 3,
+        "HC": 8,
+        "AC": 3,
+        "HF": 15,
+        "AF": 10,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 2,
+        "ASaves": 11,
+        "HPasses": 420,
+        "APasses": 432,
+        "HPassesAccurate": 334,
+        "APassesAccurate": 357,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 3,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548524,
+      "date_utc": "2026-09-06T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 6",
+      "home_team": "Rudes",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 3,
+        "AS": 18,
+        "HST": 0,
+        "AST": 6,
+        "HC": 2,
+        "AC": 7,
+        "HF": 12,
+        "AF": 10,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 282,
+        "APasses": 561,
+        "HPassesAccurate": 207,
+        "APassesAccurate": 487,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "home_score": 0,
+      "away_score": 4,
+      "fthg": 0,
+      "ftag": 4,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 0,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548525,
+      "date_utc": "2026-09-06T19:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 6",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 12,
+        "HST": 5,
+        "AST": 3,
+        "HC": 5,
+        "AC": 5,
+        "HF": 14,
+        "AF": 18,
+        "HY": 4,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 354,
+        "APasses": 439,
+        "HPassesAccurate": 253,
+        "APassesAccurate": 352,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548531,
+      "date_utc": "2026-09-12T15:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 7",
+      "home_team": "NK Osijek",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 12,
+        "HST": 9,
+        "AST": 4,
+        "HC": 2,
+        "AC": 6,
+        "HF": 17,
+        "AF": 16,
+        "HY": 4,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 340,
+        "APasses": 466,
+        "HPassesAccurate": 260,
+        "APassesAccurate": 374,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 2,
+      "home_score": 4,
+      "away_score": 2,
+      "fthg": 4,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548530,
+      "date_utc": "2026-09-12T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 7",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 23,
+        "HST": 3,
+        "AST": 5,
+        "HC": 2,
+        "AC": 11,
+        "HF": 13,
+        "AF": 14,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 4,
+        "ASaves": 2,
+        "HPasses": 255,
+        "APasses": 479,
+        "HPassesAccurate": 185,
+        "APassesAccurate": 401,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548529,
+      "date_utc": "2026-09-13T15:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 7",
+      "home_team": "Istra 1961",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 15,
+        "HST": 4,
+        "AST": 5,
+        "HC": 2,
+        "AC": 4,
+        "HF": 13,
+        "AF": 16,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 461,
+        "APasses": 337,
+        "HPassesAccurate": 362,
+        "APassesAccurate": 247,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548528,
+      "date_utc": "2026-09-13T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 7",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 7,
+        "HST": 1,
+        "AST": 2,
+        "HC": 3,
+        "AC": 4,
+        "HF": 15,
+        "AF": 15,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 68,
+        "APossession": 32,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 610,
+        "APasses": 282,
+        "HPassesAccurate": 539,
+        "APassesAccurate": 210,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548527,
+      "date_utc": "2026-09-14T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 7",
+      "home_team": "HNK Gorica",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 20,
+        "HST": 4,
+        "AST": 8,
+        "HC": 1,
+        "AC": 3,
+        "HF": 12,
+        "AF": 12,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 6,
+        "ASaves": 2,
+        "HPasses": 404,
+        "APasses": 550,
+        "HPassesAccurate": 300,
+        "APassesAccurate": 473,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548535,
+      "date_utc": "2026-09-18T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 8",
+      "home_team": "Rudes",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 19,
+        "HST": 3,
+        "AST": 3,
+        "HC": 7,
+        "AC": 7,
+        "HF": 17,
+        "AF": 6,
+        "HY": 5,
+        "AY": 1,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 37,
+        "APossession": 63,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 258,
+        "APasses": 446,
+        "HPassesAccurate": 175,
+        "APassesAccurate": 360,
+        "HxG": 0.45,
+        "AxG": 1.99
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548536,
+      "date_utc": "2026-09-19T15:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 8",
+      "home_team": "NK Varazdin",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 10,
+        "HST": 2,
+        "AST": 2,
+        "HC": 6,
+        "AC": 2,
+        "HF": 13,
+        "AF": 13,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 318,
+        "APasses": 403,
+        "HPassesAccurate": 239,
+        "APassesAccurate": 330,
+        "HxG": 0.52,
+        "AxG": 0.55
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548533,
+      "date_utc": "2026-09-19T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 8",
+      "home_team": "Istra 1961",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 11,
+        "HST": 11,
+        "AST": 4,
+        "HC": 3,
+        "AC": 3,
+        "HF": 7,
+        "AF": 10,
+        "HY": 3,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 3,
+        "ASaves": 10,
+        "HPasses": 452,
+        "APasses": 436,
+        "HPassesAccurate": 372,
+        "APassesAccurate": 355,
+        "HxG": 1.21,
+        "AxG": 0.51
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548534,
+      "date_utc": "2026-09-20T15:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 8",
+      "home_team": "HNK Rijeka",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 13,
+        "HST": 3,
+        "AST": 7,
+        "HC": 0,
+        "AC": 4,
+        "HF": 12,
+        "AF": 7,
+        "HY": 3,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 7,
+        "ASaves": 0,
+        "HPasses": 339,
+        "APasses": 495,
+        "HPassesAccurate": 271,
+        "APassesAccurate": 433,
+        "HxG": 1.42,
+        "AxG": 1.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548532,
+      "date_utc": "2026-09-20T18:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 8",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 14,
+        "HST": 6,
+        "AST": 5,
+        "HC": 7,
+        "AC": 4,
+        "HF": 17,
+        "AF": 16,
+        "HY": 1,
+        "AY": 4,
+        "HR": 1,
+        "AR": 1,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 431,
+        "APasses": 320,
+        "HPassesAccurate": 368,
+        "APassesAccurate": 259,
+        "HxG": 1.88,
+        "AxG": 1.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548537,
+      "date_utc": "2026-10-09T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 9",
+      "home_team": "HNK Gorica",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 10,
+        "HST": 5,
+        "AST": 3,
+        "HC": 8,
+        "AC": 3,
+        "HF": 9,
+        "AF": 17,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 533,
+        "APasses": 298,
+        "HPassesAccurate": 460,
+        "APassesAccurate": 216,
+        "HxG": 1.3,
+        "AxG": 1.63
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548538,
+      "date_utc": "2026-10-10T13:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 9",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 18,
+        "HST": 3,
+        "AST": 4,
+        "HC": 2,
+        "AC": 4,
+        "HF": 13,
+        "AF": 15,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 405,
+        "APasses": 381,
+        "HPassesAccurate": 281,
+        "APassesAccurate": 247,
+        "HxG": 1.13,
+        "AxG": 1.45
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548540,
+      "date_utc": "2026-10-10T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 9",
+      "home_team": "NK Osijek",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 16,
+        "HST": 4,
+        "AST": 6,
+        "HC": 10,
+        "AC": 5,
+        "HF": 16,
+        "AF": 11,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 526,
+        "APasses": 297,
+        "HPassesAccurate": 457,
+        "APassesAccurate": 235,
+        "HxG": 0.81,
+        "AxG": 2.64
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548539,
+      "date_utc": "2026-10-11T13:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 9",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 15,
+        "HST": 4,
+        "AST": 2,
+        "HC": 6,
+        "AC": 5,
+        "HF": 17,
+        "AF": 11,
+        "HY": 5,
+        "AY": 1,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 486,
+        "APasses": 357,
+        "HPassesAccurate": 407,
+        "APassesAccurate": 285,
+        "HxG": 1.17,
+        "AxG": 1.15
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548541,
+      "date_utc": "2026-10-11T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 9",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 16,
+        "HST": 6,
+        "AST": 5,
+        "HC": 3,
+        "AC": 7,
+        "HF": 12,
+        "AF": 11,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 4,
+        "ASaves": 2,
+        "HPasses": 323,
+        "APasses": 464,
+        "HPassesAccurate": 253,
+        "APassesAccurate": 400,
+        "HxG": 1.85,
+        "AxG": 2.14
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548545,
+      "date_utc": "2026-10-16T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 10",
+      "home_team": "Rudes",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 9,
+        "HST": 3,
+        "AST": 4,
+        "HC": 3,
+        "AC": 4,
+        "HF": 8,
+        "AF": 10,
+        "HY": 2,
+        "AY": 2,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 30,
+        "APossession": 70,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 311,
+        "APasses": 736,
+        "HPassesAccurate": 228,
+        "APassesAccurate": 664,
+        "HxG": 0.71,
+        "AxG": 1.1
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548543,
+      "date_utc": "2026-10-17T13:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 10",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 14,
+        "HST": 6,
+        "AST": 8,
+        "HC": 5,
+        "AC": 10,
+        "HF": 16,
+        "AF": 9,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 8,
+        "ASaves": 4,
+        "HPasses": 330,
+        "APasses": 418,
+        "HPassesAccurate": 241,
+        "APassesAccurate": 337,
+        "HxG": 1.49,
+        "AxG": 0.58
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548544,
+      "date_utc": "2026-10-17T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 10",
+      "home_team": "NK Osijek",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 28,
+        "AS": 6,
+        "HST": 7,
+        "AST": 3,
+        "HC": 11,
+        "AC": 6,
+        "HF": 11,
+        "AF": 13,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 2,
+        "ASaves": 6,
+        "HPasses": 467,
+        "APasses": 245,
+        "HPassesAccurate": 406,
+        "APassesAccurate": 163,
+        "HxG": 1.74,
+        "AxG": 0.58
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548542,
+      "date_utc": "2026-10-18T13:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 10",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 7,
+        "HST": 6,
+        "AST": 1,
+        "HC": 5,
+        "AC": 3,
+        "HF": 17,
+        "AF": 11,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 527,
+        "APasses": 293,
+        "HPassesAccurate": 442,
+        "APassesAccurate": 211,
+        "HxG": 1.43,
+        "AxG": 1.25
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548546,
+      "date_utc": "2026-10-18T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 10",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 17,
+        "HST": 6,
+        "AST": 8,
+        "HC": 5,
+        "AC": 2,
+        "HF": 8,
+        "AF": 11,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 331,
+        "APasses": 492,
+        "HPassesAccurate": 239,
+        "APassesAccurate": 387,
+        "HxG": 2.19,
+        "AxG": 3.78
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "home_score": 1,
+      "away_score": 5,
+      "fthg": 1,
+      "ftag": 5,
+      "hthg": 1,
+      "htag": 3,
+      "goals": {
+        "home": 1,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 3
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548548,
+      "date_utc": "2026-10-24T13:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 11",
+      "home_team": "HNK Gorica",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 14,
+        "HST": 4,
+        "AST": 1,
+        "HC": 10,
+        "AC": 6,
+        "HF": 14,
+        "AF": 12,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 459,
+        "APasses": 394,
+        "HPassesAccurate": 373,
+        "APassesAccurate": 302,
+        "HxG": 1.39,
+        "AxG": 0.86
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548551,
+      "date_utc": "2026-10-24T16:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 11",
+      "home_team": "NK Varazdin",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 8,
+        "HST": 4,
+        "AST": 3,
+        "HC": 1,
+        "AC": 3,
+        "HF": 10,
+        "AF": 12,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 476,
+        "APasses": 396,
+        "HPassesAccurate": 383,
+        "APassesAccurate": 303,
+        "HxG": 1.54,
+        "AxG": 0.62
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548550,
+      "date_utc": "2026-10-25T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 11",
+      "home_team": "NK Osijek",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 13,
+        "HST": 3,
+        "AST": 4,
+        "HC": 7,
+        "AC": 3,
+        "HF": 21,
+        "AF": 16,
+        "HY": 0,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 67,
+        "APossession": 33,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 458,
+        "APasses": 224,
+        "HPassesAccurate": 386,
+        "APassesAccurate": 133,
+        "HxG": 0.62,
+        "AxG": 1.89
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548549,
+      "date_utc": "2026-10-26T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 11",
+      "home_team": "Istra 1961",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 14,
+        "HST": 4,
+        "AST": 6,
+        "HC": 4,
+        "AC": 4,
+        "HF": 21,
+        "AF": 14,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 363,
+        "APasses": 474,
+        "HPassesAccurate": 287,
+        "APassesAccurate": 409,
+        "HxG": 1.59,
+        "AxG": 1.48
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548547,
+      "date_utc": "2026-10-27T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 11",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 5,
+        "HST": 7,
+        "AST": 1,
+        "HC": 3,
+        "AC": 1,
+        "HF": 13,
+        "AF": 11,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 485,
+        "APasses": 489,
+        "HPassesAccurate": 409,
+        "APassesAccurate": 415,
+        "HxG": 1.54,
+        "AxG": 0.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548556,
+      "date_utc": "2026-10-30T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 12",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 9,
+        "HST": 4,
+        "AST": 6,
+        "HC": 5,
+        "AC": 2,
+        "HF": 14,
+        "AF": 17,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 4,
+        "ASaves": 4,
+        "HPasses": 482,
+        "APasses": 445,
+        "HPassesAccurate": 383,
+        "APassesAccurate": 353,
+        "HxG": 0.77,
+        "AxG": 1.08
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548552,
+      "date_utc": "2026-10-31T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 12",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 4,
+        "HST": 7,
+        "AST": 1,
+        "HC": 4,
+        "AC": 5,
+        "HF": 16,
+        "AF": 11,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 498,
+        "APasses": 346,
+        "HPassesAccurate": 416,
+        "APassesAccurate": 250,
+        "HxG": 2.13,
+        "AxG": 0.31
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 0,
+      "home_score": 5,
+      "away_score": 0,
+      "fthg": 5,
+      "ftag": 0,
+      "hthg": 3,
+      "htag": 0,
+      "goals": {
+        "home": 5,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548555,
+      "date_utc": "2026-10-31T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 12",
+      "home_team": "Rudes",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 26,
+        "HST": 4,
+        "AST": 3,
+        "HC": 7,
+        "AC": 9,
+        "HF": 20,
+        "AF": 6,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 22,
+        "APossession": 78,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 181,
+        "APasses": 659,
+        "HPassesAccurate": 109,
+        "APassesAccurate": 586,
+        "HxG": 1.11,
+        "AxG": 2.6
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548554,
+      "date_utc": "2026-11-01T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 12",
+      "home_team": "HNK Rijeka",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 3,
+        "HST": 4,
+        "AST": 2,
+        "HC": 12,
+        "AC": 0,
+        "HF": 12,
+        "AF": 12,
+        "HY": 4,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 646,
+        "APasses": 295,
+        "HPassesAccurate": 560,
+        "APassesAccurate": 223,
+        "HxG": 1.24,
+        "AxG": 0.89
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548553,
+      "date_utc": "2026-11-01T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 12",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 12,
+        "HST": 5,
+        "AST": 6,
+        "HC": 10,
+        "AC": 2,
+        "HF": 13,
+        "AF": 22,
+        "HY": 1,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 56,
+        "APossession": 44,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 402,
+        "APasses": 313,
+        "HPassesAccurate": 303,
+        "APassesAccurate": 224,
+        "HxG": 1.87,
+        "AxG": 2.21
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548559,
+      "date_utc": "2026-11-06T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 13",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 7,
+        "HST": 2,
+        "AST": 2,
+        "HC": 3,
+        "AC": 1,
+        "HF": 7,
+        "AF": 16,
+        "HY": 0,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 613,
+        "APasses": 294,
+        "HPassesAccurate": 519,
+        "APassesAccurate": 214,
+        "HxG": 0.79,
+        "AxG": 1.13
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548557,
+      "date_utc": "2026-11-07T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 13",
+      "home_team": "HNK Gorica",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 15,
+        "HST": 4,
+        "AST": 8,
+        "HC": 8,
+        "AC": 3,
+        "HF": 20,
+        "AF": 12,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 370,
+        "APasses": 279,
+        "HPassesAccurate": 291,
+        "APassesAccurate": 216,
+        "HxG": 1.19,
+        "AxG": 3.85
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 5,
+      "home_score": 3,
+      "away_score": 5,
+      "fthg": 3,
+      "ftag": 5,
+      "hthg": 3,
+      "htag": 3,
+      "goals": {
+        "home": 3,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 3
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548558,
+      "date_utc": "2026-11-07T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 13",
+      "home_team": "Istra 1961",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 14,
+        "HST": 6,
+        "AST": 5,
+        "HC": 5,
+        "AC": 7,
+        "HF": 12,
+        "AF": 17,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 2,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 369,
+        "APasses": 409,
+        "HPassesAccurate": 291,
+        "APassesAccurate": 340,
+        "HxG": 2.43,
+        "AxG": 0.93
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548560,
+      "date_utc": "2026-11-08T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 13",
+      "home_team": "NK Osijek",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 11,
+        "HST": 3,
+        "AST": 4,
+        "HC": 3,
+        "AC": 8,
+        "HF": 19,
+        "AF": 15,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 339,
+        "APasses": 391,
+        "HPassesAccurate": 253,
+        "APassesAccurate": 303,
+        "HxG": 0.63,
+        "AxG": 1.14
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548561,
+      "date_utc": "2026-11-08T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 13",
+      "home_team": "NK Varazdin",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 25,
+        "HST": 2,
+        "AST": 6,
+        "HC": 3,
+        "AC": 10,
+        "HF": 7,
+        "AF": 13,
+        "HY": 3,
+        "AY": 1,
+        "HR": 2,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 328,
+        "APasses": 472,
+        "HPassesAccurate": 271,
+        "APassesAccurate": 414,
+        "HxG": 0.86,
+        "AxG": 2.15
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548563,
+      "date_utc": "2026-11-21T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 14",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 14,
+        "HST": 4,
+        "AST": 6,
+        "HC": 1,
+        "AC": 7,
+        "HF": 16,
+        "AF": 18,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 40,
+        "APossession": 60,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 313,
+        "APasses": 465,
+        "HPassesAccurate": 230,
+        "APassesAccurate": 396,
+        "HxG": 1.29,
+        "AxG": 1.66
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548565,
+      "date_utc": "2026-11-21T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 14",
+      "home_team": "Rudes",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 10,
+        "HST": 4,
+        "AST": 6,
+        "HC": 11,
+        "AC": 3,
+        "HF": 9,
+        "AF": 11,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 5,
+        "ASaves": 4,
+        "HPasses": 426,
+        "APasses": 414,
+        "HPassesAccurate": 350,
+        "APassesAccurate": 333,
+        "HxG": 0.68,
+        "AxG": 1.06
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548562,
+      "date_utc": "2026-11-22T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 14",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 26,
+        "AS": 7,
+        "HST": 11,
+        "AST": 3,
+        "HC": 6,
+        "AC": 2,
+        "HF": 14,
+        "AF": 10,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 1,
+        "ASaves": 8,
+        "HPasses": 574,
+        "APasses": 416,
+        "HPassesAccurate": 506,
+        "APassesAccurate": 349,
+        "HxG": 3.02,
+        "AxG": 1.03
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548564,
+      "date_utc": "2026-11-22T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 14",
+      "home_team": "HNK Rijeka",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 5,
+        "HST": 4,
+        "AST": 1,
+        "HC": 7,
+        "AC": 2,
+        "HF": 12,
+        "AF": 5,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 473,
+        "APasses": 299,
+        "HPassesAccurate": 393,
+        "APassesAccurate": 240,
+        "HxG": 1.24,
+        "AxG": 0.31
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548566,
+      "date_utc": "2026-11-23T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 14",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 11,
+        "HST": 2,
+        "AST": 1,
+        "HC": 1,
+        "AC": 8,
+        "HF": 10,
+        "AF": 15,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 30,
+        "APossession": 70,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 225,
+        "APasses": 511,
+        "HPassesAccurate": 138,
+        "APassesAccurate": 433,
+        "HxG": 1.16,
+        "AxG": 0.65
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548569,
+      "date_utc": "2026-11-27T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 15",
+      "home_team": "Istra 1961",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 9,
+        "HST": 5,
+        "AST": 1,
+        "HC": 4,
+        "AC": 1,
+        "HF": 15,
+        "AF": 15,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 590,
+        "APasses": 382,
+        "HPassesAccurate": 531,
+        "APassesAccurate": 311,
+        "HxG": 1.93,
+        "AxG": 1.01
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548570,
+      "date_utc": "2026-11-28T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 15",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 15,
+        "HST": 5,
+        "AST": 5,
+        "HC": 5,
+        "AC": 9,
+        "HF": 10,
+        "AF": 14,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 439,
+        "APasses": 368,
+        "HPassesAccurate": 350,
+        "APassesAccurate": 277,
+        "HxG": 0.75,
+        "AxG": 1.94
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548571,
+      "date_utc": "2026-11-28T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 15",
+      "home_team": "NK Osijek",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 13,
+        "HST": 3,
+        "AST": 3,
+        "HC": 5,
+        "AC": 6,
+        "HF": 15,
+        "AF": 21,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 347,
+        "APasses": 433,
+        "HPassesAccurate": 261,
+        "APassesAccurate": 348,
+        "HxG": 0.47,
+        "AxG": 1.56
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548567,
+      "date_utc": "2026-11-29T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 15",
+      "home_team": "HNK Gorica",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 13,
+        "HST": 2,
+        "AST": 5,
+        "HC": 2,
+        "AC": 7,
+        "HF": 11,
+        "AF": 11,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 33,
+        "APossession": 67,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 263,
+        "APasses": 606,
+        "HPassesAccurate": 186,
+        "APassesAccurate": 533,
+        "HxG": 0.3,
+        "AxG": 2.51
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548568,
+      "date_utc": "2026-11-29T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 15",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 12,
+        "HST": 6,
+        "AST": 4,
+        "HC": 8,
+        "AC": 4,
+        "HF": 11,
+        "AF": 18,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 71,
+        "APossession": 29,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 575,
+        "APasses": 242,
+        "HPassesAccurate": 498,
+        "APassesAccurate": 176,
+        "HxG": 2.85,
+        "AxG": 1.01
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548504,
+      "date_utc": "2026-12-03T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 2",
+      "home_team": "HNK Rijeka",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 17,
+        "HST": 3,
+        "AST": 5,
+        "HC": 5,
+        "AC": 8,
+        "HF": 13,
+        "AF": 9,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 45,
+        "APossession": 55,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 348,
+        "APasses": 423,
+        "HPassesAccurate": 274,
+        "APassesAccurate": 350,
+        "HxG": 0.42,
+        "AxG": 1.47
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548576,
+      "date_utc": "2026-12-06T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 16",
+      "home_team": "NK Varazdin",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 10,
+        "HST": 2,
+        "AST": 0,
+        "HC": 3,
+        "AC": 5,
+        "HF": 6,
+        "AF": 12,
+        "HY": 3,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 526,
+        "APasses": 335,
+        "HPassesAccurate": 427,
+        "APassesAccurate": 249,
+        "HxG": 0.44,
+        "AxG": 0.66
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548572,
+      "date_utc": "2026-12-06T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 16",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 38,
+        "AS": 3,
+        "HST": 17,
+        "AST": 0,
+        "HC": 9,
+        "AC": 3,
+        "HF": 13,
+        "AF": 13,
+        "HY": 0,
+        "AY": 3,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 0,
+        "ASaves": 9,
+        "HPasses": 548,
+        "APasses": 275,
+        "HPassesAccurate": 472,
+        "APassesAccurate": 195,
+        "HxG": 6.07,
+        "AxG": 0.16
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 7,
+      "away_goals": 0,
+      "home_score": 7,
+      "away_score": 0,
+      "fthg": 7,
+      "ftag": 0,
+      "hthg": 3,
+      "htag": 0,
+      "goals": {
+        "home": 7,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 3,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 7,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548573,
+      "date_utc": "2026-12-07T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 16",
+      "home_team": "HNK Rijeka",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 6,
+        "HST": 8,
+        "AST": 3,
+        "HC": 6,
+        "AC": 1,
+        "HF": 11,
+        "AF": 9,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 2,
+        "ASaves": 6,
+        "HPasses": 488,
+        "APasses": 402,
+        "HPassesAccurate": 413,
+        "APassesAccurate": 318,
+        "HxG": 2.66,
+        "AxG": 0.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548581,
+      "date_utc": "2026-12-12T11:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 17",
+      "home_team": "NK Slaven Belupo",
+      "away_team": "Rudes",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 8,
+        "HST": 5,
+        "AST": 5,
+        "HC": 8,
+        "AC": 1,
+        "HF": 12,
+        "AF": 10,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 507,
+        "APasses": 295,
+        "HPassesAccurate": 418,
+        "APassesAccurate": 193,
+        "HxG": 2.78,
+        "AxG": 1.62
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548577,
+      "date_utc": "2026-12-12T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 17",
+      "home_team": "HNK Gorica",
+      "away_team": "Istra 1961",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 20,
+        "HST": 5,
+        "AST": 3,
+        "HC": 2,
+        "AC": 9,
+        "HF": 23,
+        "AF": 8,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 30,
+        "APossession": 70,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 248,
+        "APasses": 604,
+        "HPassesAccurate": 158,
+        "APassesAccurate": 519,
+        "HxG": 1.4,
+        "AxG": 1.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548578,
+      "date_utc": "2026-12-13T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 17",
+      "home_team": "HNK Hajduk Split",
+      "away_team": "HNK Rijeka",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 8,
+        "HST": 0,
+        "AST": 4,
+        "HC": 11,
+        "AC": 0,
+        "HF": 14,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 452,
+        "APasses": 401,
+        "HPassesAccurate": 370,
+        "APassesAccurate": 305,
+        "HxG": 1.52,
+        "AxG": 1.26
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548580,
+      "date_utc": "2026-12-13T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 17",
+      "home_team": "NK Osijek",
+      "away_team": "NK Varazdin",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 11,
+        "HST": 4,
+        "AST": 2,
+        "HC": 4,
+        "AC": 7,
+        "HF": 14,
+        "AF": 10,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 55,
+        "APossession": 45,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 433,
+        "APasses": 346,
+        "HPassesAccurate": 362,
+        "APassesAccurate": 261,
+        "HxG": 2.15,
+        "AxG": 1.18
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548579,
+      "date_utc": "2026-12-14T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 17",
+      "home_team": "NK Lokomotiva Zagreb",
+      "away_team": "Dinamo Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 20,
+        "HST": 3,
+        "AST": 11,
+        "HC": 2,
+        "AC": 12,
+        "HF": 7,
+        "AF": 5,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 7,
+        "ASaves": 3,
+        "HPasses": 367,
+        "APasses": 469,
+        "HPassesAccurate": 276,
+        "APassesAccurate": 393,
+        "HxG": 0.26,
+        "AxG": 2.33
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "home_score": 0,
+      "away_score": 4,
+      "fthg": 0,
+      "ftag": 4,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548583,
+      "date_utc": "2026-12-18T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 18",
+      "home_team": "Istra 1961",
+      "away_team": "NK Osijek",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 20,
+        "HST": 5,
+        "AST": 8,
+        "HC": 4,
+        "AC": 6,
+        "HF": 12,
+        "AF": 16,
+        "HY": 0,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 5,
+        "ASaves": 4,
+        "HPasses": 366,
+        "APasses": 430,
+        "HPassesAccurate": 293,
+        "APassesAccurate": 374,
+        "HxG": 1.35,
+        "AxG": 1.23
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548585,
+      "date_utc": "2026-12-19T11:30:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 18",
+      "home_team": "Rudes",
+      "away_team": "HNK Gorica",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 17,
+        "HST": 3,
+        "AST": 2,
+        "HC": 0,
+        "AC": 6,
+        "HF": 11,
+        "AF": 11,
+        "HY": 5,
+        "AY": 4,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 295,
+        "APasses": 452,
+        "HPassesAccurate": 220,
+        "APassesAccurate": 368,
+        "HxG": 1.07,
+        "AxG": 1.44
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548586,
+      "date_utc": "2026-12-19T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 18",
+      "home_team": "NK Varazdin",
+      "away_team": "NK Lokomotiva Zagreb",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 13,
+        "HST": 7,
+        "AST": 4,
+        "HC": 3,
+        "AC": 5,
+        "HF": 16,
+        "AF": 14,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 399,
+        "APasses": 424,
+        "HPassesAccurate": 304,
+        "APassesAccurate": 340,
+        "HxG": 1.74,
+        "AxG": 1.57
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548584,
+      "date_utc": "2026-12-19T17:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 18",
+      "home_team": "HNK Rijeka",
+      "away_team": "NK Slaven Belupo",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 8,
+        "HST": 7,
+        "AST": 2,
+        "HC": 5,
+        "AC": 3,
+        "HF": 12,
+        "AF": 17,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 64,
+        "APossession": 36,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 565,
+        "APasses": 314,
+        "HPassesAccurate": 480,
+        "APassesAccurate": 230,
+        "HxG": 1.65,
+        "AxG": 0.55
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1548582,
+      "date_utc": "2026-12-20T14:00:00+00:00",
+      "country": "Croatia",
+      "league": "HNL",
+      "league_code": "CRO",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 210,
+      "round": "Regular Season - 18",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "HNK Hajduk Split",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 11,
+        "HST": 2,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 12,
+        "AF": 12,
+        "HY": 4,
+        "AY": 4,
+        "HR": 1,
+        "AR": 1,
+        "HPossession": 37,
+        "APossession": 63,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 308,
+        "APasses": 505,
+        "HPassesAccurate": 240,
+        "APassesAccurate": 429,
+        "HxG": 0.72,
+        "AxG": 0.93
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    }
+  ]
+}

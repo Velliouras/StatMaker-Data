@@ -1,0 +1,8482 @@
+{
+  "schema_version": 3,
+  "generated_at": "2027-01-02T10:47:04Z",
+  "data_contract": {
+    "consumer": "StatMaker Android app",
+    "active_source": "API-Football domestic history and fixture statistics. Football-Data CSV is inactive archive only.",
+    "rule": "The app reads repository JSON artifacts and must not call API-Football directly.",
+    "empty_state": "If readiness or market validation fails, show only: Δεν βρέθηκαν αγορές",
+    "stats_visibility": "published independently of odds availability",
+    "betting_gate": "exact bookmaker odds plus valid historical support",
+    "score_contract": "full-time and half-time scores copied from API-Football cache"
+  },
+  "source": {
+    "provider": "api-football",
+    "cache_path": "data/api_football/fixture_stats/south-africa/premier-soccer-league/2026/fixture_stats.json",
+    "cache_generated_at": "2027-01-02T10:16:34Z",
+    "api_football_season": "2026",
+    "season_window": [
+      "2026-07-01",
+      "2027-06-30"
+    ],
+    "season_filtered_out": 0,
+    "csv_import": "inactive_archive_only"
+  },
+  "competition": {
+    "league_code": "RSA",
+    "country": "South Africa",
+    "league": "Premier Soccer League",
+    "football_data_code": "RSA",
+    "api_football_league_id": 288,
+    "api_football_season": "2026",
+    "season": "2026-2027",
+    "app_season": "2026-2027",
+    "priority_group": "top_flight_expansion",
+    "data_level": "fixture_statistics_enriched",
+    "target_api_football_season": "2026",
+    "target_app_season": "2026-2027",
+    "target_season_start": "2026-08-01",
+    "target_season_end": "2027-05-22",
+    "lifecycle": "active",
+    "stats_role": "historical_support",
+    "stats_visible_without_odds": true,
+    "betting_requires_exact_odds": true
+  },
+  "readiness": {
+    "min_fixtures": 15,
+    "min_coverage": 0.65,
+    "completed_fixtures": 100,
+    "fixtures_with_any_stats": 100,
+    "fixtures_with_bb_core_stats": 98,
+    "any_stats_coverage": 1.0,
+    "bb_core_coverage": 0.98,
+    "group_counts": {
+      "shots_total": 100,
+      "shots_on_target": 100,
+      "corners": 100,
+      "fouls": 99,
+      "yellow_cards": 98,
+      "red_cards": 72,
+      "possession": 100,
+      "passes": 99,
+      "xg": 74
+    },
+    "group_coverage": {
+      "shots_total": 1.0,
+      "shots_on_target": 1.0,
+      "corners": 1.0,
+      "fouls": 0.99,
+      "yellow_cards": 0.98,
+      "red_cards": 0.72,
+      "possession": 1.0,
+      "passes": 0.99,
+      "xg": 0.74
+    },
+    "bb_ready_candidate": true,
+    "notes": [
+      "ok"
+    ]
+  },
+  "matches": [
+    {
+      "fixture_id": 1600297,
+      "date_utc": "2026-08-01T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Golden Arrows",
+      "away_team": "Chippa United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 11,
+        "HST": 6,
+        "AST": 2,
+        "HC": 13,
+        "AC": 2,
+        "HF": 12,
+        "AF": 15,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 2,
+        "ASaves": 6,
+        "HPasses": 504,
+        "APasses": 349,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 280,
+        "HxG": 1.01,
+        "AxG": 0.6
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600298,
+      "date_utc": "2026-08-01T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Orlando Pirates",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 9,
+        "HST": 5,
+        "AST": 4,
+        "HC": 2,
+        "AC": 2,
+        "HF": 16,
+        "AF": 12,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 434,
+        "APasses": 499,
+        "HPassesAccurate": 366,
+        "APassesAccurate": 426,
+        "HxG": 1.6,
+        "AxG": 0.24
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600299,
+      "date_utc": "2026-08-01T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Stellenbosch",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 8,
+        "HST": 1,
+        "AST": 3,
+        "HC": 3,
+        "AC": 5,
+        "HF": 14,
+        "AF": 19,
+        "HY": 2,
+        "AY": 4,
+        "HR": null,
+        "AR": null,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 375,
+        "APasses": 423,
+        "HPassesAccurate": 242,
+        "APassesAccurate": 293,
+        "HxG": 0.54,
+        "AxG": 1.11
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600301,
+      "date_utc": "2026-08-01T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Sekhukhune United",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 8,
+        "HST": 4,
+        "AST": 3,
+        "HC": 2,
+        "AC": 6,
+        "HF": 18,
+        "AF": 11,
+        "HY": 3,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 301,
+        "APasses": 486,
+        "HPassesAccurate": 202,
+        "APassesAccurate": 381,
+        "HxG": 0.24,
+        "AxG": 0.67
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600302,
+      "date_utc": "2026-08-01T18:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Kruger United",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 13,
+        "HST": 4,
+        "AST": 6,
+        "HC": 1,
+        "AC": 2,
+        "HF": 15,
+        "AF": 18,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 347,
+        "APasses": 522,
+        "HPassesAccurate": 265,
+        "APassesAccurate": 447,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 3,
+      "home_score": 1,
+      "away_score": 3,
+      "fthg": 1,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600303,
+      "date_utc": "2026-08-02T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Richards Bay",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 10,
+        "HST": 6,
+        "AST": 6,
+        "HC": 12,
+        "AC": 1,
+        "HF": 12,
+        "AF": 12,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 4,
+        "ASaves": 6,
+        "HPasses": 575,
+        "APasses": 270,
+        "HPassesAccurate": 450,
+        "APassesAccurate": 152,
+        "HxG": 0.73,
+        "AxG": 2.17
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600304,
+      "date_utc": "2026-08-02T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Siwelele",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 8,
+        "HST": 4,
+        "AST": 4,
+        "HC": 10,
+        "AC": 2,
+        "HF": 13,
+        "AF": 10,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 355,
+        "APasses": 352,
+        "HPassesAccurate": 246,
+        "APassesAccurate": 258,
+        "HxG": 1.69,
+        "AxG": 1.57
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600305,
+      "date_utc": "2026-08-11T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Chippa United",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 10,
+        "HST": 2,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 10,
+        "AF": 7,
+        "HY": 1,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 401,
+        "APasses": 339,
+        "HPassesAccurate": 331,
+        "APassesAccurate": 256,
+        "HxG": 0.76,
+        "AxG": 0.45
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600306,
+      "date_utc": "2026-08-11T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Marumo Gallants",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 10,
+        "HST": 2,
+        "AST": 2,
+        "HC": 9,
+        "AC": 1,
+        "HF": 8,
+        "AF": 28,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 291,
+        "APasses": 282,
+        "HPassesAccurate": 196,
+        "APassesAccurate": 206,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600307,
+      "date_utc": "2026-08-11T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Polokwane City",
+      "away_team": "Stellenbosch",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 10,
+        "HST": 4,
+        "AST": 5,
+        "HC": 5,
+        "AC": 6,
+        "HF": 8,
+        "AF": 12,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 298,
+        "APasses": 301,
+        "HPassesAccurate": 177,
+        "APassesAccurate": 188,
+        "HxG": 0.95,
+        "AxG": 1.04
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 3,
+      "home_score": 3,
+      "away_score": 3,
+      "fthg": 3,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600308,
+      "date_utc": "2026-08-11T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "TS Galaxy",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 20,
+        "HST": 2,
+        "AST": 7,
+        "HC": 0,
+        "AC": 6,
+        "HF": 13,
+        "AF": 7,
+        "HY": 2,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 25,
+        "APossession": 75,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 240,
+        "APasses": 749,
+        "HPassesAccurate": 175,
+        "APassesAccurate": 668,
+        "HxG": 0.55,
+        "AxG": 3.69
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600309,
+      "date_utc": "2026-08-12T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Amazulu",
+      "away_team": "Orlando Pirates",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 24,
+        "HST": 1,
+        "AST": 9,
+        "HC": 7,
+        "AC": 10,
+        "HF": 9,
+        "AF": 4,
+        "HY": 1,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 29,
+        "APossession": 71,
+        "HSaves": 7,
+        "ASaves": 0,
+        "HPasses": 287,
+        "APasses": 727,
+        "HPassesAccurate": 205,
+        "APassesAccurate": 637,
+        "HxG": 1.36,
+        "AxG": 1.92
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600310,
+      "date_utc": "2026-08-12T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Durban City",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 8,
+        "HST": 11,
+        "AST": 2,
+        "HC": 8,
+        "AC": 5,
+        "HF": 11,
+        "AF": 16,
+        "HY": 4,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 10,
+        "HPasses": 401,
+        "APasses": 292,
+        "HPassesAccurate": 253,
+        "APassesAccurate": 159,
+        "HxG": 1.18,
+        "AxG": 0.28
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600311,
+      "date_utc": "2026-08-12T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Kaizer Chiefs",
+      "away_team": "Sekhukhune United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 4,
+        "HST": 5,
+        "AST": 2,
+        "HC": 2,
+        "AC": 4,
+        "HF": 9,
+        "AF": 4,
+        "HY": 0,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 619,
+        "APasses": 408,
+        "HPassesAccurate": 524,
+        "APassesAccurate": 323,
+        "HxG": 0.97,
+        "AxG": 0.4
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600312,
+      "date_utc": "2026-08-12T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 2",
+      "home_team": "Milford FC",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 15,
+        "HST": 3,
+        "AST": 3,
+        "HC": 2,
+        "AC": 9,
+        "HF": 15,
+        "AF": 14,
+        "HY": 0,
+        "AY": 3,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 445,
+        "APasses": 481,
+        "HPassesAccurate": 337,
+        "APassesAccurate": 367,
+        "HxG": 0.55,
+        "AxG": 1.19
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600313,
+      "date_utc": "2026-08-14T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Stellenbosch",
+      "away_team": "Marumo Gallants",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 17,
+        "HST": 4,
+        "AST": 4,
+        "HC": 4,
+        "AC": 6,
+        "HF": 15,
+        "AF": 12,
+        "HY": 2,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 336,
+        "APasses": 485,
+        "HPassesAccurate": 213,
+        "APassesAccurate": 359,
+        "HxG": 1.57,
+        "AxG": 0.95
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600314,
+      "date_utc": "2026-08-15T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Amazulu",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 19,
+        "HST": 5,
+        "AST": 7,
+        "HC": 1,
+        "AC": 5,
+        "HF": 7,
+        "AF": 6,
+        "HY": 1,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 37,
+        "APossession": 63,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 361,
+        "APasses": 639,
+        "HPassesAccurate": 271,
+        "APassesAccurate": 556,
+        "HxG": 2.18,
+        "AxG": 0.85
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600315,
+      "date_utc": "2026-08-15T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Kaizer Chiefs",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 10,
+        "HST": 3,
+        "AST": 2,
+        "HC": 1,
+        "AC": 3,
+        "HF": 13,
+        "AF": 17,
+        "HY": 4,
+        "AY": 4,
+        "HR": null,
+        "AR": null,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 283,
+        "APasses": 570,
+        "HPassesAccurate": 222,
+        "APassesAccurate": 511,
+        "HxG": 0.73,
+        "AxG": 0.63
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600316,
+      "date_utc": "2026-08-15T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Sekhukhune United",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 7,
+        "HST": 5,
+        "AST": 0,
+        "HC": 5,
+        "AC": 1,
+        "HF": 14,
+        "AF": 18,
+        "HY": 2,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 373,
+        "APasses": 325,
+        "HPassesAccurate": 259,
+        "APassesAccurate": 218,
+        "HxG": 1.79,
+        "AxG": 0.3
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600317,
+      "date_utc": "2026-08-15T18:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Durban City",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 10,
+        "HST": 5,
+        "AST": 5,
+        "HC": 9,
+        "AC": 4,
+        "HF": 10,
+        "AF": 14,
+        "HY": null,
+        "AY": null,
+        "HR": null,
+        "AR": null,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 4,
+        "ASaves": 5,
+        "HPasses": 473,
+        "APasses": 295,
+        "HPassesAccurate": 339,
+        "APassesAccurate": 193,
+        "HxG": 1.64,
+        "AxG": 0.78
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": false,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": false,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600318,
+      "date_utc": "2026-08-15T18:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Milford FC",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 10,
+        "HST": 7,
+        "AST": 2,
+        "HC": 7,
+        "AC": 1,
+        "HF": 9,
+        "AF": 19,
+        "HY": 2,
+        "AY": 4,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 388,
+        "APasses": 365,
+        "HPassesAccurate": 295,
+        "APassesAccurate": 283,
+        "HxG": 1.86,
+        "AxG": 1.05
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600319,
+      "date_utc": "2026-08-16T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "Chippa United",
+      "away_team": "Orlando Pirates",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 14,
+        "HST": 1,
+        "AST": 8,
+        "HC": 4,
+        "AC": 9,
+        "HF": 12,
+        "AF": 14,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 5,
+        "ASaves": 1,
+        "HPasses": 322,
+        "APasses": 498,
+        "HPassesAccurate": 259,
+        "APassesAccurate": 449,
+        "HxG": 0.84,
+        "AxG": 1.63
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 3,
+      "home_score": 0,
+      "away_score": 3,
+      "fthg": 0,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600320,
+      "date_utc": "2026-08-16T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 3",
+      "home_team": "TS Galaxy",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 13,
+        "HST": 2,
+        "AST": 3,
+        "HC": 2,
+        "AC": 8,
+        "HF": 11,
+        "AF": 8,
+        "HY": 3,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 3,
+        "ASaves": 2,
+        "HPasses": 391,
+        "APasses": 502,
+        "HPassesAccurate": 299,
+        "APassesAccurate": 432,
+        "HxG": 1.4,
+        "AxG": 0.77
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600300,
+      "date_utc": "2026-08-19T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 1",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Marumo Gallants",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 10,
+        "HST": 7,
+        "AST": 4,
+        "HC": 4,
+        "AC": 6,
+        "HF": 6,
+        "AF": 6,
+        "HY": 1,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 74,
+        "APossession": 26,
+        "HSaves": 4,
+        "ASaves": 5,
+        "HPasses": 790,
+        "APasses": 264,
+        "HPassesAccurate": 733,
+        "APassesAccurate": 214,
+        "HxG": 1.66,
+        "AxG": 0.49
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600321,
+      "date_utc": "2026-08-25T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Kruger United",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 11,
+        "HST": 4,
+        "AST": 6,
+        "HC": 13,
+        "AC": 2,
+        "HF": 15,
+        "AF": 10,
+        "HY": 4,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 368,
+        "APasses": 345,
+        "HPassesAccurate": 280,
+        "APassesAccurate": 242,
+        "HxG": 1.33,
+        "AxG": 1.88
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600322,
+      "date_utc": "2026-08-25T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Marumo Gallants",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 11,
+        "HST": 4,
+        "AST": 5,
+        "HC": 3,
+        "AC": 2,
+        "HF": 17,
+        "AF": 21,
+        "HY": 2,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 409,
+        "APasses": 390,
+        "HPassesAccurate": 321,
+        "APassesAccurate": 291,
+        "HxG": 0.73,
+        "AxG": 1.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600323,
+      "date_utc": "2026-08-25T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Orlando Pirates",
+      "away_team": "Sekhukhune United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 12,
+        "HST": 4,
+        "AST": 6,
+        "HC": 2,
+        "AC": 5,
+        "HF": 10,
+        "AF": 18,
+        "HY": 1,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 50,
+        "APossession": 50,
+        "HSaves": 6,
+        "ASaves": 2,
+        "HPasses": 451,
+        "APasses": 439,
+        "HPassesAccurate": 367,
+        "APassesAccurate": 361,
+        "HxG": 1.02,
+        "AxG": 1.09
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600324,
+      "date_utc": "2026-08-25T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Siwelele",
+      "away_team": "Chippa United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 4,
+        "HST": 3,
+        "AST": 1,
+        "HC": 6,
+        "AC": 1,
+        "HF": 13,
+        "AF": 6,
+        "HY": 2,
+        "AY": 3,
+        "HR": null,
+        "AR": null,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 360,
+        "APasses": 350,
+        "HPassesAccurate": 275,
+        "APassesAccurate": 259,
+        "HxG": 0.53,
+        "AxG": 0.13
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600325,
+      "date_utc": "2026-08-26T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Golden Arrows",
+      "away_team": "Stellenbosch",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 6,
+        "HST": 4,
+        "AST": 3,
+        "HC": 3,
+        "AC": 5,
+        "HF": 10,
+        "AF": 7,
+        "HY": 2,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 519,
+        "APasses": 355,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 263,
+        "HxG": 1.52,
+        "AxG": 0.29
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600326,
+      "date_utc": "2026-08-26T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 21,
+        "AS": 6,
+        "HST": 8,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 19,
+        "AF": 8,
+        "HY": 4,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 69,
+        "APossession": 31,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 610,
+        "APasses": 261,
+        "HPassesAccurate": 553,
+        "APassesAccurate": 203,
+        "HxG": 2.64,
+        "AxG": 0.38
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 2,
+      "home_score": 5,
+      "away_score": 2,
+      "fthg": 5,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 5,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600327,
+      "date_utc": "2026-08-26T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Polokwane City",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 16,
+        "HST": 3,
+        "AST": 2,
+        "HC": 1,
+        "AC": 4,
+        "HF": 12,
+        "AF": 7,
+        "HY": 2,
+        "AY": 0,
+        "HR": null,
+        "AR": null,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 281,
+        "APasses": 550,
+        "HPassesAccurate": 178,
+        "APassesAccurate": 437,
+        "HxG": 0.61,
+        "AxG": 0.37
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600328,
+      "date_utc": "2026-08-26T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 4",
+      "home_team": "Richards Bay",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 21,
+        "HST": 5,
+        "AST": 8,
+        "HC": 3,
+        "AC": 5,
+        "HF": 11,
+        "AF": 12,
+        "HY": 4,
+        "AY": 1,
+        "HR": null,
+        "AR": null,
+        "HPossession": 29,
+        "APossession": 71,
+        "HSaves": 6,
+        "ASaves": 4,
+        "HPasses": 259,
+        "APasses": 647,
+        "HPassesAccurate": 192,
+        "APassesAccurate": 578,
+        "HxG": 1.47,
+        "AxG": 2.42
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600329,
+      "date_utc": "2026-09-01T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Durban City",
+      "away_team": "Stellenbosch",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 6,
+        "HST": 1,
+        "AST": 1,
+        "HC": 4,
+        "AC": 0,
+        "HF": 8,
+        "AF": 13,
+        "HY": 0,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 67,
+        "APossession": 33,
+        "HSaves": 1,
+        "ASaves": 0,
+        "HPasses": 558,
+        "APasses": 280,
+        "HPassesAccurate": 432,
+        "APassesAccurate": 170,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600333,
+      "date_utc": "2026-09-01T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Kruger United",
+      "away_team": "Orlando Pirates",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 13,
+        "HST": 2,
+        "AST": 6,
+        "HC": 4,
+        "AC": 3,
+        "HF": 18,
+        "AF": 13,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 60,
+        "APossession": 40,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 407,
+        "APasses": 357,
+        "HPassesAccurate": 325,
+        "APassesAccurate": 267,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 4,
+      "home_score": 0,
+      "away_score": 4,
+      "fthg": 0,
+      "ftag": 4,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600372,
+      "date_utc": "2026-09-02T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 10",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 9,
+        "HST": 6,
+        "AST": 6,
+        "HC": 1,
+        "AC": 4,
+        "HF": 11,
+        "AF": 11,
+        "HY": 3,
+        "AY": 2,
+        "HR": null,
+        "AR": null,
+        "HPossession": 61,
+        "APossession": 39,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 588,
+        "APasses": 367,
+        "HPassesAccurate": 526,
+        "APassesAccurate": 309,
+        "HxG": 2.07,
+        "AxG": 1.09
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": false,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600330,
+      "date_utc": "2026-09-04T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Marumo Gallants",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 8,
+        "HST": 4,
+        "AST": 3,
+        "HC": 5,
+        "AC": 2,
+        "HF": 9,
+        "AF": 20,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 443,
+        "APasses": 260,
+        "HPassesAccurate": 341,
+        "APassesAccurate": 148,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_score": 2,
+      "away_score": 2,
+      "fthg": 2,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 2,
+      "goals": {
+        "home": 2,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600331,
+      "date_utc": "2026-09-04T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Richards Bay",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 16,
+        "HST": 3,
+        "AST": 2,
+        "HC": 7,
+        "AC": 7,
+        "HF": 12,
+        "AF": 15,
+        "HY": 3,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 468,
+        "APasses": 358,
+        "HPassesAccurate": 370,
+        "APassesAccurate": 275,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600332,
+      "date_utc": "2026-09-05T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Chippa United",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 15,
+        "HST": 2,
+        "AST": 2,
+        "HC": 8,
+        "AC": 6,
+        "HF": 14,
+        "AF": 7,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 47,
+        "APossession": 53,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 422,
+        "APasses": 474,
+        "HPassesAccurate": 347,
+        "APassesAccurate": 415,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600334,
+      "date_utc": "2026-09-05T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Sekhukhune United",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 7,
+        "HST": 2,
+        "AST": 0,
+        "HC": 2,
+        "AC": 8,
+        "HF": 11,
+        "AF": 17,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 401,
+        "APasses": 418,
+        "HPassesAccurate": 313,
+        "APassesAccurate": 304,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600336,
+      "date_utc": "2026-09-06T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Golden Arrows",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 12,
+        "HST": 6,
+        "AST": 4,
+        "HC": 11,
+        "AC": 1,
+        "HF": 12,
+        "AF": 12,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 370,
+        "APasses": 553,
+        "HPassesAccurate": 306,
+        "APassesAccurate": 482,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600335,
+      "date_utc": "2026-09-06T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 5",
+      "home_team": "Kaizer Chiefs",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 9,
+        "HST": 6,
+        "AST": 4,
+        "HC": 6,
+        "AC": 2,
+        "HF": 8,
+        "AF": 12,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 56,
+        "APossession": 44,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 537,
+        "APasses": 425,
+        "HPassesAccurate": 473,
+        "APassesAccurate": 345,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600345,
+      "date_utc": "2026-09-09T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 6,
+        "HST": 9,
+        "AST": 0,
+        "HC": 10,
+        "AC": 0,
+        "HF": 10,
+        "AF": 4,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 72,
+        "APossession": 28,
+        "HSaves": 0,
+        "ASaves": 6,
+        "HPasses": 751,
+        "APasses": 292,
+        "HPassesAccurate": 678,
+        "APassesAccurate": 225,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600337,
+      "date_utc": "2026-09-11T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Stellenbosch",
+      "away_team": "Sekhukhune United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 6,
+        "HST": 5,
+        "AST": 4,
+        "HC": 7,
+        "AC": 1,
+        "HF": 18,
+        "AF": 21,
+        "HY": 4,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 397,
+        "APasses": 350,
+        "HPassesAccurate": 282,
+        "APassesAccurate": 234,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600338,
+      "date_utc": "2026-09-12T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Amazulu",
+      "away_team": "Marumo Gallants",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 7,
+        "HST": 3,
+        "AST": 1,
+        "HC": 3,
+        "AC": 2,
+        "HF": 12,
+        "AF": 12,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 517,
+        "APasses": 377,
+        "HPassesAccurate": 454,
+        "APassesAccurate": 307,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600339,
+      "date_utc": "2026-09-12T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Polokwane City",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 15,
+        "HST": 3,
+        "AST": 5,
+        "HC": 5,
+        "AC": 4,
+        "HF": 13,
+        "AF": 8,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 295,
+        "APasses": 442,
+        "HPassesAccurate": 231,
+        "APassesAccurate": 374,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600340,
+      "date_utc": "2026-09-12T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Chippa United",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 6,
+        "AS": 21,
+        "HST": 1,
+        "AST": 7,
+        "HC": 2,
+        "AC": 7,
+        "HF": 10,
+        "AF": 17,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 6,
+        "ASaves": 0,
+        "HPasses": 298,
+        "APasses": 561,
+        "HPassesAccurate": 223,
+        "APassesAccurate": 492,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600341,
+      "date_utc": "2026-09-13T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Milford FC",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 11,
+        "HST": 7,
+        "AST": 3,
+        "HC": 6,
+        "AC": 6,
+        "HF": 11,
+        "AF": 12,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 634,
+        "APasses": 376,
+        "HPassesAccurate": 573,
+        "APassesAccurate": 312,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 5,
+      "away_goals": 1,
+      "home_score": 5,
+      "away_score": 1,
+      "fthg": 5,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 5,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 5,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600342,
+      "date_utc": "2026-09-13T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Siwelele",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 11,
+        "HST": 2,
+        "AST": 3,
+        "HC": 10,
+        "AC": 5,
+        "HF": 11,
+        "AF": 10,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 388,
+        "APasses": 416,
+        "HPassesAccurate": 304,
+        "APassesAccurate": 343,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600343,
+      "date_utc": "2026-09-13T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "TS Galaxy",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 14,
+        "HST": 4,
+        "AST": 6,
+        "HC": 3,
+        "AC": 3,
+        "HF": 14,
+        "AF": 14,
+        "HY": 3,
+        "AY": 2,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 5,
+        "ASaves": 4,
+        "HPasses": 319,
+        "APasses": 351,
+        "HPassesAccurate": 221,
+        "APassesAccurate": 274,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600344,
+      "date_utc": "2026-09-17T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 6",
+      "home_team": "Orlando Pirates",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 6,
+        "HST": 8,
+        "AST": 4,
+        "HC": 11,
+        "AC": 3,
+        "HF": 9,
+        "AF": 15,
+        "HY": 2,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 4,
+        "ASaves": 6,
+        "HPasses": 526,
+        "APasses": 304,
+        "HPassesAccurate": 455,
+        "APassesAccurate": 229,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600346,
+      "date_utc": "2026-09-19T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Richards Bay",
+      "away_team": "Sekhukhune United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 16,
+        "AS": 10,
+        "HST": 6,
+        "AST": 4,
+        "HC": 9,
+        "AC": 3,
+        "HF": 11,
+        "AF": 15,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 1,
+        "ASaves": 4,
+        "HPasses": 381,
+        "APasses": 290,
+        "HPassesAccurate": 267,
+        "APassesAccurate": 194,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 3,
+      "home_score": 2,
+      "away_score": 3,
+      "fthg": 2,
+      "ftag": 3,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 3
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 3
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600349,
+      "date_utc": "2026-09-19T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Polokwane City",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 10,
+        "HST": 1,
+        "AST": 3,
+        "HC": 10,
+        "AC": 3,
+        "HF": 8,
+        "AF": 7,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 54,
+        "APossession": 46,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 474,
+        "APasses": 417,
+        "HPassesAccurate": 396,
+        "APassesAccurate": 330,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600350,
+      "date_utc": "2026-09-19T18:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Kruger United",
+      "away_team": "Stellenbosch",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 10,
+        "HST": 3,
+        "AST": 3,
+        "HC": 9,
+        "AC": 3,
+        "HF": 12,
+        "AF": 14,
+        "HY": 0,
+        "AY": 3,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 62,
+        "APossession": 38,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 452,
+        "APasses": 289,
+        "HPassesAccurate": 348,
+        "APassesAccurate": 185,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600347,
+      "date_utc": "2026-09-20T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Golden Arrows",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 11,
+        "HST": 2,
+        "AST": 1,
+        "HC": 1,
+        "AC": 9,
+        "HF": 14,
+        "AF": 18,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 334,
+        "APasses": 506,
+        "HPassesAccurate": 258,
+        "APassesAccurate": 426,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600348,
+      "date_utc": "2026-09-20T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Milford FC",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 9,
+        "HST": 5,
+        "AST": 3,
+        "HC": 4,
+        "AC": 6,
+        "HF": 10,
+        "AF": 18,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 462,
+        "APasses": 388,
+        "HPassesAccurate": 373,
+        "APassesAccurate": 307,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600351,
+      "date_utc": "2026-09-20T13:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "Marumo Gallants",
+      "away_team": "Orlando Pirates",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 10,
+        "HST": 0,
+        "AST": 5,
+        "HC": 4,
+        "AC": 7,
+        "HF": 13,
+        "AF": 9,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 35,
+        "APossession": 65,
+        "HSaves": 3,
+        "ASaves": 0,
+        "HPasses": 302,
+        "APasses": 578,
+        "HPassesAccurate": 240,
+        "APassesAccurate": 513,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600352,
+      "date_utc": "2026-09-20T15:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 7",
+      "home_team": "TS Galaxy",
+      "away_team": "Chippa United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 14,
+        "HST": 1,
+        "AST": 4,
+        "HC": 4,
+        "AC": 5,
+        "HF": 21,
+        "AF": 17,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 407,
+        "APasses": 318,
+        "HPassesAccurate": 333,
+        "APassesAccurate": 245,
+        "HxG": null,
+        "AxG": null
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": false
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600353,
+      "date_utc": "2026-10-13T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Durban City",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 8,
+        "HST": 2,
+        "AST": 6,
+        "HC": 5,
+        "AC": 5,
+        "HF": null,
+        "AF": null,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 30,
+        "APossession": 70,
+        "HSaves": null,
+        "ASaves": null,
+        "HPasses": null,
+        "APasses": null,
+        "HPassesAccurate": null,
+        "APassesAccurate": null,
+        "HxG": 0,
+        "AxG": 0.09
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": false,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": false,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600356,
+      "date_utc": "2026-10-13T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Kaizer Chiefs",
+      "away_team": "Stellenbosch",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 5,
+        "HST": 4,
+        "AST": 1,
+        "HC": 9,
+        "AC": 4,
+        "HF": 17,
+        "AF": 20,
+        "HY": 3,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 67,
+        "APossession": 33,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 517,
+        "APasses": 245,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 159,
+        "HxG": 1.21,
+        "AxG": 0.91
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600358,
+      "date_utc": "2026-10-13T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Richards Bay",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 23,
+        "HST": 3,
+        "AST": 9,
+        "HC": 2,
+        "AC": 7,
+        "HF": 7,
+        "AF": 17,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 25,
+        "APossession": 75,
+        "HSaves": 5,
+        "ASaves": 2,
+        "HPasses": 267,
+        "APasses": 768,
+        "HPassesAccurate": 205,
+        "APassesAccurate": 722,
+        "HxG": 0.6,
+        "AxG": 1.92
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 4,
+      "home_score": 1,
+      "away_score": 4,
+      "fthg": 1,
+      "ftag": 4,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 4
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 4
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600360,
+      "date_utc": "2026-10-13T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Orlando Pirates",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 9,
+        "HST": 8,
+        "AST": 1,
+        "HC": 2,
+        "AC": 2,
+        "HF": 15,
+        "AF": 9,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 461,
+        "APasses": 468,
+        "HPassesAccurate": 383,
+        "APassesAccurate": 396,
+        "HxG": 2.05,
+        "AxG": 0.68
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600354,
+      "date_utc": "2026-10-17T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Chippa United",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 16,
+        "HST": 4,
+        "AST": 3,
+        "HC": 2,
+        "AC": 3,
+        "HF": 9,
+        "AF": 17,
+        "HY": 0,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 332,
+        "APasses": 364,
+        "HPassesAccurate": 258,
+        "APassesAccurate": 294,
+        "HxG": 0.22,
+        "AxG": 0.21
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600355,
+      "date_utc": "2026-10-17T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Golden Arrows",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 10,
+        "HST": 2,
+        "AST": 4,
+        "HC": 1,
+        "AC": 3,
+        "HF": 13,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 52,
+        "APossession": 48,
+        "HSaves": 2,
+        "ASaves": 2,
+        "HPasses": 501,
+        "APasses": 480,
+        "HPassesAccurate": 418,
+        "APassesAccurate": 396,
+        "HxG": 0.89,
+        "AxG": 1.1
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600357,
+      "date_utc": "2026-10-17T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Sekhukhune United",
+      "away_team": "Marumo Gallants",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 12,
+        "HST": 3,
+        "AST": 2,
+        "HC": 5,
+        "AC": 2,
+        "HF": 14,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 43,
+        "APossession": 57,
+        "HSaves": 2,
+        "ASaves": 0,
+        "HPasses": 354,
+        "APasses": 423,
+        "HPassesAccurate": 278,
+        "APassesAccurate": 332,
+        "HxG": 1.65,
+        "AxG": 0.68
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600359,
+      "date_utc": "2026-10-18T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 8",
+      "home_team": "Siwelele",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 6,
+        "HST": 4,
+        "AST": 1,
+        "HC": 2,
+        "AC": 4,
+        "HF": 10,
+        "AF": 15,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 66,
+        "APossession": 34,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 499,
+        "APasses": 247,
+        "HPassesAccurate": 417,
+        "APassesAccurate": 161,
+        "HxG": 0.61,
+        "AxG": 0.19
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600361,
+      "date_utc": "2026-10-30T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Marumo Gallants",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 20,
+        "AS": 9,
+        "HST": 7,
+        "AST": 2,
+        "HC": 3,
+        "AC": 6,
+        "HF": 11,
+        "AF": 13,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 41,
+        "APossession": 59,
+        "HSaves": 0,
+        "ASaves": 4,
+        "HPasses": 347,
+        "APasses": 506,
+        "HPassesAccurate": 267,
+        "APassesAccurate": 417,
+        "HxG": 1.8,
+        "AxG": 0.43
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_score": 3,
+      "away_score": 2,
+      "fthg": 3,
+      "ftag": 2,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600363,
+      "date_utc": "2026-10-31T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Orlando Pirates",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 14,
+        "HST": 3,
+        "AST": 2,
+        "HC": 2,
+        "AC": 6,
+        "HF": 19,
+        "AF": 7,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 1,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 1,
+        "ASaves": 1,
+        "HPasses": 460,
+        "APasses": 420,
+        "HPassesAccurate": 396,
+        "APassesAccurate": 345,
+        "HxG": 1.99,
+        "AxG": 1.7
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 1,
+      "home_score": 2,
+      "away_score": 1,
+      "fthg": 2,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 2,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600368,
+      "date_utc": "2026-10-31T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Milford FC",
+      "away_team": "Sekhukhune United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 9,
+        "HST": 2,
+        "AST": 4,
+        "HC": 1,
+        "AC": 6,
+        "HF": 12,
+        "AF": 19,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 508,
+        "APasses": 455,
+        "HPassesAccurate": 399,
+        "APassesAccurate": 361,
+        "HxG": 0.3,
+        "AxG": 0.61
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600362,
+      "date_utc": "2026-10-31T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Stellenbosch",
+      "away_team": "Chippa United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 7,
+        "HST": 3,
+        "AST": 5,
+        "HC": 7,
+        "AC": 2,
+        "HF": 12,
+        "AF": 8,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 59,
+        "APossession": 41,
+        "HSaves": 3,
+        "ASaves": 3,
+        "HPasses": 474,
+        "APasses": 338,
+        "HPassesAccurate": 399,
+        "APassesAccurate": 256,
+        "HxG": 1.02,
+        "AxG": 1.09
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600364,
+      "date_utc": "2026-10-31T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Amazulu",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 13,
+        "HST": 3,
+        "AST": 1,
+        "HC": 2,
+        "AC": 4,
+        "HF": 14,
+        "AF": 13,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 1,
+        "ASaves": 2,
+        "HPasses": 357,
+        "APasses": 532,
+        "HPassesAccurate": 272,
+        "APassesAccurate": 447,
+        "HxG": 0.62,
+        "AxG": 0.99
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600365,
+      "date_utc": "2026-10-31T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Polokwane City",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 6,
+        "HST": 1,
+        "AST": 3,
+        "HC": 11,
+        "AC": 2,
+        "HF": 10,
+        "AF": 15,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 42,
+        "APossession": 58,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 266,
+        "APasses": 409,
+        "HPassesAccurate": 187,
+        "APassesAccurate": 344,
+        "HxG": 0.97,
+        "AxG": 0.25
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600366,
+      "date_utc": "2026-10-31T18:15:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Kruger United",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 15,
+        "HST": 4,
+        "AST": 4,
+        "HC": 2,
+        "AC": 4,
+        "HF": 22,
+        "AF": 10,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 403,
+        "APasses": 422,
+        "HPassesAccurate": 293,
+        "APassesAccurate": 298,
+        "HxG": 1.33,
+        "AxG": 0.73
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 2,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600367,
+      "date_utc": "2026-10-31T18:15:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 9",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 22,
+        "AS": 5,
+        "HST": 9,
+        "AST": 1,
+        "HC": 11,
+        "AC": 2,
+        "HF": 14,
+        "AF": 6,
+        "HY": 1,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 68,
+        "APossession": 32,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 627,
+        "APasses": 284,
+        "HPassesAccurate": 577,
+        "APassesAccurate": 221,
+        "HxG": 1.75,
+        "AxG": 0.94
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 4,
+      "away_goals": 1,
+      "home_score": 4,
+      "away_score": 1,
+      "fthg": 4,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 4,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 4,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600377,
+      "date_utc": "2026-11-24T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Durban City",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 7,
+        "AS": 14,
+        "HST": 3,
+        "AST": 3,
+        "HC": 2,
+        "AC": 7,
+        "HF": 8,
+        "AF": 7,
+        "HY": 0,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 53,
+        "APossession": 47,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 336,
+        "APasses": 290,
+        "HPassesAccurate": 216,
+        "APassesAccurate": 179,
+        "HxG": 0.53,
+        "AxG": 1
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 1,
+      "home_score": 3,
+      "away_score": 1,
+      "fthg": 3,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 1,
+      "goals": {
+        "home": 3,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600381,
+      "date_utc": "2026-11-24T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Orlando Pirates",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 26,
+        "AS": 11,
+        "HST": 7,
+        "AST": 2,
+        "HC": 6,
+        "AC": 5,
+        "HF": 12,
+        "AF": 4,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 5,
+        "HPasses": 512,
+        "APasses": 311,
+        "HPassesAccurate": 453,
+        "APassesAccurate": 249,
+        "HxG": 1.79,
+        "AxG": 1.31
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600378,
+      "date_utc": "2026-11-27T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Stellenbosch",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 12,
+        "HST": 2,
+        "AST": 2,
+        "HC": 5,
+        "AC": 5,
+        "HF": 21,
+        "AF": 12,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 48,
+        "APossession": 52,
+        "HSaves": 2,
+        "ASaves": 1,
+        "HPasses": 368,
+        "APasses": 398,
+        "HPassesAccurate": 259,
+        "APassesAccurate": 305,
+        "HxG": 0.89,
+        "AxG": 0.59
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600380,
+      "date_utc": "2026-11-28T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Chippa United",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 5,
+        "AS": 13,
+        "HST": 2,
+        "AST": 3,
+        "HC": 1,
+        "AC": 6,
+        "HF": 19,
+        "AF": 14,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 384,
+        "APasses": 483,
+        "HPassesAccurate": 315,
+        "APassesAccurate": 412,
+        "HxG": 0.77,
+        "AxG": 1.22
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600382,
+      "date_utc": "2026-11-28T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Kruger United",
+      "away_team": "Mamelodi Sundowns",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 21,
+        "HST": 5,
+        "AST": 8,
+        "HC": 8,
+        "AC": 10,
+        "HF": 14,
+        "AF": 11,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 4,
+        "HPasses": 319,
+        "APasses": 424,
+        "HPassesAccurate": 241,
+        "APassesAccurate": 356,
+        "HxG": 1.62,
+        "AxG": 3.12
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 5,
+      "home_score": 1,
+      "away_score": 5,
+      "fthg": 1,
+      "ftag": 5,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 1,
+        "away": 5
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 5
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600383,
+      "date_utc": "2026-11-29T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Marumo Gallants",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 5,
+        "HST": 2,
+        "AST": 1,
+        "HC": 5,
+        "AC": 4,
+        "HF": 9,
+        "AF": 18,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 57,
+        "APossession": 43,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 480,
+        "APasses": 364,
+        "HPassesAccurate": 391,
+        "APassesAccurate": 274,
+        "HxG": 1.02,
+        "AxG": 0.41
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600384,
+      "date_utc": "2026-11-29T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Sekhukhune United",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 9,
+        "HST": 5,
+        "AST": 1,
+        "HC": 14,
+        "AC": 3,
+        "HF": 9,
+        "AF": 13,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 49,
+        "APossession": 51,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 354,
+        "APasses": 399,
+        "HPassesAccurate": 275,
+        "APassesAccurate": 312,
+        "HxG": 1.3,
+        "AxG": 0.64
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600385,
+      "date_utc": "2026-12-04T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Marumo Gallants",
+      "away_team": "Chippa United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 15,
+        "AS": 5,
+        "HST": 4,
+        "AST": 2,
+        "HC": 2,
+        "AC": 4,
+        "HF": 13,
+        "AF": 14,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 55,
+        "APossession": 45,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 467,
+        "APasses": 392,
+        "HPassesAccurate": 397,
+        "APassesAccurate": 315,
+        "HxG": 1.78,
+        "AxG": 0.19
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600386,
+      "date_utc": "2026-12-05T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Golden Arrows",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 14,
+        "HST": 3,
+        "AST": 4,
+        "HC": 1,
+        "AC": 3,
+        "HF": 17,
+        "AF": 11,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 3,
+        "ASaves": 1,
+        "HPasses": 366,
+        "APasses": 428,
+        "HPassesAccurate": 293,
+        "APassesAccurate": 352,
+        "HxG": 1.75,
+        "AxG": 1.11
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600390,
+      "date_utc": "2026-12-05T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Milford FC",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 12,
+        "AS": 10,
+        "HST": 4,
+        "AST": 3,
+        "HC": 5,
+        "AC": 4,
+        "HF": 9,
+        "AF": 12,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 1,
+        "ASaves": 3,
+        "HPasses": 544,
+        "APasses": 381,
+        "HPassesAccurate": 435,
+        "APassesAccurate": 279,
+        "HxG": 0.65,
+        "AxG": 1.02
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_score": 1,
+      "away_score": 2,
+      "fthg": 1,
+      "ftag": 2,
+      "hthg": 1,
+      "htag": 2,
+      "goals": {
+        "home": 1,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600388,
+      "date_utc": "2026-12-05T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Polokwane City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 24,
+        "AS": 12,
+        "HST": 8,
+        "AST": 1,
+        "HC": 2,
+        "AC": 3,
+        "HF": 13,
+        "AF": 9,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 76,
+        "APossession": 24,
+        "HSaves": 1,
+        "ASaves": 5,
+        "HPasses": 752,
+        "APasses": 227,
+        "HPassesAccurate": 685,
+        "APassesAccurate": 165,
+        "HxG": 2.52,
+        "AxG": 0.71
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 3,
+      "away_goals": 0,
+      "home_score": 3,
+      "away_score": 0,
+      "fthg": 3,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 3,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 3,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600389,
+      "date_utc": "2026-12-05T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Sekhukhune United",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 4,
+        "HST": 4,
+        "AST": 1,
+        "HC": 5,
+        "AC": 0,
+        "HF": 20,
+        "AF": 13,
+        "HY": 3,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 63,
+        "APossession": 37,
+        "HSaves": 0,
+        "ASaves": 5,
+        "HPasses": 611,
+        "APasses": 342,
+        "HPassesAccurate": 540,
+        "APassesAccurate": 267,
+        "HxG": 1.25,
+        "AxG": 0.22
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600392,
+      "date_utc": "2026-12-06T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "TS Galaxy",
+      "away_team": "Richards Bay",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 19,
+        "AS": 6,
+        "HST": 4,
+        "AST": 1,
+        "HC": 1,
+        "AC": 5,
+        "HF": 19,
+        "AF": 12,
+        "HY": 2,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 0,
+        "ASaves": 3,
+        "HPasses": 518,
+        "APasses": 383,
+        "HPassesAccurate": 428,
+        "APassesAccurate": 298,
+        "HxG": 2.45,
+        "AxG": 1.13
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600391,
+      "date_utc": "2026-12-08T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 12",
+      "home_team": "Siwelele",
+      "away_team": "Durban City",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 15,
+        "HST": 3,
+        "AST": 4,
+        "HC": 2,
+        "AC": 9,
+        "HF": 13,
+        "AF": 12,
+        "HY": 0,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 39,
+        "APossession": 61,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 284,
+        "APasses": 417,
+        "HPassesAccurate": 189,
+        "APassesAccurate": 344,
+        "HxG": 1.1,
+        "AxG": 1.3
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 2,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 2,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600379,
+      "date_utc": "2026-12-09T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 11",
+      "home_team": "Amazulu",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 15,
+        "HST": 2,
+        "AST": 6,
+        "HC": 9,
+        "AC": 10,
+        "HF": 15,
+        "AF": 6,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 33,
+        "APossession": 67,
+        "HSaves": 4,
+        "ASaves": 1,
+        "HPasses": 475,
+        "APasses": 865,
+        "HPassesAccurate": 352,
+        "APassesAccurate": 716,
+        "HxG": 0.77,
+        "AxG": 0.81
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600393,
+      "date_utc": "2026-12-15T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Chippa United",
+      "away_team": "Amazulu",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 8,
+        "AS": 11,
+        "HST": 5,
+        "AST": 4,
+        "HC": 4,
+        "AC": 4,
+        "HF": 8,
+        "AF": 9,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 16,
+        "APossession": 84,
+        "HSaves": 3,
+        "ASaves": 5,
+        "HPasses": 548,
+        "APasses": 352,
+        "HPassesAccurate": 470,
+        "APassesAccurate": 276,
+        "HxG": 0.78,
+        "AxG": 1.39
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600394,
+      "date_utc": "2026-12-15T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Durban City",
+      "away_team": "Marumo Gallants",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 10,
+        "AS": 9,
+        "HST": 3,
+        "AST": 4,
+        "HC": 2,
+        "AC": 3,
+        "HF": 16,
+        "AF": 17,
+        "HY": 4,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 58,
+        "APossession": 42,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 491,
+        "APasses": 351,
+        "HPassesAccurate": 378,
+        "APassesAccurate": 257,
+        "HxG": 0.58,
+        "AxG": 1.08
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600395,
+      "date_utc": "2026-12-15T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Kaizer Chiefs",
+      "away_team": "TS Galaxy",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 7,
+        "HST": 4,
+        "AST": 1,
+        "HC": 4,
+        "AC": 3,
+        "HF": 16,
+        "AF": 16,
+        "HY": 3,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 65,
+        "APossession": 35,
+        "HSaves": 0,
+        "ASaves": 2,
+        "HPasses": 607,
+        "APasses": 325,
+        "HPassesAccurate": 528,
+        "APassesAccurate": 248,
+        "HxG": 0.51,
+        "AxG": 0.9
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600396,
+      "date_utc": "2026-12-15T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Kruger United",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 14,
+        "AS": 12,
+        "HST": 4,
+        "AST": 7,
+        "HC": 2,
+        "AC": 0,
+        "HF": 17,
+        "AF": 9,
+        "HY": 1,
+        "AY": 1,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 6,
+        "ASaves": 3,
+        "HPasses": 450,
+        "APasses": 524,
+        "HPassesAccurate": 356,
+        "APassesAccurate": 398,
+        "HxG": 0.95,
+        "AxG": 1.53
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_score": 1,
+      "away_score": 1,
+      "fthg": 1,
+      "ftag": 1,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600398,
+      "date_utc": "2026-12-15T17:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Stellenbosch",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 4,
+        "AS": 13,
+        "HST": 0,
+        "AST": 1,
+        "HC": 2,
+        "AC": 3,
+        "HF": 13,
+        "AF": 7,
+        "HY": 3,
+        "AY": 4,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 38,
+        "APossession": 62,
+        "HSaves": 1,
+        "ASaves": 0,
+        "HPasses": 317,
+        "APasses": 540,
+        "HPassesAccurate": 218,
+        "APassesAccurate": 442,
+        "HxG": 0.2,
+        "AxG": 0.63
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600399,
+      "date_utc": "2026-12-16T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Richards Bay",
+      "away_team": "Orlando Pirates",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 1,
+        "AS": 17,
+        "HST": 0,
+        "AST": 5,
+        "HC": 2,
+        "AC": 5,
+        "HF": 7,
+        "AF": 12,
+        "HY": 1,
+        "AY": 3,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 37,
+        "APossession": 63,
+        "HSaves": 5,
+        "ASaves": 0,
+        "HPasses": 319,
+        "APasses": 561,
+        "HPassesAccurate": 252,
+        "APassesAccurate": 484,
+        "HxG": 0.05,
+        "AxG": 0.97
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600400,
+      "date_utc": "2026-12-16T16:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 13",
+      "home_team": "Polokwane City",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 17,
+        "AS": 14,
+        "HST": 4,
+        "AST": 3,
+        "HC": 6,
+        "AC": 8,
+        "HF": 15,
+        "AF": 10,
+        "HY": 1,
+        "AY": 2,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 44,
+        "APossession": 56,
+        "HSaves": 2,
+        "ASaves": 4,
+        "HPasses": 201,
+        "APasses": 404,
+        "HPassesAccurate": 139,
+        "APassesAccurate": 334,
+        "HxG": 0.96,
+        "AxG": 0.93
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600402,
+      "date_utc": "2026-12-19T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 14",
+      "home_team": "Marumo Gallants",
+      "away_team": "Kaizer Chiefs",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 2,
+        "AS": 10,
+        "HST": 0,
+        "AST": 1,
+        "HC": 1,
+        "AC": 5,
+        "HF": 13,
+        "AF": 13,
+        "HY": 2,
+        "AY": 3,
+        "HR": 1,
+        "AR": 0,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 1,
+        "ASaves": 0,
+        "HPasses": 302,
+        "APasses": 555,
+        "HPassesAccurate": 237,
+        "APassesAccurate": 500,
+        "HxG": 0.12,
+        "AxG": 1.27
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "home_score": 0,
+      "away_score": 0,
+      "fthg": 0,
+      "ftag": 0,
+      "hthg": 0,
+      "htag": 0,
+      "goals": {
+        "home": 0,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600403,
+      "date_utc": "2026-12-19T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 14",
+      "home_team": "Sekhukhune United",
+      "away_team": "Golden Arrows",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 18,
+        "AS": 11,
+        "HST": 4,
+        "AST": 5,
+        "HC": 5,
+        "AC": 1,
+        "HF": 13,
+        "AF": 7,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 2,
+        "ASaves": 3,
+        "HPasses": 423,
+        "APasses": 395,
+        "HPassesAccurate": 358,
+        "APassesAccurate": 335,
+        "HxG": 1.15,
+        "AxG": 1.14
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 2,
+      "home_score": 0,
+      "away_score": 2,
+      "fthg": 0,
+      "ftag": 2,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 2
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600404,
+      "date_utc": "2026-12-20T09:00:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 14",
+      "home_team": "Amazulu",
+      "away_team": "Kruger United",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 13,
+        "AS": 13,
+        "HST": 6,
+        "AST": 2,
+        "HC": 9,
+        "AC": 9,
+        "HF": 8,
+        "AF": 16,
+        "HY": 2,
+        "AY": 0,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 46,
+        "APossession": 54,
+        "HSaves": 2,
+        "ASaves": 6,
+        "HPasses": 361,
+        "APasses": 422,
+        "HPassesAccurate": 304,
+        "APassesAccurate": 349,
+        "HxG": 1.4,
+        "AxG": 0.65
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_score": 1,
+      "away_score": 0,
+      "fthg": 1,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 1,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600406,
+      "date_utc": "2026-12-20T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 14",
+      "home_team": "Richards Bay",
+      "away_team": "Siwelele",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 11,
+        "AS": 11,
+        "HST": 5,
+        "AST": 4,
+        "HC": 3,
+        "AC": 3,
+        "HF": 4,
+        "AF": 5,
+        "HY": 1,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 34,
+        "APossession": 66,
+        "HSaves": 4,
+        "ASaves": 3,
+        "HPasses": 328,
+        "APasses": 673,
+        "HPassesAccurate": 256,
+        "APassesAccurate": 574,
+        "HxG": 1.68,
+        "AxG": 0.63
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 2,
+      "away_goals": 0,
+      "home_score": 2,
+      "away_score": 0,
+      "fthg": 2,
+      "ftag": 0,
+      "hthg": 1,
+      "htag": 0,
+      "goals": {
+        "home": 2,
+        "away": 0
+      },
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 0
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    },
+    {
+      "fixture_id": 1600407,
+      "date_utc": "2026-12-20T13:30:00+00:00",
+      "country": "South Africa",
+      "league": "Premier Soccer League",
+      "league_code": "RSA",
+      "season": "2026-2027",
+      "app_season": "2026-2027",
+      "api_football_season": "2026",
+      "api_football_league_id": 288,
+      "round": "Regular Season - 14",
+      "home_team": "TS Galaxy",
+      "away_team": "Milford FC",
+      "status": "FT",
+      "normalized_stats": {
+        "HS": 9,
+        "AS": 19,
+        "HST": 1,
+        "AST": 5,
+        "HC": 2,
+        "AC": 7,
+        "HF": 21,
+        "AF": 15,
+        "HY": 2,
+        "AY": 2,
+        "HR": 0,
+        "AR": 0,
+        "HPossession": 51,
+        "APossession": 49,
+        "HSaves": 4,
+        "ASaves": 0,
+        "HPasses": 396,
+        "APasses": 371,
+        "HPassesAccurate": 290,
+        "APassesAccurate": 276,
+        "HxG": 1.65,
+        "AxG": 0.99
+      },
+      "quality": {
+        "has_any_stats": true,
+        "has_bb_core_stats": true,
+        "groups": {
+          "shots_total": true,
+          "shots_on_target": true,
+          "corners": true,
+          "fouls": true,
+          "yellow_cards": true,
+          "red_cards": true,
+          "possession": true,
+          "passes": true,
+          "xg": true
+        }
+      },
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_score": 0,
+      "away_score": 1,
+      "fthg": 0,
+      "ftag": 1,
+      "hthg": 0,
+      "htag": 1,
+      "goals": {
+        "home": 0,
+        "away": 1
+      },
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      }
+    }
+  ]
+}
